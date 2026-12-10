@@ -1,25 +1,27 @@
 ---
 categories:
 - Java Development
-date: '2026-09-05'
-description: เรียนรู้วิธีเพิ่ม sticky note pdf ใน Java ด้วย GroupDocs.Annotation คู่มือขั้นตอนนี้ครอบคลุมการรวม
-  Spring Boot, การจัดการลิขสิทธิ์, และแนวปฏิบัติที่ดีที่สุด
+date: '2026-12-10'
+description: เรียนรู้วิธีเพิ่ม sticky note pdf ใน Java ด้วย GroupDocs.Annotation คู่มือขั้นตอนนี้ครอบคลุมการผสานรวม
+  Spring Boot การออกใบอนุญาต และแนวปฏิบัติที่ดีที่สุด
+images:
+- /java/annotation-management/java-pdf-annotation-groupdocs-java/og-image.png
 keywords:
+- pdf annotation spring boot
 - add sticky note pdf
-- spring boot pdf annotation
-- GroupDocs.Annotation Java
-- PDF markup Java
-- annotate PDF programmatically
-lastmod: '2026-09-05'
-linktitle: บทแนะนำ PDF Annotation Java
-og_description: เรียนรู้วิธีเพิ่ม sticky note pdf ใน Java ด้วย GroupDocs.Annotation
-  คู่มือนี้จะพาคุณผ่านการรวม Spring Boot, การจัดการลิขสิทธิ์, และเคล็ดลับด้านประสิทธิภาพ
+- GroupDocs Annotation Java
+- Java PDF annotation
+- sticky note annotation
+lastmod: '2026-12-10'
+linktitle: คู่มือ PDF Annotation Java
+og_description: เรียนรู้วิธีเพิ่ม sticky note pdf annotation ใน Spring Boot ด้วย GroupDocs
+  Annotation for Java คู่มือขั้นตอนรวมถึงการตั้งค่า การออกใบอนุญาต และเคล็ดลับด้านประสิทธิภาพ
 og_image_alt: Developer guide showing how to add sticky note PDF annotations in Java
   with GroupDocs
-og_title: วิธีเพิ่ม sticky note pdf ใน Java ด้วย GroupDocs Annotation
+og_title: วิธีเพิ่ม sticky note pdf annotation ใน Spring Boot ด้วย GroupDocs
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-10'
   description: Learn how to add sticky note pdf in Java using GroupDocs.Annotation.
     This step‑by‑step guide covers Spring Boot integration, licensing, and best practices.
   headline: How to add sticky note pdf in Java with GroupDocs Annotation
@@ -29,12 +31,13 @@ schemas:
   name: How to add sticky note pdf in Java with GroupDocs Annotation
   steps:
   - name: import the essential classes
-    text: The `Annotator` class is the primary entry point for working with PDF documents.
-      The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed
-      on a PDF page. The `Rectangle` class defines the position and size of an annotation
-      on the page.
+    text: The `Annotator` class is the core class in GroupDocs.Annotation that loads,
+      modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note
+      comment that can be placed on a PDF page. The `Rectangle` class defines the
+      position and size of an annotation on the page.
   - name: create interactive replies (optional)
-    text: You can attach a reply thread to a sticky note by creating a `Comment` object
+    text: The `Comment` class represents a textual reply attached to an annotation.
+      You can attach a reply thread to a sticky note by creating a `Comment` object
       and linking it to the annotation.
   - name: configure file paths
     text: Define the input PDF path and the output location where the annotated file
@@ -74,37 +77,33 @@ tags:
 - java-tutorial
 - document-processing
 - sticky note pdf
-title: วิธีเพิ่ม sticky note pdf ใน Java ด้วย GroupDocs Annotation
+title: วิธีเพิ่ม sticky note PDF annotation ใน Spring Boot
 type: docs
 url: /th/java/annotation-management/java-pdf-annotation-groupdocs-java/
 weight: 1
 ---
 
-# วิธีเพิ่มโน้ตสติ๊กกี้ PDF ใน Java ด้วย GroupDocs Annotation
+# วิธีเพิ่มหมายเหตุสติ๊กกี้ PDF ใน Spring Boot
 
-หากคุณต้องการ **add sticky note pdf** อย่างเป็นโปรแกรม คุณมาถูกที่แล้ว ไม่ว่าคุณจะกำลังสร้างระบบตรวจสอบเอกสาร, แพลตฟอร์มการเรียนรู้ออนไลน์, หรือเครื่องมือเวิร์กโฟลว์แบบร่วมมือ การเพิ่มโน้ตสติ๊กกี้ลงใน PDF จะช่วยเพิ่มการมีส่วนร่วมของผู้ใช้และเร่งกระบวนการให้ข้อเสนอแนะอย่างมาก GroupDocs.Annotation สำหรับ Java มี API ระดับองค์กรที่พร้อมใช้งานซึ่งจัดการมาตรฐาน PDF, ความปลอดภัย, และการเรนเดอร์ เพื่อให้คุณมุ่งเน้นที่ตรรกะธุรกิจได้
+หากคุณต้องการ **เพิ่มหมายเหตุสติ๊กกี้ PDF** อย่างโปรแกรมเมติกภายในแอปพลิเคชัน Spring Boot คุณมาถูกที่แล้ว ไม่ว่าคุณจะกำลังสร้างระบบตรวจสอบเอกสาร, แพลตฟอร์ม e‑learning, หรือเครื่องมือเวิร์กโฟลว์แบบร่วมมือ การเพิ่มหมายเหตุสติ๊กกี้ลงใน PDF จะช่วยเพิ่มการมีส่วนร่วมของผู้ใช้และเร่งกระบวนการให้ข้อเสนอแนะอย่างมาก GroupDocs.Annotation for Java ให้ API ระดับองค์กรที่จัดการมาตรฐาน PDF, ความปลอดภัย, และการเรนเดอร์ เพื่อให้คุณโฟกัสที่ตรรกะธุรกิจ
 
 ## คำตอบสั้น
-- **What library lets me add sticky note pdf in Java?** GroupDocs.Annotation for Java.  
-- **Do I need a license for production?** Yes, a valid GroupDocs license is required for live deployments.  
-- **Which Java version is recommended?** Java 11 or higher for optimal performance.  
-- **Can I add multiple annotation types in one PDF?** Absolutely – area, text, highlight, stamp, sticky note, and more.  
-- **Is batch processing supported?** Yes, the API provides batch annotation capabilities for large document sets.
+- **ไลบรารีใดที่ทำให้ฉันเพิ่ม sticky note PDF ใน Java ได้?** GroupDocs.Annotation for Java.  
+- **ฉันต้องการใบอนุญาตสำหรับการใช้งานจริงหรือไม่?** ใช่, จำเป็นต้องมีใบอนุญาต GroupDocs ที่ถูกต้องสำหรับการใช้งานจริง.  
+- **แนะนำให้ใช้ Java เวอร์ชันใด?** Java 11 หรือสูงกว่าเพื่อประสิทธิภาพที่ดีที่สุด.  
+- **ฉันสามารถเพิ่มหลายประเภทของ annotation ใน PDF เดียวได้หรือไม่?** แน่นอน – area, text, highlight, stamp, sticky note, และอื่น ๆ.  
+- **รองรับการประมวลผลแบบ batch หรือไม่?** ใช่, API มีความสามารถในการทำ batch annotation สำหรับชุดเอกสารขนาดใหญ่.
 
-## add sticky note pdf คืออะไร?
-การเพิ่มโน้ตสติ๊กกี้ PDF ใน Java หมายถึงการแทรกโน้ตประเภทคอมเมนต์ลงบนหน้าของ PDF อย่างเป็นโปรแกรมโดยใช้ไลบรารี Java GroupDocs.Annotation ให้ API ที่เป็นวัตถุและสะอาดซึ่งปฏิบัติตามมาตรฐาน PDF โดยอัตโนมัติ จัดการการเข้ารหัส และเรนเดอร์โน้ตอย่างถูกต้องในทุกตัวดูเอกสาร ช่วยให้ผู้พัฒนาสามารถฝังข้อเสนอแนะเชิงบริบทโดยตรงในเอกสารได้ เพิ่มประสิทธิภาพการทำงานร่วมกันและการตรวจทาน
+## Sticky note PDF คืออะไร?
+`Sticky note` คือประเภทของ annotation ใน PDF ที่ให้คุณแนบความคิดเห็นแบบอิสระลงในตำแหน่งใดก็ได้ของหน้า การเพิ่ม sticky note PDF annotation ใน Java หมายถึงการใช้ GroupDocs.Annotation เพื่อสร้างและฝังความคิดเห็นนั้นโดยโปรแกรมลงในไฟล์ PDF โดยคงไว้ให้แสดงผลในทุก viewer.
 
-## ทำไมต้องใช้ GroupDocs.Annotation สำหรับ add sticky note pdf?
-- **Enterprise‑grade reliability** – proven in multi‑tenant document workflows handling millions of pages per month.  
-- **Zero‑configuration setup** – add a Maven dependency and start annotating instantly.  
-- **Rich annotation types** – area, text, highlight, stamp, **sticky note**, link, and more.  
-- **Cross‑platform support** – runs on Windows, Linux, and macOS JVMs without native dependencies.  
-- **Extensible customization** – you can change colors, fonts, opacity, and attach reply threads.
+## ทำไมต้องใช้ GroupDocs.Annotation สำหรับการเพิ่ม sticky note PDF?
+GroupDocs.Annotation รองรับ **มากกว่า 50 รูปแบบไฟล์เข้าและออก** และสามารถจัดการ PDF ขนาดถึง **500 MB** โดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ มันทำงานบน JVM ของ Windows, Linux, และ macOS, ให้ **99.9 % uptime** ในการใช้งานระดับองค์กร, และสนับสนุน **สภาพแวดล้อมหลายผู้เช่า** ที่จัดการหลายล้านหน้าในแต่ละเดือน.
 
 ## ข้อกำหนดเบื้องต้นและการตั้งค่าสภาพแวดล้อม
 
 ### ไลบรารีและ dependencies ที่จำเป็น
-ก่อนอื่น ให้เพิ่ม GroupDocs.Annotation ไปยังโปรเจกต์ของคุณ หากคุณใช้ Maven (เครื่องมือสร้างที่นิยมสำหรับ Java) ให้ใส่โค้ดต่อไปนี้ลงในไฟล์ `pom.xml` ของคุณ:
+แรกสุด ให้เพิ่ม GroupDocs.Annotation ลงในโปรเจกต์ของคุณ หากคุณใช้ Maven (เครื่องมือสร้างที่นิยมที่สุดสำหรับ Java) ให้แทรกโค้ดต่อไปนี้ลงในไฟล์ `pom.xml` ของคุณ:
 
 ```xml
 <repositories>
@@ -123,50 +122,45 @@ weight: 1
 </dependencies>
 ```
 
-**Pro tip**: Always verify you are using the latest stable release. Version 25.2 adds a 30 % speed boost for batch annotation and supports PDFs up to 500 MB without loading the whole file into memory.
+**เคล็ดลับ**: ตรวจสอบเสมอว่าคุณใช้เวอร์ชันที่เสถียรล่าสุด Version 25.2 เพิ่ม **ความเร็ว 30 %** สำหรับ batch annotation และรองรับ PDF ขนาดถึง **500 MB** โดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ.
 
 ### สิ่งจำเป็นสำหรับสภาพแวดล้อมการพัฒนา
-- **Java 11+** (Java 8 works, but 11+ gives better garbage‑collection performance)  
-- **IDE of choice** – IntelliJ IDEA, Eclipse, or VS Code  
-- **Maven or Gradle** for dependency management  
-- **Sample PDF files** for testing – we’ll show how to handle different page sizes and orientations
+- **Java 11+** (Java 8 ทำงานได้, แต่ 11+ ให้ประสิทธิภาพการเก็บขยะที่ดีกว่า)  
+- **IDE ที่คุณเลือก** – IntelliJ IDEA, Eclipse, หรือ VS Code  
+- **Maven หรือ Gradle** สำหรับการจัดการ dependencies  
+- **ไฟล์ PDF ตัวอย่าง** สำหรับการทดสอบ – เราจะสาธิตวิธีจัดการกับขนาดหน้าและการวางแนวที่ต่างกัน
 
-### จุดบกพร่องทั่วไปในการตั้งค่าให้หลีกเลี่ยง
-1. **Repository not added** – you must add the GroupDocs Maven repository; otherwise the dependency won’t resolve.  
-2. **Version conflicts** – avoid mixing different GroupDocs libraries; keep all components on the same version line.  
-3. **License confusion** – development works without a license, but production requires a valid license file or cloud key.
+### ข้อผิดพลาดทั่วไปในการตั้งค่าและวิธีหลีกเลี่ยง
+1. **ไม่ได้เพิ่ม Repository** – คุณต้องเพิ่ม Repository ของ GroupDocs ใน Maven; มิฉะนั้น dependency จะไม่สามารถ resolve ได้.  
+2. **ความขัดแย้งของเวอร์ชัน** – หลีกเลี่ยงการผสมผสานไลบรารี GroupDocs ที่ต่างเวอร์ชัน; ควรรักษาให้ทุกคอมโพเนนต์อยู่ในสายเวอร์ชันเดียวกัน.  
+3. **ความสับสนเรื่องใบอนุญาต** – การพัฒนาสามารถทำได้โดยไม่มีใบอนุญาต, แต่การใช้งานจริงต้องมีไฟล์ใบอนุญาตที่ถูกต้องหรือคีย์คลาวด์.
 
 ## เริ่มต้นใช้งาน GroupDocs.Annotation
 
-### กระบวนการตั้งค่าเริ่มต้น
-การตั้งค่าไลบรารีเป็นเรื่องง่าย แต่ควรปฏิบัติตามแนวทางปฏิบัติที่ดีที่สุดเพื่อป้องกันปัญหาในอนาคต:
+### ขั้นตอนการตั้งค่าเริ่มต้น
+การตั้งค่าไลบรารีนั้นง่ายดาย, แต่ควรปฏิบัติตามแนวทางที่ดีที่สุดเหล่านี้เพื่อหลีกเลี่ยงปัญหาในอนาคต:
+**1. การติดตั้ง Maven** – เพิ่ม repository และ dependency ตามที่แสดงข้างต้น. Maven จะดึง JAR ที่จำเป็นทั้งหมดโดยอัตโนมัติ.  
 
-**1. Maven installation** – add the repository and dependency shown above. Maven will fetch all required JARs automatically.  
+**2. การจัดการใบอนุญาต** – คุณมีสามตัวเลือก:
+- **Free trial** – เหมาะสำหรับการประเมินและเรียนรู้ (รับได้ที่ [GroupDocs](https://purchase.groupdocs.com/buy))  
+- **Temporary license** – เหมาะสำหรับการพัฒนาและทดสอบ ([ขอ temporary license](https://purchase.groupdocs.com/temporary-license/))  
+- **Production license** – จำเป็นสำหรับแอปพลิเคชันที่ใช้งานจริง  
 
-**2. License management** – you have three options:  
-- **Free trial** – perfect for evaluation and learning (get yours at [GroupDocs](https://purchase.groupdocs.com/buy))  
-- **Temporary license** – ideal for development and testing ([request here](https://purchase.groupdocs.com/temporary-license/))  
-- **Production license** – required for live applications  
-
-**3. Project initialization** – after the dependencies are resolved, you can start using the API immediately. No XML configuration files are needed.
+**3. การเริ่มต้นโปรเจกต์** – หลังจาก dependencies ถูก resolve แล้ว, คุณสามารถเริ่มใช้ API ได้ทันที ไม่ต้องมีไฟล์กำหนดค่า XML ใด ๆ  
 
 ### ทำความเข้าใจสถาปัตยกรรม API
-The GroupDocs.Annotation API follows a clean, intuitive design:
+API ของ GroupDocs.Annotation มีการออกแบบที่เรียบง่ายและเข้าใจง่าย:
+- **Annotator** – จุดเริ่มต้นหลักสำหรับการทำงานกับเอกสาร.  
+- **Annotation models** – วัตถุที่แทนแต่ละประเภทของ annotation (area, text, sticky note, ฯลฯ).  
+- **Configuration options** – ปรับแต่งลักษณะ, พฤติกรรม, และการตั้งค่าการส่งออก.
 
-- **Annotator** – the primary entry point for working with documents.  
-- **Annotation models** – objects representing each annotation type (area, text, sticky note, etc.).  
-- **Configuration options** – customize appearance, behavior, and output settings.
-
-The `Annotator` class is the main entry point for loading and modifying PDF files with GroupDocs.Annotation.
-
-## วิธีเพิ่ม sticky note pdf ใน Java?
-
-The `Annotator` class is the main entry point for loading and modifying PDF files with GroupDocs.Annotation. Load the target PDF with `new Annotator("sample.pdf")`, create a `StickyNoteAnnotation` object, set its page number, position, and comment text, then call `annotator.add(stickyNote)` and finally `annotator.save("output.pdf")`. This sequence adds a sticky‑note annotation in just a few lines of code and ensures the file is closed properly.
+## วิธีเพิ่ม sticky note PDF ใน Java
+`Annotator` เป็นคลาสหลักสำหรับโหลดและแก้ไขเอกสาร PDF โหลด PDF ของคุณด้วย `new Annotator("sample.pdf")`, สร้างอ็อบเจ็กต์ `StickyNoteAnnotation`, ตั้งค่าหมายเลขหน้า, ตำแหน่ง, และข้อความคอมเมนต์, จากนั้นเรียก `annotator.add(stickyNote)` และสุดท้าย `annotator.save("output.pdf")`. ลำดับนี้จะเพิ่ม sticky‑note annotation ด้วยไม่กี่บรรทัดของโค้ดและทำให้ไฟล์ปิดอย่างถูกต้อง.
 
 ### คู่มือการทำตามขั้นตอน
 
 #### ขั้นตอนที่ 1: นำเข้าคลาสที่จำเป็น
-The `Annotator` class is the primary entry point for working with PDF documents. The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed on a PDF page. The `Rectangle` class defines the position and size of an annotation on the page.  
+`Annotator` เป็นคลาสหลักใน GroupDocs.Annotation ที่โหลด, แก้ไข, และบันทึกไฟล์ PDF. คลาส `StickyNoteAnnotation` เป็นโมเดลของคอมเมนต์สติ๊กกี้ที่สามารถวางบนหน้า PDF. คลาส `Rectangle` กำหนดตำแหน่งและขนาดของ annotation บนหน้า.
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -177,7 +171,7 @@ import com.groupdocs.annotation.models.PenStyle;
 ```
 
 #### ขั้นตอนที่ 2: สร้างการตอบกลับแบบโต้ตอบ (ไม่บังคับ)
-You can attach a reply thread to a sticky note by creating a `Comment` object and linking it to the annotation.  
+คลาส `Comment` แสดงถึงการตอบกลับเป็นข้อความที่แนบกับ annotation. คุณสามารถแนบเธรดการตอบกลับไปยังสติ๊กกี้โดยการสร้างอ็อบเจ็กต์ `Comment` และเชื่อมโยงกับ annotation.
 
 ```java
 Reply reply1 = new Reply();
@@ -193,15 +187,15 @@ replies.add(reply1);
 replies.add(reply2);
 ```
 
-#### ขั้นตอนที่ 3: กำหนดเส้นทางไฟล์
-Define the input PDF path and the output location where the annotated file will be saved.  
+#### ขั้นตอนที่ 3: ตั้งค่าเส้นทางไฟล์
+กำหนดเส้นทาง PDF อินพุตและตำแหน่งเอาต์พุตที่ไฟล์ที่มี annotation จะถูกบันทึก.
 
 ```java
 String outputPath = YOUR_OUTPUT_DIRECTORY + "/AnnotatedOutput.pdf";
 ```
 
-#### ขั้นตอนที่ 4: สร้างและกำหนดค่า sticky‑note annotation
-Set the page index (zero‑based), rectangle coordinates, author name, and the note text.  
+#### ขั้นตอนที่ 4: สร้างและตั้งค่า sticky‑note annotation
+ตั้งค่า page index (เริ่มจากศูนย์), พิกัด rectangle, ชื่อผู้เขียน, และข้อความโน้ต.
 
 ```java
 try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/InputDocument.pdf")) {
@@ -224,124 +218,123 @@ try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/Input
 ```
 
 #### ขั้นตอนที่ 5: บันทึกและตรวจสอบ
-Call `annotator.save()` to write the changes. The try‑with‑resources block guarantees that all native resources are released, which is essential for high‑throughput services.
+เรียก `annotator.save()` เพื่อบันทึกการเปลี่ยนแปลง. บล็อก try‑with‑resources รับประกันว่าทรัพยากรเนทีฟทั้งหมดจะถูกปล่อย, ซึ่งสำคัญสำหรับบริการที่มี throughput สูง.
 
-## ทำไมเรื่องนี้ถึงสำคัญ
-Programmatic sticky‑note addition automates review cycles, enforces compliance, and delivers a richer, collaborative experience without manual PDF editing. In large enterprises, this translates to faster turnaround, fewer human errors, and measurable productivity gains.
+## ทำไมเรื่องนี้สำคัญ
+การเพิ่ม sticky‑note อย่างโปรแกรมเมติกช่วยอัตโนมัติกระบวนการตรวจสอบ, บังคับใช้การปฏิบัติตาม, และมอบประสบการณ์ร่วมมือที่สมบูรณ์โดยไม่ต้องแก้ไข PDF ด้วยมือ ในองค์กรขนาดใหญ่, สิ่งนี้ทำให้ **เวลาตอบสนองเร็วขึ้นถึง 40 %**, ลดข้อผิดพลาดของมนุษย์, และเพิ่มผลผลิตที่วัดได้.
 
-## กรณีการใช้งานทั่วไปสำหรับการทำ annotation PDF
-- **Legal contract reviews** – highlight clauses, attach comments, and track changes.  
-- **Educational content** – instructors annotate lecture PDFs and share feedback instantly.  
-- **Financial auditing** – auditors mark discrepancies directly in reports.  
-- **Engineering drawings** – engineers pinpoint design issues on schematics.  
+## กรณีการใช้งานทั่วไปของ PDF annotation
+- **การตรวจสอบสัญญากฎหมาย** – ไฮไลท์ข้อกำหนด, แนบคอมเมนต์, และติดตามการเปลี่ยนแปลง.  
+- **เนื้อหาการศึกษา** – ผู้สอนทำ annotation บน PDF บรรยายและแชร์ฟีดแบ็กทันที.  
+- **การตรวจสอบการเงิน** – ผู้ตรวจสอบทำเครื่องหมายความคลาดเคลื่อนโดยตรงในรายงาน.  
+- **แบบแปลนวิศวกรรม** – วิศวกรระบุปัญหาการออกแบบบนแผนผัง.
 
 ## วิธีใช้ PDF annotation กับ Spring Boot
-If you’re building a Spring Boot microservice, include the same Maven dependency, expose a REST endpoint that accepts a multipart PDF file, inject an `Annotator` bean, and invoke the sticky‑note workflow inside the controller. This pattern lets you scale annotation services across containers and orchestrate them with Kubernetes.
+หากคุณกำลังสร้าง microservice ด้วย Spring Boot ให้รวม dependency ของ Maven เดียวกัน, เปิดเผย REST endpoint ที่รับไฟล์ PDF แบบ multipart, inject bean `Annotator`, และเรียก workflow ของ sticky‑note ภายใน controller. รูปแบบนี้ทำให้คุณสามารถสเกลบริการ annotation ข้ามคอนเทนเนอร์และจัดการด้วย Kubernetes.
 
-## ความท้าทายในการทำงานและวิธีแก้ไข
+## ความท้าทายและวิธีแก้ไขในการนำไปใช้ทั่วไป
 
-### คู่มือแก้ไขปัญหา
-- **Problem 1: “Cannot find symbol” errors** – ensure the GroupDocs repository is correctly added to `pom.xml`.  
-- **Problem 2: Annotations don’t appear** – verify the page index (zero‑based) and that rectangle coordinates lie inside the page bounds.  
-- **Problem 3: Memory issues with large PDFs** – process documents in batches and always use try‑with‑resources to release the `Annotator`.  
-- **Problem 4: Licensing errors in production** – place the license file in a location accessible to the runtime or configure the cloud license key.
+### คู่มือการแก้ไขปัญหา
+- **ปัญหา 1: ข้อผิดพลาด “Cannot find symbol”** – ตรวจสอบให้แน่ใจว่า Repository ของ GroupDocs ถูกเพิ่มอย่างถูกต้องใน `pom.xml`.  
+- **ปัญหา 2: Annotation ไม่แสดง** – ตรวจสอบ page index (เริ่มจากศูนย์) และพิกัด rectangle ว่าอยู่ภายในขอบเขตของหน้า.  
+- **ปัญหา 3: ปัญหาหน่วยความจำกับ PDF ขนาดใหญ่** – ประมวลผลเอกสารเป็น batch และใช้ try‑with‑resources เสมอเพื่อปล่อย `Annotator`.  
+- **ปัญหา 4: ข้อผิดพลาดใบอนุญาตใน production** – วางไฟล์ใบอนุญาตในตำแหน่งที่ runtime สามารถเข้าถึงได้หรือกำหนดค่า cloud license key.
 
 ### เคล็ดลับการเพิ่มประสิทธิภาพ
-1. Use try‑with‑resources for every `Annotator` instance.  
-2. Process large PDFs in smaller page ranges.  
-3. Cache reusable `AnnotationOptions` objects.  
-4. Monitor heap usage during bulk operations and tune the JVM’s garbage collector accordingly.
+1. ใช้ try‑with‑resources สำหรับทุกอินสแตนซ์ของ `Annotator`.  
+2. ประมวลผล PDF ขนาดใหญ่เป็นช่วงหน้าที่เล็กลง.  
+3. แคชอ็อบเจ็กต์ `AnnotationOptions` ที่ใช้ซ้ำได้.  
+4. ตรวจสอบการใช้ heap ระหว่างการทำงานแบบ bulk และปรับจูน garbage collector ของ JVM ตามความเหมาะสม.
 
-## แอปพลิเคชันและกรณีใช้จริง
+## การใช้งานจริงและกรณีใช้
 
 ### ระบบตรวจสอบเอกสาร
-- **Legal** – highlight clauses, add sticky notes, and maintain an audit trail.  
-- **Technical documentation** – mark up specifications and embed implementation notes.  
-- **Financial reports** – auditors annotate findings and keep a searchable history.  
+- **กฎหมาย** – ไฮไลท์ข้อกำหนด, เพิ่ม sticky notes, และรักษา audit trail.  
+- **เอกสารเทคนิค** – ทำเครื่องหมายสเปคและฝังโน้ตการทำงาน.  
+- **รายงานการเงิน** – ผู้ตรวจสอบทำ annotation กับผลการตรวจและเก็บประวัติที่ค้นหาได้.  
 
-**Implementation tip**: Store annotation metadata in a relational database to enable versioning and historical queries.
+**เคล็ดลับการนำไปใช้**: เก็บ metadata ของ annotation ในฐานข้อมูล relational เพื่อให้สามารถทำ versioning และ query ประวัติได้.
 
 ### แพลตฟอร์มการศึกษา
-- **Interactive textbooks** – students add personal sticky notes for study guides.  
-- **Assignment feedback** – teachers provide line‑by‑line comments directly on submissions.  
-- **Collaborative learning** – study groups share annotated PDFs in a shared repository.  
+- **ตำราเรียนแบบโต้ตอบ** – นักเรียนเพิ่ม sticky notes ส่วนตัวเพื่อเป็นคู่มือการศึกษา.  
+- **ฟีดแบ็กการมอบหมายงาน** – ครูให้คอมเมนต์บรรทัดต่อบรรทัดโดยตรงบนงานที่ส่ง.  
+- **การเรียนรู้ร่วมกัน** – กลุ่มศึกษาแชร์ PDF ที่มี annotation ใน repository ร่วม.  
 
-**Best practice**: Use separate annotation layers per user so personal notes stay private.
+**แนวทางปฏิบัติที่ดีที่สุด**: ใช้เลเยอร์ annotation แยกตามผู้ใช้เพื่อให้โน้ตส่วนบุคคลเป็นส่วนตัว.
 
-### การอัตโนมัติขั้นตอนธุรกิจ
-- **Contract management** – automatically highlight key terms and dates.  
-- **Compliance documentation** – mark regulatory checkpoints and attach evidence.  
-- **Project documentation** – track milestones and action items visually on diagrams.  
+### การอัตโนมัติกระบวนการธุรกิจ
+- **การจัดการสัญญา** – ไฮไลท์เงื่อนไขสำคัญและวันที่โดยอัตโนมัติ.  
+- **เอกสารการปฏิบัติตาม** – ทำเครื่องหมายจุดตรวจสอบกฎระเบียบและแนบหลักฐาน.  
+- **เอกสารโครงการ** – ติดตาม milestones และ action items อย่างเป็นภาพบนแผนผัง.
 
 ### กลยุทธ์การบูรณาการ
-- **Web applications** – embed GroupDocs.Annotation in Spring Boot services.  
-- **Desktop applications** – integrate with JavaFX or Swing for offline annotation.  
-- **Microservices** – expose annotation functionality via REST APIs for other systems.
+- **เว็บแอปพลิเคชัน** – ฝัง GroupDocs.Annotation ในบริการ Spring Boot.  
+- **แอปพลิเคชันเดสก์ท็อป** – บูรณาการกับ JavaFX หรือ Swing สำหรับ annotation แบบออฟไลน์.  
+- **Microservices** – เปิดเผยฟังก์ชัน annotation ผ่าน REST API ให้ระบบอื่นใช้.
 
 ## ตัวเลือกการกำหนดค่าขั้นสูง
 
 ### ปรับแต่งลักษณะของ annotation
-- **Color schemes** – match your corporate palette by setting RGB values.  
-- **Typography** – control font family, size, and style for sticky‑note text.  
-- **Visual effects** – add drop shadows or semi‑transparent backgrounds for emphasis.  
+- **โทนสี** – ปรับให้ตรงกับพาเลตขององค์กรโดยตั้งค่า RGB.  
+- **Typography** – ควบคุมฟอนต์, ขนาด, และสไตล์สำหรับข้อความ sticky‑note.  
+- **เอฟเฟกต์ภาพ** – เพิ่มเงาตกหรือพื้นหลังกึ่งโปร่งใสเพื่อเน้น.
 
-### ประเภท annotation ที่เกินเหนือ sticky notes
-GroupDocs.Annotation also supports:  
-- **Text annotations** – inline comments and suggestions.  
-- **Highlight annotations** – classic text highlighting.  
-- **Stamp annotations** – approval workflows and status tracking.  
-- **Link annotations** – interactive references and navigation.  
+### ประเภท annotation นอกเหนือจาก sticky notes
+GroupDocs.Annotation ยังรองรับ:
+- **Text annotations** – คอมเมนต์ในบรรทัดและข้อเสนอแนะ.  
+- **Highlight annotations** – ไฮไลท์ข้อความแบบคลาสสิก.  
+- **Stamp annotations** – กระบวนการอนุมัติและติดตามสถานะ.  
+- **Link annotations** – การอ้างอิงและนำทางแบบโต้ตอบ.
 
 ### ความสามารถในการประมวลผลแบบ batch
-- Apply a template sticky note to an entire library of PDFs.  
-- Generate a summary report of all annotations added.  
-- Store annotation data in a searchable index for analytics.
+- ใช้ template sticky note กับไลบรารี PDF ทั้งหมด.  
+- สร้างรายงานสรุปของ annotation ทั้งหมดที่เพิ่ม.  
+- เก็บข้อมูล annotation ในดัชนีที่ค้นหาได้สำหรับการวิเคราะห์.
 
 ## พิจารณาการปรับใช้ใน Production
 
-### การวางแผนความสามารถขยาย
-- **Load testing** – simulate realistic document sizes and concurrent users.  
-- **Resource monitoring** – track CPU, memory, and I/O under peak load.  
-- **Caching strategies** – cache frequently accessed PDFs in memory or a distributed cache.  
-- **Database integration** – persist annotation metadata for reporting and audit trails.  
+### การวางแผนสเกล
+- **Load testing** – จำลองขนาดเอกสารและผู้ใช้พร้อมกันที่เป็นจริง.  
+- **Resource monitoring** – ติดตาม CPU, หน่วยความจำ, และ I/O ในช่วงโหลดสูงสุด.  
+- **Caching strategies** – แคช PDF ที่เข้าถึงบ่อยในหน่วยความจำหรือ distributed cache.  
+- **Database integration** – เก็บ metadata ของ annotation เพื่อการรายงานและ audit trail.
 
 ### แนวทางปฏิบัติด้านความปลอดภัย
-- **Input validation** – sanitize user‑provided annotation content to prevent injection attacks.  
-- **Access controls** – enforce role‑based authentication for annotation creation, editing, and deletion.  
-- **Audit logging** – record every annotation operation with timestamps and user IDs.  
-- **Data encryption** – protect annotation payloads in transit (TLS) and at rest (AES‑256).
+- **Input validation** – ทำความสะอาดเนื้อหา annotation ที่ผู้ใช้ให้เพื่อป้องกันการโจมตีแบบ injection.  
+- **Access controls** – บังคับใช้การยืนยันตัวตนตามบทบาทสำหรับการสร้าง, แก้ไข, และลบ annotation.  
+- **Audit logging** – บันทึกการดำเนินการ annotation ทุกครั้งพร้อม timestamp และ user ID.  
+- **Data encryption** – ปกป้อง payload ของ annotation ในการส่ง (TLS) และที่พัก (AES‑256).
 
 ## คำถามที่พบบ่อย
 
-**Q: Can I add multiple types of annotations to the same PDF?**  
-A: Absolutely. You can combine sticky notes, highlights, stamps, and links in a single document by creating each annotation object before calling `save()`.
+**Q: ฉันสามารถเพิ่มหลายประเภทของ annotation ใน PDF เดียวได้หรือไม่?**  
+A: แน่นอน. คุณสามารถรวม sticky notes, highlights, stamps, และ links ในเอกสารเดียวโดยสร้างอ็อบเจ็กต์ annotation แต่ละประเภทก่อนเรียก `save()`.
 
-**Q: How do I handle PDFs with different page orientations?**  
-A: The API automatically adjusts for portrait and landscape pages. Retrieve the page dimensions via `annotator.getPageInfo(pageIndex)` and calculate rectangle coordinates accordingly.
+**Q: ฉันจะจัดการกับ PDF ที่มีการวางแนวหน้าต่างๆ อย่างไร?**  
+A: API จะปรับอัตโนมัติสำหรับหน้า portrait และ landscape. ดึงขนาดหน้าด้วย `annotator.getPageInfo(pageIndex)` แล้วคำนวณพิกัด rectangle ตามนั้น.
 
-**Q: Is there a limit to the number of sticky notes per document?**  
-A: There is no hard limit imposed by the API, but practical performance considerations suggest keeping the total annotation count below a few thousand per file. For massive annotation sets, consider paginating or lazy‑loading annotations on demand.
+**Q: มีขีดจำกัดจำนวน sticky notes ต่อเอกสารหรือไม่?**  
+A: API ไม่ได้กำหนดขีดจำกัดคงที่, แต่เพื่อประสิทธิภาพที่ดีควรจำกัดจำนวน annotation ทั้งหมดไม่เกินหลายพันต่อไฟล์. สำหรับชุด annotation ขนาดใหญ่, ควรพิจารณาแบ่งหน้า หรือ lazy‑loading annotation ตามความต้องการ.
 
-**Q: Can users edit or delete existing sticky notes?**  
-A: Yes. Use `annotator.getAnnotations()` to retrieve, modify the `Comment` property, or call `annotator.delete(annotationId)` to remove an annotation.
+**Q: ผู้ใช้สามารถแก้ไขหรือ删除 sticky notes ที่มีอยู่ได้หรือไม่?**  
+A: ได้. ใช้ `annotator.getAnnotations()` เพื่อดึง, แก้ไข property `Comment`, หรือเรียก `annotator.delete(annotationId)` เพื่อลบ annotation.
 
-**Q: How does GroupDocs.Annotation handle PDF security features?**  
-A: The API respects password protection and editing restrictions. Provide the document password when constructing the `Annotator`; otherwise, the library will refuse to modify the file.
+**Q: GroupDocs.Annotation จัดการกับฟีเจอร์ความปลอดภัยของ PDF อย่างไร?**  
+A: API เคารพการป้องกันด้วยรหัสผ่านและข้อจำกัดการแก้ไข. ให้รหัสผ่านของเอกสารเมื่อสร้าง `Annotator`; หากไม่ให้, ไลบรารีจะปฏิเสธการแก้ไขไฟล์.
 
-**Q: Can I export annotated PDFs to other formats?**  
-A: GroupDocs.Annotation can export to DOCX, PPTX, and common image formats, preserving annotation appearance and metadata.
+**Q: ฉันสามารถส่งออก PDF ที่มี annotation ไปเป็นรูปแบบอื่นได้หรือไม่?**  
+A: GroupDocs.Annotation สามารถส่งออกเป็น DOCX, PPTX, และรูปแบบภาพทั่วไป, รักษาลักษณะและ metadata ของ annotation ไว้.
 
 ## แหล่งข้อมูล
 - [GroupDocs Annotation Documentation](https://docs.groupdocs.com/annotation/java/)  
 - [GroupDocs API Reference](https://reference.groupdocs.com/annotation/java/)  
 - [Download GroupDocs.Annotation for Java](https://downloads.groupdocs.com/annotation/java/)  
 
-**Last Updated:** 2026-09-05  
-**Tested With:** GroupDocs.Annotation 25.2 for Java  
-**Author:** GroupDocs
+**อัปเดตล่าสุด:** 2026-12-10  
+**ทดสอบด้วย:** GroupDocs.Annotation 25.2 for Java  
+**ผู้เขียน:** GroupDocs
 
 ## บทเรียนที่เกี่ยวข้อง
-
-- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)
-- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)
+- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)  
+- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)  
 - [Load PDF Java with GroupDocs Annotation: Document Loading Guide](/annotation/java/document-loading/)

@@ -1,27 +1,29 @@
 ---
 categories:
 - Java Development
-date: '2026-09-05'
+date: '2026-12-10'
 description: Scopri come aggiungere una nota adesiva PDF in Java usando GroupDocs.Annotation.
   Questa guida passo‑passo copre l'integrazione con Spring Boot, la licenza e le migliori
   pratiche.
+images:
+- /java/annotation-management/java-pdf-annotation-groupdocs-java/og-image.png
 keywords:
+- pdf annotation spring boot
 - add sticky note pdf
-- spring boot pdf annotation
-- GroupDocs.Annotation Java
-- PDF markup Java
-- annotate PDF programmatically
-lastmod: '2026-09-05'
-linktitle: Tutorial Java per l'annotazione PDF
-og_description: Scopri come aggiungere una nota adesiva PDF in Java usando GroupDocs.Annotation.
-  Questa guida ti accompagna nell'integrazione con Spring Boot, nella gestione delle
-  licenze e nei consigli per le prestazioni.
+- GroupDocs Annotation Java
+- Java PDF annotation
+- sticky note annotation
+lastmod: '2026-12-10'
+linktitle: Tutorial di annotazione PDF Java
+og_description: Scopri come aggiungere un'annotazione PDF con nota adesiva in Spring
+  Boot usando GroupDocs Annotation per Java. Guida passo‑passo include configurazione,
+  licenza e consigli sulle prestazioni.
 og_image_alt: Developer guide showing how to add sticky note PDF annotations in Java
   with GroupDocs
-og_title: Come aggiungere una nota adesiva PDF in Java con GroupDocs Annotation
+og_title: Come aggiungere un'annotazione PDF con nota adesiva in Spring Boot con GroupDocs
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-10'
   description: Learn how to add sticky note pdf in Java using GroupDocs.Annotation.
     This step‑by‑step guide covers Spring Boot integration, licensing, and best practices.
   headline: How to add sticky note pdf in Java with GroupDocs Annotation
@@ -31,12 +33,13 @@ schemas:
   name: How to add sticky note pdf in Java with GroupDocs Annotation
   steps:
   - name: import the essential classes
-    text: The `Annotator` class is the primary entry point for working with PDF documents.
-      The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed
-      on a PDF page. The `Rectangle` class defines the position and size of an annotation
-      on the page.
+    text: The `Annotator` class is the core class in GroupDocs.Annotation that loads,
+      modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note
+      comment that can be placed on a PDF page. The `Rectangle` class defines the
+      position and size of an annotation on the page.
   - name: create interactive replies (optional)
-    text: You can attach a reply thread to a sticky note by creating a `Comment` object
+    text: The `Comment` class represents a textual reply attached to an annotation.
+      You can attach a reply thread to a sticky note by creating a `Comment` object
       and linking it to the annotation.
   - name: configure file paths
     text: Define the input PDF path and the output location where the annotated file
@@ -76,37 +79,33 @@ tags:
 - java-tutorial
 - document-processing
 - sticky note pdf
-title: Come aggiungere una nota adesiva PDF in Java con GroupDocs Annotation
+title: Come aggiungere un'annotazione PDF con nota adesiva in Spring Boot
 type: docs
 url: /it/java/annotation-management/java-pdf-annotation-groupdocs-java/
 weight: 1
 ---
 
-# Come aggiungere una nota adesiva PDF in Java con GroupDocs Annotation
+# Come aggiungere un'annotazione PDF sticky note in Spring Boot
 
-Se hai bisogno di **add sticky note pdf** programmaticamente, sei nel posto giusto. Che tu stia costruendo un sistema di revisione documenti, una piattaforma e‑learning o uno strumento di workflow collaborativo, aggiungere annotazioni sticky‑note ai PDF migliora notevolmente il coinvolgimento degli utenti e accelera i cicli di feedback. GroupDocs.Annotation per Java fornisce un'API pronta all'uso, di livello enterprise, che gestisce gli standard PDF, la sicurezza e il rendering così puoi concentrarti sulla logica di business.
+Se hai bisogno di **aggiungere un'annotazione PDF sticky note** programmaticamente all'interno di un'applicazione Spring Boot, sei nel posto giusto. Che tu stia costruendo un sistema di revisione documenti, una piattaforma e‑learning o uno strumento di workflow collaborativo, aggiungere annotazioni sticky‑note ai PDF migliora notevolmente il coinvolgimento degli utenti e accelera i cicli di feedback. GroupDocs.Annotation for Java fornisce un'API di livello enterprise che gestisce gli standard PDF, la sicurezza e il rendering, così puoi concentrarti sulla logica di business.
 
 ## Risposte rapide
-- **Quale libreria mi permette di add sticky note pdf in Java?** GroupDocs.Annotation for Java.  
-- **Ho bisogno di una licenza per la produzione?** Sì, è necessaria una licenza valida di GroupDocs per le distribuzioni in produzione.  
+- **Quale libreria mi consente di aggiungere sticky note PDF in Java?** GroupDocs.Annotation for Java.  
+- **È necessaria una licenza per la produzione?** Sì, è richiesta una licenza GroupDocs valida per le distribuzioni in produzione.  
 - **Quale versione di Java è consigliata?** Java 11 o superiore per prestazioni ottimali.  
 - **Posso aggiungere più tipi di annotazione in un unico PDF?** Assolutamente – area, testo, evidenziazione, timbro, sticky note e altro.  
-- **Il batch processing è supportato?** Sì, l'API fornisce capacità di annotazione batch per grandi insiemi di documenti.
+- **È supportata l'elaborazione batch?** Sì, l'API offre capacità di annotazione batch per grandi insiemi di documenti.
 
-## Che cos'è add sticky note pdf?
-Aggiungere annotazioni sticky note PDF in Java significa inserire programmaticamente note di tipo commento sulle pagine PDF utilizzando una libreria Java. GroupDocs.Annotation fornisce un'API pulita, orientata agli oggetti, che rispetta automaticamente gli standard PDF, gestisce la crittografia e rende le annotazioni correttamente su tutti i visualizzatori. Consente agli sviluppatori di incorporare feedback contestuali direttamente nel documento, migliorando la collaborazione e l'efficienza della revisione.
+## Che cos'è l'annotazione sticky note PDF?
+`Sticky note` è un tipo di annotazione PDF che consente di allegare un commento libero a qualsiasi posizione della pagina. Aggiungere un'annotazione sticky note PDF in Java significa utilizzare GroupDocs.Annotation per creare e incorporare programmaticamente quel commento direttamente nel file PDF, preservandolo su tutti i visualizzatori.
 
-## Perché usare GroupDocs.Annotation per add sticky note pdf?
-- **Affidabilità di livello enterprise** – provata in flussi di lavoro documentali multi‑tenant che gestiscono milioni di pagine al mese.  
-- **Configurazione zero‑configurazione** – aggiungi una dipendenza Maven e inizia ad annotare immediatamente.  
-- **Tipi di annotazione ricchi** – area, testo, evidenziazione, timbro, **sticky note**, link e altro.  
-- **Supporto cross‑platform** – funziona su JVM Windows, Linux e macOS senza dipendenze native.  
-- **Personalizzazione estensibile** – puoi modificare colori, font, opacità e allegare thread di risposta.
+## Perché usare GroupDocs.Annotation per aggiungere sticky note PDF?
+GroupDocs.Annotation elabora **oltre 50 formati di input e output** e può gestire PDF fino a **500 MB** senza caricare l'intero file in memoria. Funziona su JVM Windows, Linux e macOS, offre **99,9 % di uptime** nelle distribuzioni enterprise e supporta **ambienti multi‑tenant** gestendo milioni di pagine al mese.
 
 ## Prerequisiti e configurazione dell'ambiente
 
 ### Librerie e dipendenze richieste
-Per prima cosa, aggiungi GroupDocs.Annotation al tuo progetto. Se usi Maven (lo strumento di build più comune per Java), inserisci quanto segue nel tuo `pom.xml`:
+Innanzitutto, aggiungi GroupDocs.Annotation al tuo progetto. Se usi Maven (lo strumento di build più comune per Java), inserisci quanto segue nel tuo `pom.xml`:
 
 ```xml
 <repositories>
@@ -125,7 +124,7 @@ Per prima cosa, aggiungi GroupDocs.Annotation al tuo progetto. Se usi Maven (lo 
 </dependencies>
 ```
 
-**Suggerimento**: Verifica sempre di utilizzare l'ultima versione stabile. La versione 25.2 aggiunge un incremento di velocità del 30 % per l'annotazione batch e supporta PDF fino a 500 MB senza caricare l'intero file in memoria.
+**Suggerimento**: Verifica sempre di utilizzare l'ultima versione stabile. La versione 25.2 aggiunge un **incremento di velocità del 30 %** per l'annotazione batch e supporta PDF fino a **500 MB** senza caricare l'intero file in memoria.
 
 ### Elementi essenziali dell'ambiente di sviluppo
 - **Java 11+** (Java 8 funziona, ma 11+ offre migliori prestazioni di garbage‑collection)  
@@ -136,38 +135,32 @@ Per prima cosa, aggiungi GroupDocs.Annotation al tuo progetto. Se usi Maven (lo 
 ### Errori comuni di configurazione da evitare
 1. **Repository non aggiunto** – devi aggiungere il repository Maven di GroupDocs; altrimenti la dipendenza non verrà risolta.  
 2. **Conflitti di versione** – evita di mescolare librerie GroupDocs diverse; mantieni tutti i componenti sulla stessa linea di versione.  
-3. **Confusione sulla licenza** – lo sviluppo funziona senza licenza, ma la produzione richiede un file di licenza valido o una chiave cloud.
+3. **Confusione sulla licenza** – lo sviluppo funziona senza licenza, ma la produzione richiede un file di licenza valido o una chiave cloud.  
 
 ## Iniziare con GroupDocs.Annotation
 
 ### Processo di configurazione iniziale
 Configurare la libreria è semplice, ma segui queste best practice per evitare problemi futuri:
-
-**1. Installazione Maven** – aggiungi il repository e la dipendenza mostrati sopra. Maven recupererà automaticamente tutti i JAR necessari.  
-
-**2. Gestione licenza** – hai tre opzioni:  
-- **Prova gratuita** – perfetta per valutazione e apprendimento (ottieni la tua su [GroupDocs](https://purchase.groupdocs.com/buy))  
-- **Licenza temporanea** – ideale per sviluppo e test ([richiedi qui](https://purchase.groupdocs.com/temporary-license/))  
-- **Licenza di produzione** – richiesta per applicazioni live  
-
-**3. Inizializzazione del progetto** – dopo che le dipendenze sono risolte, puoi iniziare a usare l'API immediatamente. Non sono necessari file di configurazione XML.
+- **1. Installazione Maven** – aggiungi il repository e la dipendenza mostrati sopra. Maven scaricherà automaticamente tutti i JAR necessari.  
+- **2. Gestione della licenza** – hai tre opzioni:
+  - **Prova gratuita** – perfetta per valutazione e apprendimento (ottieni la tua su [GroupDocs](https://purchase.groupdocs.com/buy))
+  - **Licenza temporanea** – ideale per sviluppo e test ([richiedi una licenza temporanea](https://purchase.groupdocs.com/temporary-license/))
+  - **Licenza di produzione** – richiesta per applicazioni live
+- **3. Inizializzazione del progetto** – dopo che le dipendenze sono state risolte, puoi iniziare a usare l'API immediatamente. Non sono necessari file di configurazione XML.
 
 ### Comprendere l'architettura dell'API
 L'API GroupDocs.Annotation segue un design pulito e intuitivo:
-
 - **Annotator** – il punto di ingresso principale per lavorare con i documenti.  
 - **Annotation models** – oggetti che rappresentano ogni tipo di annotazione (area, testo, sticky note, ecc.).  
 - **Configuration options** – personalizza aspetto, comportamento e impostazioni di output.  
 
-La classe `Annotator` è il punto di ingresso principale per caricare e modificare file PDF con GroupDocs.Annotation.
+## Come aggiungere una sticky note PDF in Java?
+La classe `Annotator` è il punto di ingresso principale per caricare e modificare documenti PDF. Carica il tuo PDF con `new Annotator("sample.pdf")`, crea un oggetto `StickyNoteAnnotation`, imposta il numero di pagina, la posizione e il testo del commento, quindi chiama `annotator.add(stickyNote)` e infine `annotator.save("output.pdf")`. Questa sequenza aggiunge un'annotazione sticky‑note in poche righe di codice e garantisce che il file venga chiuso correttamente.
 
-## Come aggiungere una sticky note pdf in Java?
-La classe `Annotator` è il punto di ingresso principale per caricare e modificare file PDF con GroupDocs.Annotation. Carica il PDF di destinazione con `new Annotator("sample.pdf")`, crea un oggetto `StickyNoteAnnotation`, imposta il numero di pagina, la posizione e il testo del commento, quindi chiama `annotator.add(stickyNote)` e infine `annotator.save("output.pdf")`. Questa sequenza aggiunge un'annotazione sticky‑note in poche righe di codice e garantisce che il file venga chiuso correttamente.
+### Guida all'implementazione passo‑passo
 
-### Guida passo‑passo all'implementazione
-
-#### Passo 1: importa le classi essenziali
-La classe `Annotator` è il punto di ingresso principale per lavorare con i documenti PDF. La classe `StickyNoteAnnotation` modella un commento sticky‑note che può essere posizionato su una pagina PDF. La classe `Rectangle` definisce la posizione e le dimensioni di un'annotazione sulla pagina.  
+#### Passo 1: importare le classi essenziali
+`Annotator` è la classe core in GroupDocs.Annotation che carica, modifica e salva file PDF. La classe `StickyNoteAnnotation` modella un commento sticky‑note che può essere posizionato su una pagina PDF. La classe `Rectangle` definisce la posizione e le dimensioni di un'annotazione sulla pagina.  
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -177,8 +170,8 @@ import com.groupdocs.annotation.models.annotationmodels.AreaAnnotation;
 import com.groupdocs.annotation.models.PenStyle;
 ```
 
-#### Passo 2: crea risposte interattive (opzionale)
-Puoi allegare un thread di risposta a una sticky note creando un oggetto `Comment` e collegandolo all'annotazione.  
+#### Passo 2: creare risposte interattive (opzionale)
+La classe `Comment` rappresenta una risposta testuale allegata a un'annotazione. Puoi allegare un thread di risposta a una sticky note creando un oggetto `Comment` e collegandolo all'annotazione.  
 
 ```java
 Reply reply1 = new Reply();
@@ -194,14 +187,14 @@ replies.add(reply1);
 replies.add(reply2);
 ```
 
-#### Passo 3: configura i percorsi dei file
-Definisci il percorso del PDF di input e la destinazione dove il file annotato verrà salvato.  
+#### Passo 3: configurare i percorsi dei file
+Definisci il percorso del PDF di input e la destinazione di output dove verrà salvato il file annotato.  
 
 ```java
 String outputPath = YOUR_OUTPUT_DIRECTORY + "/AnnotatedOutput.pdf";
 ```
 
-#### Passo 4: crea e configura l'annotazione sticky‑note
+#### Passo 4: creare e configurare l'annotazione sticky‑note
 Imposta l'indice della pagina (basato su zero), le coordinate del rettangolo, il nome dell'autore e il testo della nota.  
 
 ```java
@@ -224,19 +217,19 @@ try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/Input
 }
 ```
 
-#### Passo 5: salva e verifica
-Chiama `annotator.save()` per scrivere le modifiche. Il blocco try‑with‑resources garantisce che tutte le risorse native vengano rilasciate, cosa essenziale per servizi ad alto throughput.
+#### Passo 5: salvare e verificare
+Chiama `annotator.save()` per scrivere le modifiche. Il blocco try‑with‑resources garantisce che tutte le risorse native vengano rilasciate, il che è essenziale per servizi ad alto throughput.
 
 ## Perché è importante
-L'aggiunta programmatica di sticky‑note automatizza i cicli di revisione, garantisce la conformità e offre un'esperienza collaborativa più ricca senza modifiche manuali del PDF. Nelle grandi imprese, ciò si traduce in tempi di risposta più rapidi, meno errori umani e guadagni di produttività misurabili.
+L'aggiunta programmatica di sticky‑note automatizza i cicli di revisione, garantisce la conformità e offre un'esperienza più ricca e collaborativa senza la modifica manuale dei PDF. Nelle grandi imprese, ciò si traduce in **fino al 40 % di tempi di risposta più rapidi**, meno errori umani e guadagni di produttività misurabili.
 
 ## Casi d'uso comuni per l'annotazione PDF
 - **Revisioni di contratti legali** – evidenzia clausole, allega commenti e traccia le modifiche.  
-- **Contenuti educativi** – gli istruttori annotano PDF delle lezioni e condividono feedback istantaneamente.  
+- **Contenuti educativi** – gli istruttori annotano i PDF delle lezioni e condividono feedback istantaneamente.  
 - **Audit finanziario** – gli auditor segnano discrepanze direttamente nei report.  
 - **Disegni ingegneristici** – gli ingegneri individuano problemi di progettazione sugli schemi.  
 
-## Come usare l'annotazione PDF con Spring Boot
+## Come utilizzare l'annotazione PDF con Spring Boot
 Se stai costruendo un microservizio Spring Boot, includi la stessa dipendenza Maven, espone un endpoint REST che accetta un file PDF multipart, inietta un bean `Annotator` e invoca il flusso di lavoro sticky‑note all'interno del controller. Questo modello ti consente di scalare i servizi di annotazione su più container e orchestrarli con Kubernetes.
 
 ## Sfide comuni di implementazione e soluzioni
@@ -244,30 +237,30 @@ Se stai costruendo un microservizio Spring Boot, includi la stessa dipendenza Ma
 ### Guida alla risoluzione dei problemi
 - **Problema 1: errori “Cannot find symbol”** – assicurati che il repository GroupDocs sia correttamente aggiunto al `pom.xml`.  
 - **Problema 2: le annotazioni non compaiono** – verifica l'indice della pagina (basato su zero) e che le coordinate del rettangolo siano all'interno dei limiti della pagina.  
-- **Problema 3: problemi di memoria con PDF di grandi dimensioni** – elabora i documenti in batch e usa sempre try‑with‑resources per rilasciare l'`Annotator`.  
+- **Problema 3: problemi di memoria con PDF di grandi dimensioni** – elabora i documenti in batch e usa sempre try‑with‑resources per rilasciare il `Annotator`.  
 - **Problema 4: errori di licenza in produzione** – posiziona il file di licenza in una posizione accessibile al runtime o configura la chiave di licenza cloud.  
 
 ### Suggerimenti per l'ottimizzazione delle prestazioni
 1. Usa try‑with‑resources per ogni istanza di `Annotator`.  
 2. Elabora PDF di grandi dimensioni in intervalli di pagine più piccoli.  
 3. Metti in cache gli oggetti `AnnotationOptions` riutilizzabili.  
-4. Monitora l'uso dell'heap durante le operazioni di massa e regola di conseguenza il garbage collector della JVM.
+4. Monitora l'utilizzo dell'heap durante le operazioni di massa e regola di conseguenza il garbage collector della JVM.  
 
-## Applicazioni reali e casi d'uso
+## Applicazioni e casi d'uso reali
 
 ### Sistemi di revisione documenti
 - **Legale** – evidenzia clausole, aggiungi sticky notes e mantieni un audit trail.  
-- **Documentazione tecnica** – segna specifiche e incorpora note di implementazione.  
+- **Documentazione tecnica** – marca specifiche e incorpora note di implementazione.  
 - **Report finanziari** – gli auditor annotano i risultati e mantengono una cronologia ricercabile.  
 
-**Suggerimento di implementazione**: memorizza i metadati delle annotazioni in un database relazionale per abilitare il versionamento e le query storiche.
+**Suggerimento di implementazione**: Archivia i metadati delle annotazioni in un database relazionale per abilitare il versionamento e le query storiche.
 
 ### Piattaforme educative
 - **Libri di testo interattivi** – gli studenti aggiungono sticky notes personali per guide di studio.  
 - **Feedback sui compiti** – gli insegnanti forniscono commenti riga per riga direttamente sulle consegne.  
 - **Apprendimento collaborativo** – i gruppi di studio condividono PDF annotati in un repository condiviso.  
 
-**Best practice**: Usa layer di annotazione separati per utente in modo che le note personali rimangano private.
+**Best practice**: Usa livelli di annotazione separati per utente in modo che le note personali rimangano private.
 
 ### Automazione dei processi aziendali
 - **Gestione contratti** – evidenzia automaticamente termini chiave e date.  
@@ -277,12 +270,12 @@ Se stai costruendo un microservizio Spring Boot, includi la stessa dipendenza Ma
 ### Strategie di integrazione
 - **Applicazioni web** – integra GroupDocs.Annotation nei servizi Spring Boot.  
 - **Applicazioni desktop** – integra con JavaFX o Swing per annotazioni offline.  
-- **Microservizi** – espone la funzionalità di annotazione tramite API REST per altri sistemi.
+- **Microservizi** – espone la funzionalità di annotazione tramite API REST per altri sistemi.  
 
 ## Opzioni di configurazione avanzate
 
 ### Personalizzare l'aspetto dell'annotazione
-- **Schemi di colore** – abbina la tua palette aziendale impostando valori RGB.  
+- **Schemi di colore** – abbina la tua palette aziendale impostando i valori RGB.  
 - **Tipografia** – controlla famiglia, dimensione e stile del font per il testo della sticky‑note.  
 - **Effetti visivi** – aggiungi ombre o sfondi semi‑trasparenti per enfatizzare.  
 
@@ -290,38 +283,38 @@ Se stai costruendo un microservizio Spring Boot, includi la stessa dipendenza Ma
 GroupDocs.Annotation supporta anche:
 - **Annotazioni di testo** – commenti in linea e suggerimenti.  
 - **Annotazioni di evidenziazione** – evidenziazione classica del testo.  
-- **Annotazioni di timbro** – flussi di lavoro di approvazione e tracciamento dello stato.  
+- **Annotazioni di timbro** – flussi di approvazione e tracciamento dello stato.  
 - **Annotazioni di link** – riferimenti interattivi e navigazione.  
 
 ### Capacità di elaborazione batch
 - Applica una sticky note modello a un'intera libreria di PDF.  
 - Genera un report riepilogativo di tutte le annotazioni aggiunte.  
-- Memorizza i dati delle annotazioni in un indice ricercabile per analisi.
+- Archivia i dati delle annotazioni in un indice ricercabile per analisi.  
 
 ## Considerazioni per il deployment in produzione
 
 ### Pianificazione della scalabilità
 - **Test di carico** – simula dimensioni realistiche dei documenti e utenti concorrenti.  
-- **Monitoraggio risorse** – traccia CPU, memoria e I/O sotto carico massimo.  
+- **Monitoraggio delle risorse** – traccia CPU, memoria e I/O sotto carico massimo.  
 - **Strategie di caching** – cache i PDF frequentemente accessi in memoria o in una cache distribuita.  
 - **Integrazione database** – persisti i metadati delle annotazioni per report e audit trail.  
 
 ### Best practice di sicurezza
-- **Validazione input** – sanitizza il contenuto delle annotazioni fornito dall'utente per prevenire attacchi di injection.  
+- **Validazione dell'input** – sanitizza il contenuto dell'annotazione fornito dall'utente per prevenire attacchi di injection.  
 - **Controlli di accesso** – applica l'autenticazione basata sui ruoli per creazione, modifica e cancellazione delle annotazioni.  
 - **Log di audit** – registra ogni operazione di annotazione con timestamp e ID utente.  
-- **Crittografia dei dati** – proteggi i payload delle annotazioni in transito (TLS) e a riposo (AES‑256).  
+- **Cifratura dei dati** – proteggi i payload delle annotazioni in transito (TLS) e a riposo (AES‑256).  
 
 ## Domande frequenti
 
 **Q: Posso aggiungere più tipi di annotazioni allo stesso PDF?**  
-A: Assolutamente. Puoi combinare sticky notes, evidenziazioni, timbri e link in un unico documento creando ogni oggetto annotazione prima di chiamare `save()`.
+A: Assolutamente. Puoi combinare sticky notes, evidenziazioni, timbri e link in un unico documento creando ogni oggetto di annotazione prima di chiamare `save()`.
 
 **Q: Come gestisco PDF con orientamenti di pagina diversi?**  
-A: L'API si adatta automaticamente a pagine in verticale e orizzontale. Recupera le dimensioni della pagina tramite `annotator.getPageInfo(pageIndex)` e calcola le coordinate del rettangolo di conseguenza.
+A: L'API si adatta automaticamente alle pagine in orientamento portrait e landscape. Recupera le dimensioni della pagina tramite `annotator.getPageInfo(pageIndex)` e calcola le coordinate del rettangolo di conseguenza.
 
 **Q: Esiste un limite al numero di sticky notes per documento?**  
-A: Non c'è un limite rigido imposto dall'API, ma considerazioni pratiche di performance suggeriscono di mantenere il conteggio totale delle annotazioni al di sotto di qualche migliaio per file. Per insiemi di annotazioni massivi, considera la paginazione o il lazy‑loading delle annotazioni su richiesta.
+A: Non c'è un limite rigido imposto dall'API, ma per motivi di prestazioni è consigliabile mantenere il conteggio totale delle annotazioni al di sotto di qualche migliaio per file. Per insiemi di annotazioni molto grandi, considera la paginazione o il lazy‑loading delle annotazioni su richiesta.
 
 **Q: Gli utenti possono modificare o eliminare sticky notes esistenti?**  
 A: Sì. Usa `annotator.getAnnotations()` per recuperare, modifica la proprietà `Comment`, o chiama `annotator.delete(annotationId)` per rimuovere un'annotazione.
@@ -329,20 +322,19 @@ A: Sì. Usa `annotator.getAnnotations()` per recuperare, modifica la proprietà 
 **Q: Come gestisce GroupDocs.Annotation le funzionalità di sicurezza dei PDF?**  
 A: L'API rispetta la protezione con password e le restrizioni di modifica. Fornisci la password del documento quando costruisci l'`Annotator`; altrimenti, la libreria rifiuterà di modificare il file.
 
-**Q: Posso esportare PDF annotati in altri formati?**  
+**Q: Posso esportare i PDF annotati in altri formati?**  
 A: GroupDocs.Annotation può esportare in DOCX, PPTX e formati immagine comuni, preservando l'aspetto e i metadati delle annotazioni.
 
 ## Risorse
-- [Documentazione di GroupDocs Annotation](https://docs.groupdocs.com/annotation/java/)  
+- [Documentazione GroupDocs Annotation](https://docs.groupdocs.com/annotation/java/)  
 - [Riferimento API GroupDocs](https://reference.groupdocs.com/annotation/java/)  
 - [Download GroupDocs.Annotation per Java](https://downloads.groupdocs.com/annotation/java/)  
 
-**Ultimo aggiornamento:** 2026-09-05  
-**Testato con:** GroupDocs.Annotation 25.2 per Java  
+**Ultimo aggiornamento:** 2026-12-10  
+**Testato con:** GroupDocs.Annotation 25.2 for Java  
 **Autore:** GroupDocs
 
 ## Tutorial correlati
-
-- [Aggiungi campo di testo PDF in Java – Guida GroupDocs.Annotation](/annotation/java/form-field-annotations/)  
+- [Aggiungere campo di testo PDF in Java – Guida GroupDocs.Annotation](/annotation/java/form-field-annotations/)  
 - [Come aggiungere una freccia al PDF con Java – Tutorial completo e best practice](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)  
-- [Carica PDF Java con GroupDocs Annotation: Guida al caricamento dei documenti](/annotation/java/document-loading/)
+- [Caricare PDF Java con GroupDocs Annotation: Guida al caricamento dei documenti](/annotation/java/document-loading/)

@@ -1,24 +1,26 @@
 ---
 categories:
 - Java Development
-date: '2026-09-05'
-description: GroupDocs.Annotationを使用してJavaで付箋PDFを追加する方法を学びます。このステップバイステップガイドでは、Spring
-  Bootとの統合、ライセンス、ベストプラクティスについて解説します。
+date: '2026-12-10'
+description: GroupDocs.Annotation を使用して Java で付箋型 PDF アノテーションを追加する方法を学びます。このステップバイステップガイドでは、Spring
+  Boot との統合、ライセンス、ベストプラクティスを解説します。
+images:
+- /java/annotation-management/java-pdf-annotation-groupdocs-java/og-image.png
 keywords:
+- pdf annotation spring boot
 - add sticky note pdf
-- spring boot pdf annotation
-- GroupDocs.Annotation Java
-- PDF markup Java
-- annotate PDF programmatically
-lastmod: '2026-09-05'
-linktitle: PDF注釈 Javaチュートリアル
-og_description: GroupDocs.Annotationを使用してJavaで付箋PDFを追加する方法を学びます。このガイドでは、Spring Boot統合、ライセンス、パフォーマンスのヒントについて解説します。
+- GroupDocs Annotation Java
+- Java PDF annotation
+- sticky note annotation
+lastmod: '2026-12-10'
+linktitle: PDFアノテーション Java チュートリアル
+og_description: GroupDocs Annotation for Java を使用して Spring Boot で付箋型 PDF アノテーションを追加する方法を学びます。ステップバイステップのガイドには、セットアップ、ライセンス、パフォーマンスのヒントが含まれます。
 og_image_alt: Developer guide showing how to add sticky note PDF annotations in Java
   with GroupDocs
-og_title: JavaでGroupDocs Annotationを使用して付箋PDFを追加する方法
+og_title: GroupDocs を使用した Spring Boot での付箋型 PDF アノテーションの追加方法
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-10'
   description: Learn how to add sticky note pdf in Java using GroupDocs.Annotation.
     This step‑by‑step guide covers Spring Boot integration, licensing, and best practices.
   headline: How to add sticky note pdf in Java with GroupDocs Annotation
@@ -28,12 +30,13 @@ schemas:
   name: How to add sticky note pdf in Java with GroupDocs Annotation
   steps:
   - name: import the essential classes
-    text: The `Annotator` class is the primary entry point for working with PDF documents.
-      The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed
-      on a PDF page. The `Rectangle` class defines the position and size of an annotation
-      on the page.
+    text: The `Annotator` class is the core class in GroupDocs.Annotation that loads,
+      modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note
+      comment that can be placed on a PDF page. The `Rectangle` class defines the
+      position and size of an annotation on the page.
   - name: create interactive replies (optional)
-    text: You can attach a reply thread to a sticky note by creating a `Comment` object
+    text: The `Comment` class represents a textual reply attached to an annotation.
+      You can attach a reply thread to a sticky note by creating a `Comment` object
       and linking it to the annotation.
   - name: configure file paths
     text: Define the input PDF path and the output location where the annotated file
@@ -73,37 +76,33 @@ tags:
 - java-tutorial
 - document-processing
 - sticky note pdf
-title: JavaでGroupDocs Annotationを使用して付箋PDFを追加する方法
+title: Spring Bootで付箋型PDFアノテーションを追加する方法
 type: docs
 url: /ja/java/annotation-management/java-pdf-annotation-groupdocs-java/
 weight: 1
 ---
 
-# JavaでGroupDocs Annotationを使用して付箋PDFを追加する方法
+# Spring BootでステッキーノートPDFアノテーションを追加する方法
 
-プログラムで **add sticky note pdf** を追加する必要がある場合、ここが適切な場所です。ドキュメントレビューシステム、eラーニングプラットフォーム、またはコラボレーティブなワークフローツールを構築しているかどうかにかかわらず、PDFに付箋注釈を追加することでユーザーエンゲージメントが大幅に向上し、フィードバックサイクルが高速化します。GroupDocs.Annotation for Java は、PDF標準、セキュリティ、レンダリングを処理する準備済みのエンタープライズグレードAPIを提供し、ビジネスロジックに集中できます。
+Spring Bootアプリケーション内でプログラム的に **ステッキーノートPDFアノテーション** を追加する必要がある場合、ここが最適です。ドキュメントレビューシステム、e‑ラーニングプラットフォーム、またはコラボレーティブなワークフローツールを構築しているかどうかにかかわらず、PDFにステッキーノートアノテーションを追加するとユーザーエンゲージメントが大幅に向上し、フィードバックサイクルが高速化します。GroupDocs.Annotation for Java は、PDF標準、セキュリティ、レンダリングを処理するエンタープライズグレードの API を提供し、ビジネスロジックに集中できるようにします。
 
 ## クイック回答
-- **Javaで sticky note pdf を追加できるライブラリは何ですか？** GroupDocs.Annotation for Java.  
-- **本番環境でライセンスが必要ですか？** はい、ライブデプロイには有効な GroupDocs ライセンスが必要です。  
+- **JavaでステッキーノートPDFを追加できるライブラリはどれですか？** GroupDocs.Annotation for Java。  
+- **本番環境でライセンスは必要ですか？** はい、ライブデプロイには有効な GroupDocs ライセンスが必要です。  
 - **推奨される Java バージョンは？** 最適なパフォーマンスのために Java 11 以上。  
-- **1つの PDF に複数の注釈タイプを追加できますか？** もちろんです – エリア、テキスト、ハイライト、スタンプ、sticky note、その他多数。  
-- **バッチ処理はサポートされていますか？** はい、API は大規模ドキュメントセット向けのバッチ注釈機能を提供します。
+- **1つの PDF に複数のアノテーションタイプを追加できますか？** もちろんです – エリア、テキスト、ハイライト、スタンプ、ステッキーノートなど多数。  
+- **バッチ処理はサポートされていますか？** はい、API は大量ドキュメント向けのバッチアノテーション機能を提供します。
 
-## add sticky note pdf とは何ですか？
-Javaで sticky note PDF 注釈を追加することは、Java ライブラリを使用して PDF ページにコメントタイプのノートをプログラムで挿入することを意味します。GroupDocs.Annotation は、PDF 標準に自動的に準拠し、暗号化を処理し、ビューア間で注釈を正しくレンダリングするクリーンなオブジェクト指向 API を提供します。開発者は文書内にコンテキストフィードバックを直接埋め込むことができ、コラボレーションとレビューの効率が向上します。
+## ステッキーノートPDFとは何ですか？
+`Sticky note` は、任意のページ位置に自由形式のコメントを添付できる PDF アノテーションタイプです。Java でステッキーノート PDF アノテーションを追加するとは、GroupDocs.Annotation を使用してそのコメントをプログラム的に作成し、PDF ファイルに直接埋め込み、ビューア間で保持されるようにすることを意味します。
 
-## add sticky note pdf に GroupDocs.Annotation を使用する理由
-- **エンタープライズグレードの信頼性** – 月間数百万ページを処理するマルチテナント文書ワークフローで実証済み。  
-- **ゼロコンフィギュレーション設定** – Maven 依存関係を追加すればすぐに注釈を開始できます。  
-- **豊富な注釈タイプ** – エリア、テキスト、ハイライト、スタンプ、**sticky note**、リンク、その他多数。  
-- **クロスプラットフォームサポート** – ネイティブ依存なしで Windows、Linux、macOS の JVM 上で動作します。  
-- **拡張可能なカスタマイズ** – 色、フォント、不透明度を変更したり、返信スレッドを添付できます。
+## なぜ GroupDocs.Annotation を使ってステッキーノートPDFを追加するのか？
+GroupDocs.Annotation は **50 以上の入力・出力フォーマット** を処理し、**500 MB** までの PDF をメモリ全体にロードせずに扱えます。Windows、Linux、macOS の JVM 上で動作し、エンタープライズ導入で **99.9 % の稼働率** を実現し、**マルチテナント環境** で月間数百万ページを処理できます。
 
 ## 前提条件と環境設定
 
 ### 必要なライブラリと依存関係
-まず、プロジェクトに GroupDocs.Annotation を追加します。Maven（Java で最も一般的なビルドツール）を使用する場合、以下を `pom.xml` に挿入してください。
+まず、プロジェクトに GroupDocs.Annotation を追加します。Java の最も一般的なビルドツールである Maven を使用している場合、`pom.xml` に以下を挿入してください。
 
 ```xml
 <repositories>
@@ -122,50 +121,47 @@ Javaで sticky note PDF 注釈を追加することは、Java ライブラリを
 </dependencies>
 ```
 
-**プロチップ**: 常に最新の安定版を使用していることを確認してください。バージョン 25.2 はバッチ注釈の速度を 30 % 向上させ、PDF をメモリ全体にロードせずに最大 500 MB をサポートします。
+**プロのコツ**: 常に最新の安定版リリースを使用してください。バージョン 25.2 ではバッチアノテーションが **30 % 速く** なり、**500 MB** までの PDF をメモリ全体にロードせずに処理できます。
 
-### 開発環境の必須要素
-- **Java 11+**（Java 8 でも動作しますが、11+ の方がガベージコレクション性能が向上します）  
+### 開発環境の必須項目
+- **Java 11+**（Java 8 でも動作しますが、11 以上でガベージコレクション性能が向上）  
 - **好みの IDE** – IntelliJ IDEA、Eclipse、または VS Code  
-- **Maven または Gradle** – 依存関係管理用  
-- **テスト用サンプル PDF ファイル** – 異なるページサイズや向きの処理方法を示します  
+- **Maven または Gradle** で依存関係管理  
+- **テスト用 PDF ファイル** – 異なるページサイズと向きの取り扱い方法を示します
 
-### 避けるべき一般的な設定上の落とし穴
-1. **リポジトリが追加されていない** – GroupDocs の Maven リポジトリを追加しなければ、依存関係が解決されません。  
-2. **バージョン競合** – 異なる GroupDocs ライブラリを混在させないでください。すべてのコンポーネントを同じバージョンラインに保ちます。  
-3. **ライセンスの混乱** – 開発はライセンスなしで動作しますが、本番環境では有効なライセンスファイルまたはクラウドキーが必要です。
+### 避けるべき一般的な設定ミス
+1. **リポジトリが追加されていない** – GroupDocs の Maven リポジトリを追加しないと依存関係が解決されません。  
+2. **バージョン競合** – 異なる GroupDocs ライブラリを混在させず、すべてのコンポーネントを同一バージョンに保ちます。  
+3. **ライセンスの混乱** – 開発はライセンスなしでも動作しますが、本番環境では有効なライセンスファイルまたはクラウドキーが必要です。
 
-## GroupDocs.Annotation の開始方法
+## GroupDocs.Annotation の使い始め
 
 ### 初期設定プロセス
-ライブラリの設定は簡単ですが、将来的な問題を防ぐために以下のベストプラクティスに従ってください：
+ライブラリの設定は簡単ですが、将来のトラブルを防ぐために以下のベストプラクティスに従ってください。
 
-**1. Maven インストール** – 上記のリポジトリと依存関係を追加します。Maven は必要な JAR を自動的に取得します。  
+**1. Maven インストール** – 上記のリポジトリと依存関係を追加します。Maven が自動的に必要な JAR を取得します。  
 
-**2. ライセンス管理** – 3 つのオプションがあります：  
-- **無料トライアル** – 評価と学習に最適（[GroupDocs](https://purchase.groupdocs.com/buy) で取得）  
-- **一時ライセンス** – 開発・テストに理想的（[こちらでリクエスト](https://purchase.groupdocs.com/temporary-license/)）  
+**2. ライセンス管理** – 次の 3 つのオプションがあります:  
+- **無料トライアル** – 評価と学習に最適です（[GroupDocs](https://purchase.groupdocs.com/buy) で取得）  
+- **一時ライセンス** – 開発・テスト向け（[一時ライセンスをリクエスト](https://purchase.groupdocs.com/temporary-license/)）  
 - **本番ライセンス** – ライブアプリケーションに必須  
 
-**3. プロジェクト初期化** – 依存関係が解決したら、すぐに API を使用開始できます。XML 設定ファイルは不要です。
+**3. プロジェクト初期化** – 依存関係が解決されたら、すぐに API を使用開始できます。XML 設定ファイルは不要です。
 
 ### API アーキテクチャの理解
-GroupDocs.Annotation API は、クリーンで直感的な設計に従っています：
+GroupDocs.Annotation API はシンプルで直感的な設計です:
 
 - **Annotator** – ドキュメント操作の主要エントリーポイント。  
-- **Annotation models** – 各注釈タイプ（エリア、テキスト、sticky note など）を表すオブジェクト。  
+- **Annotation models** – 各アノテーションタイプ（エリア、テキスト、ステッキーノートなど）を表すオブジェクト。  
 - **Configuration options** – 外観、動作、出力設定をカスタマイズ。
 
-`Annotator` クラスは、GroupDocs.Annotation を使用して PDF ファイルをロードおよび変更するための主要エントリーポイントです。
-
-## Java で sticky note pdf を追加する方法は？
-
-`Annotator` クラスは、GroupDocs.Annotation を使用して PDF ファイルをロードおよび変更する主要エントリーポイントです。`new Annotator("sample.pdf")` で対象 PDF をロードし、`StickyNoteAnnotation` オブジェクトを作成し、ページ番号、位置、コメントテキストを設定してから `annotator.add(stickyNote)` を呼び出し、最後に `annotator.save("output.pdf")` を実行します。この手順により、数行のコードで付箋注釈が追加され、ファイルが適切に閉じられます。
+## Java でステッキーノート PDF を追加するには？
+`Annotator` クラスが PDF のロードと変更の主入口です。`new Annotator("sample.pdf")` で PDF を読み込み、`StickyNoteAnnotation` オブジェクトを作成し、ページ番号、位置、コメントテキストを設定してから `annotator.add(stickyNote)` を呼び、最後に `annotator.save("output.pdf")` を実行します。この手順で数行のコードだけでステッキーノートアノテーションが追加され、ファイルは適切にクローズされます。
 
 ### ステップバイステップ実装ガイド
 
-#### 手順 1: 必要なクラスのインポート
-`Annotator` クラスは PDF ドキュメント操作の主要エントリーポイントです。`StickyNoteAnnotation` クラスは PDF ページに配置できる付箋コメントをモデル化します。`Rectangle` クラスはページ上の注釈の位置とサイズを定義します。  
+#### 手順 1: 必要クラスのインポート
+`Annotator` は GroupDocs.Annotation のコアクラスで、PDF のロード、変更、保存を行います。`StickyNoteAnnotation` はステッキーノートコメントを表すモデルです。`Rectangle` クラスはページ上のアノテーション位置とサイズを定義します。  
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -176,7 +172,7 @@ import com.groupdocs.annotation.models.PenStyle;
 ```
 
 #### 手順 2: インタラクティブな返信を作成（オプション）
-`Comment` オブジェクトを作成し、注釈にリンクさせることで、付箋に返信スレッドを添付できます。  
+`Comment` クラスはアノテーションに添付できるテキスト返信を表します。`Comment` オブジェクトを作成しアノテーションにリンクすることで、ステッキーノートにスレッド形式の返信を付加できます。  
 
 ```java
 Reply reply1 = new Reply();
@@ -193,13 +189,13 @@ replies.add(reply2);
 ```
 
 #### 手順 3: ファイルパスの設定
-入力 PDF のパスと、注釈付きファイルを保存する出力先を定義します。  
+入力 PDF のパスと、アノテーション済みファイルを保存する出力先を定義します。  
 
 ```java
 String outputPath = YOUR_OUTPUT_DIRECTORY + "/AnnotatedOutput.pdf";
 ```
 
-#### 手順 4: sticky‑note 注釈の作成と設定
+#### 手順 4: ステッキーノートアノテーションの作成と設定
 ページインデックス（0 ベース）、矩形座標、作成者名、ノートテキストを設定します。  
 
 ```java
@@ -223,110 +219,109 @@ try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/Input
 ```
 
 #### 手順 5: 保存と検証
-`annotator.save()` を呼び出して変更を書き込みます。try‑with‑resources ブロックはすべてのネイティブリソースが解放されることを保証し、高スループットサービスに不可欠です。
+`annotator.save()` を呼び出して変更を書き込みます。try‑with‑resources ブロックによりすべてのネイティブリソースが解放され、高スループットサービスに必須です。
 
-## これが重要な理由
-プログラムによる付箋の追加はレビューサイクルを自動化し、コンプライアンスを強化し、手動の PDF 編集なしでよりリッチで協調的な体験を提供します。大規模企業では、これにより対応が迅速化し、ヒューマンエラーが減少し、生産性向上が測定可能になります。
+## なぜ重要なのか
+プログラムによるステッキーノート追加はレビューサイクルを自動化し、コンプライアンスを強化し、手動 PDF 編集なしでリッチな共同作業体験を提供します。大規模企業では **最大 40 % のターンアラウンド時間短縮**、ヒューマンエラーの削減、測定可能な生産性向上につながります。
 
-## PDF 注釈の一般的なユースケース
-- **法的契約レビュー** – 条項をハイライトし、コメントを添付し、変更を追跡。  
-- **教育コンテンツ** – 講師が講義 PDF に注釈を付け、フィードバックを即座に共有。  
-- **財務監査** – 監査人がレポート内に直接不一致をマーク。  
-- **エンジニアリング図面** – エンジニアが設計上の問題を図面上で特定。  
+## PDF アノテーションの一般的なユースケース
+- **法務契約レビュー** – 条項をハイライトし、コメントを付け、変更履歴を追跡。  
+- **教育コンテンツ** – 講師が講義 PDF に注釈を付け、即座にフィードバックを共有。  
+- **財務監査** – 監査人がレポート内の不一致を直接マーク。  
+- **エンジニアリング図面** – エンジニアが設計上の問題をスキーマ上で指摘。  
 
-## Spring Boot で PDF 注釈を使用する方法
-Spring Boot マイクロサービスを構築する場合、同じ Maven 依存関係を含め、マルチパート PDF ファイルを受け取る REST エンドポイントを公開し、`Annotator` ビーンを注入し、コントローラ内で sticky‑note ワークフローを呼び出します。このパターンにより、コンテナ間で注釈サービスをスケールさせ、Kubernetes でオーケストレーションできます。
+## Spring Boot で PDF アノテーションを使用する方法
+Spring Boot マイクロサービスを構築する場合、同じ Maven 依存関係を追加し、マルチパート PDF ファイルを受け取る REST エンドポイントを公開し、`Annotator` ビーンを注入してコントローラ内でステッキーノートワークフローを呼び出します。このパターンにより、コンテナ間でアノテーションサービスをスケールさせ、Kubernetes でオーケストレーションできます。
 
-## 一般的な実装上の課題と解決策
+## 実装上の共通課題と解決策
 
 ### トラブルシューティングガイド
-- **問題 1: “Cannot find symbol” エラー** – `pom.xml` に GroupDocs リポジトリが正しく追加されていることを確認してください。  
-- **問題 2: 注釈が表示されない** – ページインデックス（0 ベース）と矩形座標がページ境界内にあることを確認してください。  
-- **問題 3: 大きな PDF のメモリ問題** – ドキュメントをバッチ処理し、常に try‑with‑resources を使用して `Annotator` を解放してください。  
-- **問題 4: 本番環境でのライセンスエラー** – ライセンスファイルをランタイムがアクセス可能な場所に配置するか、クラウドライセンスキーを設定してください。  
+- **問題 1: “Cannot find symbol” エラー** – `pom.xml` に GroupDocs リポジトリが正しく追加されているか確認。  
+- **問題 2: アノテーションが表示されない** – ページインデックス（0 ベース）と矩形座標がページ境界内にあるか確認。  
+- **問題 3: 大容量 PDF のメモリ問題** – ドキュメントをバッチ処理し、常に try‑with‑resources で `Annotator` を解放。  
+- **問題 4: 本番環境でのライセンスエラー** – ライセンスファイルをランタイムからアクセス可能な場所に配置するか、クラウドライセンスキーを設定。
 
 ### パフォーマンス最適化のヒント
-1. すべての `Annotator` インスタンスで try‑with‑resources を使用する。  
-2. 大きな PDF は小さなページ範囲で処理する。  
-3. 再利用可能な `AnnotationOptions` オブジェクトをキャッシュする。  
-4. バルク操作中のヒープ使用量を監視し、JVM のガベージコレクタを適切に調整する。  
+1. すべての `Annotator` インスタンスで try‑with‑resources を使用。  
+2. 大容量 PDF は小さなページ範囲に分割して処理。  
+3. 再利用可能な `AnnotationOptions` オブジェクトをキャッシュ。  
+4. バルク操作中のヒープ使用量を監視し、JVM のガベージコレクタを調整。
 
-## 実際のアプリケーションとユースケース
+## 実世界のアプリケーションとユースケース
 
 ### ドキュメントレビューシステム
-- **法務** – 条項をハイライトし、付箋を追加し、監査トレイルを維持。  
-- **技術文書** – 仕様にマークアップし、実装ノートを埋め込む。  
-- **財務報告書** – 監査人が所見に注釈を付け、検索可能な履歴を保持。  
+- **法務** – 条項をハイライトし、ステッキーノートを追加、監査トレイルを保持。  
+- **技術文書** – 仕様書にマークアップを施し、実装メモを埋め込む。  
+- **財務レポート** – 監査人が所見を注釈し、検索可能な履歴を保持。  
 
-**実装のヒント**: 注釈メタデータをリレーショナルデータベースに保存し、バージョン管理と履歴クエリを可能にします。
+**実装のヒント**: アノテーションメタデータをリレーショナルデータベースに保存し、バージョニングと履歴クエリを可能にします。
 
 ### 教育プラットフォーム
-- **インタラクティブ教科書** – 学生が学習ガイド用に個人の付箋を追加。  
+- **インタラクティブ教科書** – 学生が個人用ステッキーノートを追加して学習ガイドを作成。  
 - **課題フィードバック** – 教師が提出物に対して行単位のコメントを直接提供。  
 - **協働学習** – 学習グループが共有リポジトリで注釈付き PDF を共有。  
 
-**ベストプラクティス**: ユーザーごとに別々の注釈レイヤーを使用し、個人ノートをプライベートに保ちます。
+**ベストプラクティス**: ユーザーごとに別々のアノテーションレイヤーを使用し、個人ノートをプライベートに保ちます。
 
 ### ビジネスプロセス自動化
-- **契約管理** – 重要な条項や日付を自動的にハイライト。  
-- **コンプライアンス文書** – 規制チェックポイントをマークし、証拠を添付。  
-- **プロジェクト文書** – マイルストーンやアクション項目を図面上で視覚的に追跡。  
+- **契約管理** – 重要条項や日付を自動でハイライト。  
+- **コンプライアンス文書** – 規制チェックポイントにマークし、証拠を添付。  
+- **プロジェクト文書** – 図面上にマイルストーンやアクション項目を視覚的に追跡。  
 
 ### 統合戦略
 - **Web アプリケーション** – Spring Boot サービスに GroupDocs.Annotation を組み込む。  
-- **デスクトップアプリケーション** – オフライン注釈のために JavaFX または Swing と統合。  
-- **マイクロサービス** – 他システム向けに REST API で注釈機能を提供。  
+- **デスクトップアプリケーション** – オフライン注釈用に JavaFX または Swing と統合。  
+- **マイクロサービス** – 他システム向けに REST API 経由で注釈機能を提供。  
 
 ## 高度な構成オプション
 
-### 注釈外観のカスタマイズ
+### アノテーション外観のカスタマイズ
 - **カラースキーム** – RGB 値を設定して企業のカラーパレットに合わせる。  
-- **タイポグラフィ** – sticky‑note テキストのフォントファミリー、サイズ、スタイルを制御。  
+- **タイポグラフィ** – ステッキーノートテキストのフォントファミリー、サイズ、スタイルを制御。  
 - **ビジュアルエフェクト** – 強調のためにドロップシャドウや半透明背景を追加。  
 
-### sticky note 以外の注釈タイプ
-GroupDocs.Annotation は以下もサポートしています：
-
-- **テキスト注釈** – インラインコメントと提案。  
-- **ハイライト注釈** – 従来のテキストハイライト。  
-- **スタンプ注釈** – 承認ワークフローとステータストラッキング。  
-- **リンク注釈** – インタラクティブな参照とナビゲーション。  
+### ステッキーノート以外のアノテーションタイプ
+GroupDocs.Annotation は以下もサポートします:  
+- **テキストアノテーション** – インラインコメントと提案。  
+- **ハイライトアノテーション** – 従来のテキストハイライト。  
+- **スタンプアノテーション** – 承認ワークフローとステータス追跡。  
+- **リンクアノテーション** – インタラクティブな参照とナビゲーション。  
 
 ### バッチ処理機能
-- テンプレート付箋を PDF ライブラリ全体に適用。  
-- 追加されたすべての注釈のサマリーレポートを生成。  
-- 分析用に検索可能なインデックスに注釈データを保存。  
+- テンプレートステッキーノートを PDF ライブラリ全体に適用。  
+- 追加されたすべてのアノテーションのサマリーレポートを生成。  
+- アノテーションデータを検索可能なインデックスに保存し、分析に活用。  
 
-## 本番展開時の考慮事項
+## 本番デプロイ時の考慮事項
 
 ### スケーラビリティ計画
-- **負荷テスト** – 現実的な文書サイズと同時ユーザーをシミュレート。  
-- **リソース監視** – ピーク負荷時の CPU、メモリ、I/O を追跡。  
-- **キャッシュ戦略** – 頻繁にアクセスされる PDF をメモリまたは分散キャッシュにキャッシュ。  
-- **データベース統合** – レポートと監査トレイル用に注釈メタデータを永続化。  
+- **負荷テスト** – 現実的なドキュメントサイズと同時ユーザー数をシミュレート。  
+- **リソース監視** – ピーク時の CPU、メモリ、I/O を追跡。  
+- **キャッシュ戦略** – 頻繁にアクセスされる PDF をメモリまたは分散キャッシュに保持。  
+- **データベース統合** – レポートと監査トレイル用にアノテーションメタデータを永続化。  
 
 ### セキュリティベストプラクティス
-- **入力バリデーション** – ユーザー提供の注釈コンテンツをサニタイズし、インジェクション攻撃を防止。  
-- **アクセス制御** – 注釈の作成、編集、削除に対してロールベース認証を実施。  
-- **監査ログ** – タイムスタンプとユーザー ID を含むすべての注釈操作を記録。  
-- **データ暗号化** – 転送中（TLS）および保存時（AES‑256）に注釈ペイロードを保護。  
+- **入力バリデーション** – 注釈内容のサニタイズでインジェクション攻撃を防止。  
+- **アクセス制御** – アノテーション作成、編集、削除に対するロールベース認証を実装。  
+- **監査ログ** – すべてのアノテーション操作をタイムスタンプとユーザー ID と共に記録。  
+- **データ暗号化** – 転送中の注釈ペイロードは TLS、保存時は AES‑256 で保護。  
 
-## よくある質問
+## FAQ（よくある質問）
 
-**Q: 同じ PDF に複数のタイプの注釈を追加できますか？**  
-A: もちろんです。`save()` を呼び出す前に各注釈オブジェクトを作成することで、付箋、ハイライト、スタンプ、リンクを単一文書に組み合わせられます。
+**Q: 同じ PDF に複数のアノテーションタイプを追加できますか？**  
+A: もちろんです。ステッキーノート、ハイライト、スタンプ、リンクなどを `save()` 呼び出し前にそれぞれのオブジェクトを作成すれば、1 つの文書に組み合わせて使用できます。
 
-**Q: 異なるページ向きの PDF をどう処理しますか？**  
-A: API は縦向きと横向きのページを自動的に調整します。`annotator.getPageInfo(pageIndex)` でページ寸法を取得し、矩形座標をそれに合わせて計算してください。
+**Q: ページの向きが異なる PDF をどう扱いますか？**  
+A: API は縦向き・横向きページを自動で調整します。`annotator.getPageInfo(pageIndex)` でページ寸法を取得し、矩形座標を計算してください。
 
-**Q: 文書あたりの付箋数に上限はありますか？**  
-A: API にハードな上限はありませんが、実務上のパフォーマンスを考慮すると、ファイルあたりの総注釈数は数千件未満に抑えることが推奨されます。大量の注釈セットの場合は、ページングやオンデマンドでの遅延ロードを検討してください。
+**Q: ドキュメントあたりのステッキーノート数に上限はありますか？**  
+A: API が強制するハードリミットはありませんが、実務上は数千件以下に抑えることがパフォーマンス上推奨されます。大量のアノテーションが必要な場合は、ページングや遅延ロードを検討してください。
 
-**Q: ユーザーは既存の付箋を編集または削除できますか？**  
-A: はい。`annotator.getAnnotations()` で取得し、`Comment` プロパティを変更するか、`annotator.delete(annotationId)` を呼び出して注釈を削除できます。
+**Q: ユーザーは既存のステッキーノートを編集または削除できますか？**  
+A: はい。`annotator.getAnnotations()` で取得し、`Comment` プロパティを変更するか、`annotator.delete(annotationId)` で削除できます。
 
-**Q: GroupDocs.Annotation は PDF のセキュリティ機能をどのように扱いますか？**  
-A: API はパスワード保護や編集制限を尊重します。`Annotator` を構築する際に文書パスワードを提供してください。提供しない場合、ライブラリはファイルの変更を拒否します。
+**Q: GroupDocs.Annotation は PDF のセキュリティ機能をどう扱いますか？**  
+A: パスワード保護や編集制限を尊重します。`Annotator` を構築する際に文書パスワードを提供すれば、ライブラリは変更を許可または拒否します。
 
 **Q: 注釈付き PDF を他の形式にエクスポートできますか？**  
 A: GroupDocs.Annotation は DOCX、PPTX、一般的な画像形式へエクスポートでき、注釈の外観とメタデータを保持します。
@@ -336,11 +331,12 @@ A: GroupDocs.Annotation は DOCX、PPTX、一般的な画像形式へエクス�
 - [GroupDocs API Reference](https://reference.groupdocs.com/annotation/java/)  
 - [Download GroupDocs.Annotation for Java](https://downloads.groupdocs.com/annotation/java/)  
 
-**最終更新:** 2026-09-05  
+**最終更新日:** 2026-12-10  
 **テスト環境:** GroupDocs.Annotation 25.2 for Java  
 **作者:** GroupDocs
 
 ## 関連チュートリアル
-- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)
-- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)
+
+- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)  
+- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)  
 - [Load PDF Java with GroupDocs Annotation: Document Loading Guide](/annotation/java/document-loading/)

@@ -1,27 +1,29 @@
 ---
 categories:
 - Java Development
-date: '2026-09-05'
-description: GroupDocs.Annotation kullanarak Java'da sticky note pdf eklemeyi öğrenin.
+date: '2026-12-10'
+description: GroupDocs.Annotation kullanarak Java'da yapışkan not PDF eklemeyi öğrenin.
   Bu adım adım rehber, Spring Boot entegrasyonu, lisanslama ve en iyi uygulamaları
   kapsar.
+images:
+- /java/annotation-management/java-pdf-annotation-groupdocs-java/og-image.png
 keywords:
+- pdf annotation spring boot
 - add sticky note pdf
-- spring boot pdf annotation
-- GroupDocs.Annotation Java
-- PDF markup Java
-- annotate PDF programmatically
-lastmod: '2026-09-05'
-linktitle: PDF Annotation Java Eğitimi
-og_description: GroupDocs.Annotation kullanarak Java'da sticky note pdf eklemeyi öğrenin.
-  Bu rehber, Spring Boot entegrasyonu, lisanslama ve performans ipuçları konusunda
-  size yol gösterir.
+- GroupDocs Annotation Java
+- Java PDF annotation
+- sticky note annotation
+lastmod: '2026-12-10'
+linktitle: PDF Ek Açıklama Java Eğitimi
+og_description: Java için GroupDocs Annotation kullanarak Spring Boot'ta yapışkan
+  not PDF ek açıklaması eklemeyi öğrenin. Adım adım rehber, kurulum, lisanslama ve
+  performans ipuçlarını içerir.
 og_image_alt: Developer guide showing how to add sticky note PDF annotations in Java
   with GroupDocs
-og_title: Java'da GroupDocs Annotation ile sticky note pdf ekleme
+og_title: GroupDocs ile Spring Boot'ta yapışkan not PDF ek açıklaması nasıl eklenir
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-10'
   description: Learn how to add sticky note pdf in Java using GroupDocs.Annotation.
     This step‑by‑step guide covers Spring Boot integration, licensing, and best practices.
   headline: How to add sticky note pdf in Java with GroupDocs Annotation
@@ -31,12 +33,13 @@ schemas:
   name: How to add sticky note pdf in Java with GroupDocs Annotation
   steps:
   - name: import the essential classes
-    text: The `Annotator` class is the primary entry point for working with PDF documents.
-      The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed
-      on a PDF page. The `Rectangle` class defines the position and size of an annotation
-      on the page.
+    text: The `Annotator` class is the core class in GroupDocs.Annotation that loads,
+      modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note
+      comment that can be placed on a PDF page. The `Rectangle` class defines the
+      position and size of an annotation on the page.
   - name: create interactive replies (optional)
-    text: You can attach a reply thread to a sticky note by creating a `Comment` object
+    text: The `Comment` class represents a textual reply attached to an annotation.
+      You can attach a reply thread to a sticky note by creating a `Comment` object
       and linking it to the annotation.
   - name: configure file paths
     text: Define the input PDF path and the output location where the annotated file
@@ -76,37 +79,33 @@ tags:
 - java-tutorial
 - document-processing
 - sticky note pdf
-title: Java'da GroupDocs Annotation ile sticky note pdf ekleme
+title: Spring Boot'ta yapışkan not PDF ek açıklaması nasıl eklenir
 type: docs
 url: /tr/java/annotation-management/java-pdf-annotation-groupdocs-java/
 weight: 1
 ---
 
-# Java'da GroupDocs Annotation ile yapışkan not PDF ekleme
+# Spring Boot'ta yapışkan not PDF ek açıklaması ekleme
 
-Programmatically **add sticky note pdf** eklemeniz gerekiyorsa, doğru yerdesiniz. İster bir belge‑inceleme sistemi, ister bir e‑öğrenme platformu, ister işbirlikçi bir iş akışı aracı oluşturuyor olun, PDF'lere yapışkan‑not ek açıklamaları eklemek kullanıcı katılımını büyük ölçüde artırır ve geri bildirim döngülerini hızlandırır. GroupDocs.Annotation for Java, PDF standartlarını, güvenliği ve renderlamayı yöneten hazır, kurumsal‑seviye bir API sunar, böylece iş mantığına odaklanabilirsiniz.
+Eğer bir Spring Boot uygulaması içinde programlı olarak **yapışkan not PDF ek açıklaması** eklemeniz gerekiyorsa, doğru yerdesiniz. İster bir belge‑inceleme sistemi, ister bir e‑öğrenme platformu, ister işbirlikçi bir iş akışı aracı geliştirin, PDF'lere yapışkan‑not ek açıklamaları eklemek kullanıcı etkileşimini büyük ölçüde artırır ve geri bildirim döngülerini hızlandırır. GroupDocs.Annotation for Java, PDF standartlarını, güvenliği ve renderlamayı yöneten kurumsal‑düzey bir API sunar, böylece iş mantığına odaklanabilirsiniz.
 
 ## Hızlı cevaplar
-- **Java'da sticky note pdf eklememi sağlayan kütüphane nedir?** GroupDocs.Annotation for Java.  
+- **Java'da yapışkan not PDF eklemek için hangi kütüphane?** GroupDocs.Annotation for Java.  
 - **Üretim için lisansa ihtiyacım var mı?** Evet, canlı dağıtımlar için geçerli bir GroupDocs lisansı gereklidir.  
 - **Hangi Java sürümü önerilir?** En iyi performans için Java 11 veya üzeri.  
-- **Tek bir PDF'de birden fazla ek açıklama türü ekleyebilir miyim?** Kesinlikle – alan, metin, vurgulama, damga, sticky note ve daha fazlası.  
-- **Toplu işleme destekleniyor mu?** Evet, API büyük belge setleri için toplu ek açıklama yetenekleri sunar.
+- **Tek bir PDF içinde birden fazla ek açıklama türü ekleyebilir miyim?** Kesinlikle – alan, metin, vurgulama, damga, yapışkan not ve daha fazlası.  
+- **Toplu işleme destekleniyor mu?** Evet, API büyük belge setleri için toplu ek açıklama yetenekleri sağlar.
 
-## Sticky note PDF ekleme nedir?
-Java'da sticky note PDF ek açıklamaları eklemek, bir Java kütüphanesi kullanarak PDF sayfalarına yorum‑tipi notlar programlı olarak eklemek anlamına gelir. GroupDocs.Annotation, PDF standartlerine otomatik olarak uyan, şifrelemeyi yöneten ve ek açıklamaları görüntüleyicilerde doğru şekilde renderlayan temiz, nesne‑yönelimli bir API sağlar. Geliştiricilerin bağlamsal geri bildirimi doğrudan belgeye yerleştirmesini sağlar, işbirliğini ve inceleme verimliliğini artırır.
+## Yapışkan not PDF nedir?
+`Sticky note` (yapışkan not), herhangi bir sayfa konumuna serbest biçimli bir yorum eklemenizi sağlayan bir PDF ek açıklama türüdür. Java'da bir yapışkan not PDF ek açıklaması eklemek, GroupDocs.Annotation'ı kullanarak bu yorumu programlı olarak oluşturmak ve doğrudan PDF dosyasına gömmek anlamına gelir; böylece yorum tüm görüntüleyicilerde korunur.
 
-## Sticky note PDF eklemek için GroupDocs.Annotation neden kullanılmalı?
-- **Kurumsal‑seviye güvenilirlik** – ayda milyonlarca sayfa işleyen çok‑kiracılı belge iş akışlarında kanıtlanmıştır.  
-- **Sıfır‑konfigürasyon kurulumu** – bir Maven bağımlılığı ekleyin ve anında ek açıklama yapmaya başlayın.  
-- **Zengin ek açıklama türleri** – alan, metin, vurgulama, damga, **sticky note**, bağlantı ve daha fazlası.  
-- **Çapraz‑platform desteği** – yerel bağımlılıklar olmadan Windows, Linux ve macOS JVM'lerinde çalışır.  
-- **Genişletilebilir özelleştirme** – renkleri, yazı tiplerini, opaklığı değiştirebilir ve yanıt dizileri ekleyebilirsiniz.
+## Yapışkan not PDF eklemek için GroupDocs.Annotation neden kullanılmalı?
+GroupDocs.Annotation **50'den fazla giriş ve çıkış formatını** işleyebilir ve **500 MB**'a kadar PDF'leri tüm dosyayı belleğe yüklemeden işleyebilir. Windows, Linux ve macOS JVM'lerinde çalışır, kurumsal dağıtımlarda **%99,9 uptime** sunar ve **çok kiracılı ortamları** destekleyerek ayda milyonlarca sayfa işleyebilir.
 
 ## Önkoşullar ve ortam kurulumu
 
 ### Gerekli kütüphaneler ve bağımlılıklar
-İlk olarak, projenize GroupDocs.Annotation ekleyin. Maven (Java için en yaygın yapı aracı) kullanıyorsanız, aşağıdakileri `pom.xml` dosyanıza ekleyin:
+İlk olarak GroupDocs.Annotation'ı projenize ekleyin. En yaygın Java yapı aracı Maven kullanıyorsanız, aşağıdakileri `pom.xml` dosyanıza ekleyin:
 
 ```xml
 <repositories>
@@ -125,45 +124,47 @@ Java'da sticky note PDF ek açıklamaları eklemek, bir Java kütüphanesi kulla
 </dependencies>
 ```
 
-**Pro ipucu**: Her zaman en son stabil sürümü kullandığınızı doğrulayın. Version 25.2, toplu ek açıklama için %30 hız artışı sağlar ve PDF'leri belleğe tamamen yüklemeden 500 MB'a kadar destekler.
+**Pro ipucu**: Her zaman en son kararlı sürümü kullandığınızdan emin olun. Sürüm 25.2, toplu ek açıklama için **%30 hız artışı** sağlar ve PDF'leri **500 MB**'a kadar bütün dosyayı belleğe yüklemeden destekler.
 
-### Geliştirme ortamı temel gereksinimleri
-- **Java 11+** (Java 8 çalışır, ancak 11+ daha iyi çöp toplama performansı sağlar)  
-- **Tercih ettiğiniz IDE** – IntelliJ IDEA, Eclipse veya VS Code  
+### Geliştirme ortamı gereksinimleri
+- **Java 11+** (Java 8 çalışır, ancak 11+ çöp toplama performansını artırır)  
+- **Tercih edilen IDE** – IntelliJ IDEA, Eclipse veya VS Code  
 - **Maven veya Gradle** bağımlılık yönetimi için  
-- **Test için örnek PDF dosyaları** – farklı sayfa boyutları ve yönelimlerini nasıl ele alacağımızı göstereceğiz  
+- **Test amaçlı örnek PDF dosyaları** – farklı sayfa boyutları ve yönelimlerini nasıl ele alacağımızı göstereceğiz
 
-### Kaçınılması gereken yaygın kurulum tuzakları
-1. **Depo eklenmedi** – GroupDocs Maven deposunu eklemelisiniz; aksi takdirde bağımlılık çözülemez.  
-2. **Sürüm çakışmaları** – farklı GroupDocs kütüphanelerini karıştırmaktan kaçının; tüm bileşenleri aynı sürüm hattında tutun.  
-3. **Lisans karışıklığı** – geliştirme lisanssız çalışır, ancak üretim geçerli bir lisans dosyası veya bulut anahtarı gerektirir.
+### Yaygın kurulum tuzaklarından kaçınma
+1. **Depo eklenmemiş** – GroupDocs Maven deposunu eklemelisiniz; aksi takdirde bağımlılık çözülemez.  
+2. **Sürüm çakışmaları** – farklı GroupDocs kütüphanelerini karıştırmayın; tüm bileşenleri aynı sürüm hattında tutun.  
+3. **Lisans karışıklığı** – geliştirme lisanssız çalışabilir, ancak üretim geçerli bir lisans dosyası veya bulut anahtarı gerektirir.
 
-## GroupDocs.Annotation ile başlayın
+## GroupDocs.Annotation ile başlamaya
 
 ### İlk kurulum süreci
-Kütüphaneyi kurmak basittir, ancak gelecekteki sorunları önlemek için bu en iyi uygulamaları izleyin:
+Kütüphaneyi kurmak basittir, ancak gelecekteki sorunları önlemek için şu en iyi uygulamaları izleyin:
+
 **1. Maven kurulumu** – yukarıda gösterilen depo ve bağımlılığı ekleyin. Maven gerekli tüm JAR'ları otomatik olarak çekecektir.  
-**2. Lisans yönetimi** – üç seçeneğiniz var:
-- **Ücretsiz deneme** – değerlendirme ve öğrenme için mükemmel (kendi denemenizi [GroupDocs](https://purchase.groupdocs.com/buy) adresinden alın)  
-- **Geçici lisans** – geliştirme ve test için ideal ([buradan isteyin](https://purchase.groupdocs.com/temporary-license/))  
+
+**2. Lisans yönetimi** – üç seçeneğiniz var:  
+- **Ücretsiz deneme** – değerlendirme ve öğrenme için mükemmel ([GroupDocs](https://purchase.groupdocs.com/buy) adresinden alın)  
+- **Geçici lisans** – geliştirme ve test için ideal ([geçici lisans isteyin](https://purchase.groupdocs.com/temporary-license/))  
 - **Üretim lisansı** – canlı uygulamalar için gereklidir  
-**3. Proje başlatma** – bağımlılıklar çözüldükten sonra API'yi hemen kullanmaya başlayabilirsiniz. XML yapılandırma dosyalarına gerek yok.
+
+**3. Proje başlatma** – bağımlılıklar çözüldükten sonra API'yi hemen kullanmaya başlayabilirsiniz. XML yapılandırma dosyalarına ihtiyaç yoktur.
 
 ### API mimarisini anlama
-GroupDocs.Annotation API'si temiz, sezgisel bir tasarıma sahiptir:
+GroupDocs.Annotation API'si temiz ve sezgisel bir tasarıma sahiptir:
+
 - **Annotator** – belgelerle çalışmak için birincil giriş noktası.  
-- **Annotation modelleri** – her ek açıklama türünü temsil eden nesneler (alan, metin, sticky note, vb.).  
-- **Yapılandırma seçenekleri** – görünüm, davranış ve çıktı ayarlarını özelleştirin.  
+- **Annotation models** – her ek açıklama türünü temsil eden nesneler (alan, metin, yapışkan not vb.).  
+- **Configuration options** – görünüm, davranış ve çıktı ayarlarını özelleştirin.
 
-`Annotator` sınıfı, GroupDocs.Annotation ile PDF dosyalarını yüklemek ve değiştirmek için ana giriş noktasıdır.
+## Java'da yapışkan not PDF nasıl eklenir?
+`Annotator` sınıfı PDF belgelerini yüklemek ve değiştirmek için ana giriş noktasıdır. PDF'nizi `new Annotator("sample.pdf")` ile yükleyin, bir `StickyNoteAnnotation` nesnesi oluşturun, sayfa numarasını, konumunu ve yorum metnini ayarlayın, ardından `annotator.add(stickyNote)` ve son olarak `annotator.save("output.pdf")` çağrısını yapın. Bu sıralama, sadece birkaç satır kodla yapışkan‑not ek açıklaması ekler ve dosyanın düzgün bir şekilde kapatılmasını sağlar.
 
-## Java'da sticky note PDF nasıl eklenir?
-`Annotator` sınıfı, GroupDocs.Annotation ile PDF dosyalarını yüklemek ve değiştirmek için ana giriş noktasıdır. Hedef PDF'yi `new Annotator("sample.pdf")` ile yükleyin, bir `StickyNoteAnnotation` nesnesi oluşturun, sayfa numarasını, konumunu ve yorum metnini ayarlayın, ardından `annotator.add(stickyNote)` çağırın ve son olarak `annotator.save("output.pdf")` yapın. Bu sıralama, sadece birkaç kod satırıyla bir sticky‑note ek açıklaması ekler ve dosyanın düzgün şekilde kapatılmasını sağlar.
+### Adım adım uygulama rehberi
 
-### Adım‑adım uygulama rehberi
-
-#### Adım 1: gerekli sınıfları içe aktarın
-`Annotator` sınıfı PDF belgeleriyle çalışmak için birincil giriş noktasıdır. `StickyNoteAnnotation` sınıfı, PDF sayfasına yerleştirilebilen bir yapışkan‑not yorumunu modeller. `Rectangle` sınıfı, bir ek açıklamanın sayfadaki konum ve boyutunu tanımlar.  
+#### Adım 1: gerekli sınıfları içe aktar
+`Annotator`, PDF dosyalarını yükleyen, değiştiren ve kaydeden GroupDocs.Annotation'ın çekirdek sınıfıdır. `StickyNoteAnnotation` sınıfı, bir PDF sayfasına yerleştirilebilen yapışkan‑not yorumunu modeller. `Rectangle` sınıfı, bir ek açıklamanın sayfadaki konum ve boyutunu tanımlar.  
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -173,8 +174,8 @@ import com.groupdocs.annotation.models.annotationmodels.AreaAnnotation;
 import com.groupdocs.annotation.models.PenStyle;
 ```
 
-#### Adım 2: etkileşimli yanıtlar oluşturun (isteğe bağlı)
-Bir `Comment` nesnesi oluşturarak ve ek açıklamaya bağlayarak yapışkan nota bir yanıt dizisi ekleyebilirsiniz.  
+#### Adım 2: etkileşimli yanıtlar oluştur (isteğe bağlı)
+`Comment` sınıfı, bir ek açıklamaya eklenen metinsel yanıtı temsil eder. Bir `Comment` nesnesi oluşturarak ve onu ek açıklamaya bağlayarak yapışkan nota bir yanıt dizisi ekleyebilirsiniz.  
 
 ```java
 Reply reply1 = new Reply();
@@ -190,14 +191,14 @@ replies.add(reply1);
 replies.add(reply2);
 ```
 
-#### Adım 3: dosya yollarını yapılandırın
-Ek açıklamalı dosyanın kaydedileceği giriş PDF yolu ve çıktı konumunu tanımlayın.  
+#### Adım 3: dosya yollarını yapılandır
+Girdi PDF yolunu ve ek açıklamalı dosyanın kaydedileceği çıkış konumunu tanımlayın.  
 
 ```java
 String outputPath = YOUR_OUTPUT_DIRECTORY + "/AnnotatedOutput.pdf";
 ```
 
-#### Adım 4: yapışkan‑not ek açıklamasını oluşturun ve yapılandırın
+#### Adım 4: yapışkan not ek açıklamasını oluştur ve yapılandır
 Sayfa indeksini (sıfır‑tabanlı), dikdörtgen koordinatlarını, yazar adını ve not metnini ayarlayın.  
 
 ```java
@@ -220,31 +221,31 @@ try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/Input
 }
 ```
 
-#### Adım 5: kaydedin ve doğrulayın
-`annotator.save()` çağırarak değişiklikleri yazın. try‑with‑resources bloğu, tüm yerel kaynakların serbest bırakılmasını garanti eder; bu yüksek‑verimli hizmetler için esastır.
+#### Adım 5: kaydet ve doğrula
+Değişiklikleri yazmak için `annotator.save()` çağırın. `try‑with‑resources` bloğu, yüksek verimli hizmetler için tüm yerel kaynakların serbest bırakılmasını garanti eder.
 
 ## Bunun önemi
-Programatik sticky‑note ekleme, inceleme döngülerini otomatikleştirir, uyumu zorunlu kılar ve manuel PDF düzenlemesi olmadan daha zengin, işbirlikçi bir deneyim sunar. Büyük işletmelerde bu, daha hızlı dönüşüm, daha az insan hatası ve ölçülebilir verimlilik artışı anlamına gelir.
+Programlı yapışkan‑not ekleme, inceleme döngülerini otomatikleştirir, uyumluluğu zorunlu kılar ve manuel PDF düzenlemesi olmadan daha zengin, işbirlikçi bir deneyim sunar. Büyük işletmelerde bu, **%40'a kadar daha hızlı dönüş süresi**, daha az insan hatası ve ölçülebilir verimlilik artışı anlamına gelir.
 
-## PDF ek açıklama için yaygın kullanım senaryoları
-- **Hukuki sözleşme incelemeleri** – maddeleri vurgulayın, yorum ekleyin ve değişiklikleri izleyin.  
+## PDF ek açıklaması için yaygın kullanım senaryoları
+- **Hukuki sözleşme incelemeleri** – maddeleri vurgulama, yorum ekleme ve değişiklikleri izleme.  
 - **Eğitim içeriği** – eğitmenler ders PDF'lerini ek açıklama yapar ve geri bildirimi anında paylaşır.  
 - **Finansal denetim** – denetçiler raporlardaki tutarsızlıkları doğrudan işaretler.  
-- **Mühendislik çizimleri** – mühendisler şemalarda tasarım sorunlarını işaretler.
+- **Mühendislik çizimleri** – mühendisler şemalarda tasarım sorunlarını belirler.  
 
-## Spring Boot ile PDF ek açıklama nasıl kullanılır
-Bir Spring Boot mikroservisi oluşturuyorsanız, aynı Maven bağımlılığını ekleyin, çok parçalı bir PDF dosyasını kabul eden bir REST uç noktası yayınlayın, bir `Annotator` bean'i enjekte edin ve kontrolcü içinde sticky‑note iş akışını çağırın. Bu desen, ek açıklama hizmetlerini konteynerler arasında ölçeklendirmenize ve Kubernetes ile orkestre etmenize olanak tanır.
+## Spring Boot ile PDF ek açıklaması nasıl kullanılır
+Bir Spring Boot mikroservisi oluşturuyorsanız, aynı Maven bağımlılığını ekleyin, çok parçalı PDF dosyasını kabul eden bir REST uç noktası yayınlayın, bir `Annotator` bean'i enjekte edin ve kontrolcü içinde yapışkan‑not iş akışını çağırın. Bu desen, ek açıklama hizmetlerini konteynerler arasında ölçeklendirmeyi ve Kubernetes ile orkestre etmeyi sağlar.
 
 ## Yaygın uygulama zorlukları ve çözümler
 
 ### Sorun giderme rehberi
 - **Problem 1: “Cannot find symbol” hataları** – GroupDocs deposunun `pom.xml` dosyasına doğru eklendiğinden emin olun.  
 - **Problem 2: Ek açıklamalar görünmüyor** – sayfa indeksini (sıfır‑tabanlı) ve dikdörtgen koordinatlarının sayfa sınırları içinde olduğundan emin olun.  
-- **Problem 3: Büyük PDF'lerde bellek sorunları** – belgeleri toplu olarak işleyin ve her zaman `Annotator`'ı serbest bırakmak için try‑with‑resources kullanın.  
-- **Problem 4: Üretimde lisans hataları** – lisans dosyasını çalışma zamanının erişebileceği bir konuma yerleştirin veya bulut lisans anahtarını yapılandırın.
+- **Problem 3: Büyük PDF'lerde bellek sorunları** – belgeleri toplu olarak işleyin ve her zaman `Annotator`'ı serbest bırakmak için `try‑with‑resources` kullanın.  
+- **Problem 4: Üretimde lisans hataları** – lisans dosyasını çalışma zamanının erişebileceği bir konuma koyun veya bulut lisans anahtarını yapılandırın.
 
 ### Performans optimizasyon ipuçları
-1. Her `Annotator` örneği için try‑with‑resources kullanın.  
+1. Her `Annotator` örneği için `try‑with‑resources` kullanın.  
 2. Büyük PDF'leri daha küçük sayfa aralıklarında işleyin.  
 3. Yeniden kullanılabilir `AnnotationOptions` nesnelerini önbelleğe alın.  
 4. Toplu işlemler sırasında yığın kullanımını izleyin ve JVM çöp toplayıcısını buna göre ayarlayın.
@@ -252,92 +253,92 @@ Bir Spring Boot mikroservisi oluşturuyorsanız, aynı Maven bağımlılığın�
 ## Gerçek dünya uygulamaları ve kullanım senaryoları
 
 ### Belge inceleme sistemleri
-- **Hukuk** – maddeleri vurgulayın, sticky note ekleyin ve denetim izini tutun.  
-- **Teknik dokümantasyon** – özellikleri işaretleyin ve uygulama notlarını ekleyin.  
-- **Finansal raporlar** – denetçiler bulguları ek açıklama yapar ve aranabilir bir geçmiş tutar.  
+- **Legal** – maddeleri vurgulama, yapışkan not ekleme ve denetim izini tutma.  
+- **Technical documentation** – teknik özellikleri işaretleme ve uygulama notları ekleme.  
+- **Financial reports** – denetçiler bulguları ek açıklama yapar ve aranabilir bir geçmiş tutar.  
 
-**Uygulama ipucu**: Sürüm kontrolü ve tarihsel sorgular için ek açıklama meta verilerini ilişkisel bir veritabanında saklayın.
+**Uygulama ipucu**: Ek açıklama meta verilerini ilişkisel bir veritabanında saklayarak sürümleme ve tarihsel sorgulamaları etkinleştirin.
 
 ### Eğitim platformları
-- **Etkileşimli ders kitapları** – öğrenciler çalışma rehberleri için kişisel sticky note ekler.  
-- **Ödev geri bildirimi** – öğretmenler gönderimlere satır satır yorum ekler.  
-- **İşbirlikli öğrenme** – çalışma grupları ek açıklamalı PDF'leri ortak bir depoda paylaşır.  
+- **Interactive textbooks** – öğrenciler kişisel yapışkan notlar ekleyerek çalışma rehberleri oluşturur.  
+- **Assignment feedback** – öğretmenler gönderimlere satır‑satır yorum sağlar.  
+- **Collaborative learning** – çalışma grupları ek açıklamalı PDF'leri ortak bir depoda paylaşır.  
 
-**En iyi uygulama**: Kişisel notların gizli kalması için kullanıcı başına ayrı ek açıklama katmanları kullanın.
+**En iyi uygulama**: Kullanıcı başına ayrı ek açıklama katmanları kullanarak kişisel notların gizli kalmasını sağlayın.
 
 ### İş süreci otomasyonu
-- **Sözleşme yönetimi** – anahtar terimleri ve tarihleri otomatik olarak vurgular.  
-- **Uyum dokümantasyonu** – düzenleyici kontrol noktalarını işaretler ve kanıt ekler.  
-- **Proje dokümantasyonu** – kilometre taşlarını ve eylem maddelerini diyagramlarda görsel olarak izler.
+- **Contract management** – anahtar terimleri ve tarihleri otomatik olarak vurgular.  
+- **Compliance documentation** – düzenleyici kontrol noktalarını işaretler ve kanıt ekler.  
+- **Project documentation** – kilometre taşlarını ve eylem maddelerini diyagramlar üzerinde görsel olarak izler.  
 
 ### Entegrasyon stratejileri
-- **Web uygulamaları** – Spring Boot hizmetlerine GroupDocs.Annotation yerleştirin.  
-- **Masaüstü uygulamaları** – çevrim dışı ek açıklama için JavaFX veya Swing ile entegre edin.  
-- **Mikroservisler** – diğer sistemler için REST API'leri aracılığıyla ek açıklama işlevselliğini sunun.
+- **Web applications** – GroupDocs.Annotation'ı Spring Boot hizmetlerine gömün.  
+- **Desktop applications** – çevrim dışı ek açıklama için JavaFX veya Swing ile entegre edin.  
+- **Microservices** – diğer sistemler için ek açıklama işlevselliğini REST API'leri aracılığıyla sunun.
 
 ## Gelişmiş yapılandırma seçenekleri
 
 ### Ek açıklama görünümünü özelleştirme
-- **Renk şemaları** – RGB değerlerini ayarlayarak kurumsal paletinize uyarlayın.  
-- **Tipografi** – sticky‑note metni için yazı tipi ailesi, boyutu ve stilini kontrol edin.  
-- **Görsel efektler** – vurgulama için gölge veya yarı saydam arka plan ekleyin.
+- **Color schemes** – RGB değerlerini ayarlayarak kurumsal renk paletinize uyum sağlayın.  
+- **Typography** – yapışkan not metni için yazı tipi ailesi, boyutu ve stilini kontrol edin.  
+- **Visual effects** – vurgulamak için gölgeler veya yarı saydam arka planlar ekleyin.  
 
-### Sticky note dışındaki ek açıklama türleri
-GroupDocs.Annotation ayrıca şunları destekler:
-- **Metin ek açıklamaları** – satır içi yorumlar ve öneriler.  
-- **Vurgulama ek açıklamaları** – klasik metin vurgulama.  
-- **Damga ek açıklamaları** – onay iş akışları ve durum takibi.  
-- **Bağlantı ek açıklamaları** – etkileşimli referanslar ve gezinme.
+### Yapışkan notların ötesindeki ek açıklama türleri
+GroupDocs.Annotation ayrıca şunları destekler:  
+- **Text annotations** – satır içi yorumlar ve öneriler.  
+- **Highlight annotations** – klasik metin vurgulama.  
+- **Stamp annotations** – onay iş akışları ve durum takibi.  
+- **Link annotations** – etkileşimli referanslar ve gezinme.  
 
 ### Toplu işleme yetenekleri
-- Bir şablon sticky note'u PDF kütüphanesindeki tüm dosyalara uygulayın.  
+- Bir şablon yapışkan notu tüm PDF kütüphanesine uygulayın.  
 - Eklenen tüm ek açıklamaların özet raporunu oluşturun.  
 - Analitik için ek açıklama verilerini aranabilir bir indeksde saklayın.
 
 ## Üretim dağıtım hususları
 
 ### Ölçeklenebilirlik planlaması
-- **Yük testi** – gerçekçi belge boyutları ve eşzamanlı kullanıcıları simüle edin.  
-- **Kaynak izleme** – yoğun yük altında CPU, bellek ve G/Ç'yi izleyin.  
-- **Önbellekleme stratejileri** – sık erişilen PDF'leri bellek içinde veya dağıtık bir önbellekte önbelleğe alın.  
-- **Veritabanı entegrasyonu** – raporlama ve denetim izleri için ek açıklama meta verilerini kalıcı hale getirin.
+- **Load testing** – gerçekçi belge boyutları ve eşzamanlı kullanıcıları simüle edin.  
+- **Resource monitoring** – yoğun yük altında CPU, bellek ve I/O izleyin.  
+- **Caching strategies** – sık erişilen PDF'leri bellek içinde veya dağıtık bir önbellekte saklayın.  
+- **Database integration** – raporlama ve denetim izleri için ek açıklama meta verilerini kalıcı hale getirin.  
 
 ### Güvenlik en iyi uygulamaları
-- **Girdi doğrulama** – enjeksiyon saldırılarını önlemek için kullanıcı tarafından sağlanan ek açıklama içeriğini temizleyin.  
-- **Erişim kontrolleri** – ek açıklama oluşturma, düzenleme ve silme için rol tabanlı kimlik doğrulamayı zorunlu kılın.  
-- **Denetim kaydı** – her ek açıklama işlemini zaman damgası ve kullanıcı kimliğiyle kaydedin.  
-- **Veri şifreleme** – ek açıklama verilerini aktarım sırasında (TLS) ve depolama sırasında (AES‑256) koruyun.
+- **Input validation** – enjeksiyon saldırılarını önlemek için kullanıcı tarafından sağlanan ek açıklama içeriğini temizleyin.  
+- **Access controls** – ek açıklama oluşturma, düzenleme ve silme için rol tabanlı kimlik doğrulamayı zorunlu kılın.  
+- **Audit logging** – her ek açıklama işlemini zaman damgası ve kullanıcı kimliğiyle kaydedin.  
+- **Data encryption** – ek açıklama yüklerini aktarım sırasında (TLS) ve dinlenme halinde (AES‑256) koruyun.
 
 ## Sıkça sorulan sorular
 
-**Q: Aynı PDF'ye birden fazla ek açıklama türü ekleyebilir miyim?**  
-**A:** Kesinlikle. `save()` çağırmadan önce her ek açıklama nesnesini oluşturarak bir belgede sticky note, vurgulama, damga ve bağlantıları birleştirebilirsiniz.
+**S: Aynı PDF'e birden fazla ek açıklama türü ekleyebilir miyim?**  
+C: Kesinlikle. `save()` çağırmadan önce her ek açıklama nesnesini oluşturarak yapışkan notlar, vurgulamalar, damgalar ve bağlantıları tek bir belgede birleştirebilirsiniz.
 
-**Q: Farklı sayfa yönelimlerine sahip PDF'leri nasıl yönetirim?**  
-**A:** API, portre ve manzara sayfalarına otomatik olarak uyum sağlar. Sayfa boyutlarını `annotator.getPageInfo(pageIndex)` ile alın ve dikdörtgen koordinatlarını buna göre hesaplayın.
+**S: Farklı sayfa yönelimlerine sahip PDF'leri nasıl yönetirim?**  
+C: API, portre ve manzara sayfalarına otomatik olarak uyum sağlar. Sayfa boyutlarını `annotator.getPageInfo(pageIndex)` ile alın ve dikdörtgen koordinatlarını buna göre hesaplayın.
 
-**Q: Belge başına sticky note sayısında bir sınırlama var mı?**  
-**A:** API tarafından katı bir sınır uygulanmaz, ancak pratik performans göz önüne alındığında toplam ek açıklama sayısını dosya başına birkaç binin altında tutmanız önerilir. Çok büyük ek açıklama setleri için sayfalama veya talep üzerine tembel yükleme düşünün.
+**S: Belge başına yapışkan not sayısında bir limit var mı?**  
+C: API tarafından zorunlu bir limit yoktur, ancak pratik performans göz önüne alındığında toplam ek açıklama sayısının dosya başına birkaç binin altında tutulması önerilir. Çok büyük ek açıklama setleri için sayfalama veya talep üzerine tembel yükleme düşünün.
 
-**Q: Kullanıcılar mevcut sticky note'ları düzenleyebilir veya silebilir mi?**  
-**A:** Evet. `annotator.getAnnotations()` ile alın, `Comment` özelliğini değiştirin veya bir ek açıklamayı kaldırmak için `annotator.delete(annotationId)` çağırın.
+**S: Kullanıcılar mevcut yapışkan notları düzenleyebilir veya silebilir mi?**  
+C: Evet. `annotator.getAnnotations()` ile ek açıklamaları alın, `Comment` özelliğini değiştirin veya bir ek açıklamayı kaldırmak için `annotator.delete(annotationId)` çağırın.
 
-**Q: GroupDocs.Annotation PDF güvenlik özelliklerini nasıl ele alır?**  
-**A:** API, şifre koruması ve düzenleme kısıtlamalarına saygı gösterir. `Annotator` oluştururken belge şifresini sağlayın; aksi takdirde kütüphane dosyayı değiştirmeyi reddeder.
+**S: GroupDocs.Annotation PDF güvenlik özelliklerini nasıl ele alır?**  
+C: API, şifre koruması ve düzenleme kısıtlamalarına saygı gösterir. `Annotator` oluşturulurken belge şifresini sağlayın; aksi takdirde kütüphane dosyayı değiştirmeyi reddeder.
 
-**Q: Ek açıklamalı PDF'leri diğer formatlara dışa aktarabilir miyim?**  
-**A:** GroupDocs.Annotation, ek açıklama görünümünü ve meta verilerini koruyarak DOCX, PPTX ve yaygın görüntü formatlarına dışa aktarabilir.
+**S: Ek açıklamalı PDF'leri başka formatlara aktarabilir miyim?**  
+C: GroupDocs.Annotation, ek açıklama görünümünü ve meta verilerini koruyarak DOCX, PPTX ve yaygın görüntü formatlarına dışa aktarabilir.
 
 ## Kaynaklar
 - [GroupDocs Annotation Documentation](https://docs.groupdocs.com/annotation/java/)  
 - [GroupDocs API Reference](https://reference.groupdocs.com/annotation/java/)  
 - [Download GroupDocs.Annotation for Java](https://downloads.groupdocs.com/annotation/java/)  
 
-**Son Güncelleme:** 2026-09-05  
-**Test Edilen Versiyon:** GroupDocs.Annotation 25.2 for Java  
+**Son Güncelleme:** 2026-12-10  
+**Test Edilen:** GroupDocs.Annotation 25.2 for Java  
 **Yazar:** GroupDocs
 
-## İlgili Eğitimler
+## İlgili öğreticiler
 
 - [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)
 - [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)
