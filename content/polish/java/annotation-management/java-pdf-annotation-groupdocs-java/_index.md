@@ -1,28 +1,31 @@
 ---
 categories:
 - Java Development
-date: '2026-09-05'
-description: Dowiedz się, jak dodać notatkę samoprzylepną PDF w języku Java przy użyciu
-  GroupDocs.Annotation. Ten przewodnik krok po kroku obejmuje integrację z Spring
-  Boot, licencjonowanie oraz najlepsze praktyki.
+date: '2026-12-10'
+description: Dowiedz się, jak dodać notatkę samoprzylepną PDF w Javie przy użyciu
+  GroupDocs.Annotation. Ten przewodnik krok po kroku obejmuje integrację ze Spring
+  Boot, licencjonowanie i najlepsze praktyki.
+images:
+- /java/annotation-management/java-pdf-annotation-groupdocs-java/og-image.png
 keywords:
+- pdf annotation spring boot
 - add sticky note pdf
-- spring boot pdf annotation
-- GroupDocs.Annotation Java
-- PDF markup Java
-- annotate PDF programmatically
-lastmod: '2026-09-05'
-linktitle: Samouczek anotacji PDF w Java
-og_description: Dowiedz się, jak dodać notatkę samoprzylepną PDF w języku Java przy
-  użyciu GroupDocs.Annotation. Ten przewodnik przeprowadzi Cię przez integrację z
-  Spring Boot, licencjonowanie oraz wskazówki dotyczące wydajności.
+- GroupDocs Annotation Java
+- Java PDF annotation
+- sticky note annotation
+lastmod: '2026-12-10'
+linktitle: Samouczek adnotacji PDF w Javie
+og_description: Dowiedz się, jak dodać adnotację PDF w postaci notatki samoprzylepnej
+  w Spring Boot przy użyciu GroupDocs Annotation dla Java. Przewodnik krok po kroku
+  zawiera instrukcje konfiguracji, informacje o licencjonowaniu oraz wskazówki dotyczące
+  wydajności.
 og_image_alt: Developer guide showing how to add sticky note PDF annotations in Java
   with GroupDocs
-og_title: Jak dodać notatkę samoprzylepną PDF w języku Java przy użyciu GroupDocs
-  Annotation
+og_title: Jak dodać adnotację PDF w postaci notatki samoprzylepnej w Spring Boot z
+  GroupDocs
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-10'
   description: Learn how to add sticky note pdf in Java using GroupDocs.Annotation.
     This step‑by‑step guide covers Spring Boot integration, licensing, and best practices.
   headline: How to add sticky note pdf in Java with GroupDocs Annotation
@@ -32,12 +35,13 @@ schemas:
   name: How to add sticky note pdf in Java with GroupDocs Annotation
   steps:
   - name: import the essential classes
-    text: The `Annotator` class is the primary entry point for working with PDF documents.
-      The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed
-      on a PDF page. The `Rectangle` class defines the position and size of an annotation
-      on the page.
+    text: The `Annotator` class is the core class in GroupDocs.Annotation that loads,
+      modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note
+      comment that can be placed on a PDF page. The `Rectangle` class defines the
+      position and size of an annotation on the page.
   - name: create interactive replies (optional)
-    text: You can attach a reply thread to a sticky note by creating a `Comment` object
+    text: The `Comment` class represents a textual reply attached to an annotation.
+      You can attach a reply thread to a sticky note by creating a `Comment` object
       and linking it to the annotation.
   - name: configure file paths
     text: Define the input PDF path and the output location where the annotated file
@@ -77,37 +81,33 @@ tags:
 - java-tutorial
 - document-processing
 - sticky note pdf
-title: Jak dodać notatkę samoprzylepną PDF w języku Java przy użyciu GroupDocs Annotation
+title: Jak dodać adnotację PDF w postaci notatki samoprzylepnej w Spring Boot
 type: docs
 url: /pl/java/annotation-management/java-pdf-annotation-groupdocs-java/
 weight: 1
 ---
 
-# Jak dodać notatkę typu sticky note PDF w Javie z GroupDocs Annotation
+# Jak dodać adnotację PDF w postaci notatki samoprzylepnej w Spring Boot
 
-Jeśli potrzebujesz **add sticky note pdf** programowo, jesteś we właściwym miejscu. Niezależnie od tego, czy budujesz system przeglądu dokumentów, platformę e‑learningową, czy narzędzie do współpracy w przepływie pracy, dodawanie adnotacji typu sticky‑note do plików PDF znacząco zwiększa zaangażowanie użytkowników i przyspiesza cykle informacji zwrotnej. GroupDocs.Annotation for Java zapewnia gotowe, klasy korporacyjne API, które obsługuje standardy PDF, bezpieczeństwo i renderowanie, dzięki czemu możesz skupić się na logice biznesowej.
+If you need to **add a sticky note PDF annotation** programmatically within a Spring Boot application, you’re in the right place. Whether you’re building a document‑review system, an e‑learning platform, or a collaborative workflow tool, adding sticky‑note annotations to PDFs dramatically improves user engagement and speeds up feedback cycles. GroupDocs.Annotation for Java provides an enterprise‑grade API that handles PDF standards, security, and rendering so you can focus on business logic.
 
 ## Szybkie odpowiedzi
-- **Jakiej biblioteki użyć, aby dodać sticky note pdf w Javie?** GroupDocs.Annotation for Java.  
-- **Czy potrzebuję licencji do produkcji?** Tak, ważna licencja GroupDocs jest wymagana przy wdrożeniach na żywo.  
+- **Jaka biblioteka pozwala dodać notatkę samoprzylepną PDF w Javie?** GroupDocs.Annotation for Java.  
+- **Czy potrzebna jest licencja na produkcję?** Tak, wymagana jest ważna licencja GroupDocs dla wdrożeń na żywo.  
 - **Która wersja Javy jest zalecana?** Java 11 lub wyższa dla optymalnej wydajności.  
-- **Czy mogę dodać wiele typów adnotacji w jednym PDF?** Oczywiście – area, text, highlight, stamp, sticky note i inne.  
-- **Czy obsługiwana jest przetwarzanie wsadowe?** Tak, API zapewnia możliwości wsadowego dodawania adnotacji dla dużych zestawów dokumentów.
+- **Czy mogę dodać wiele typów adnotacji w jednym PDF?** Absolutnie – area, text, highlight, stamp, sticky note i inne.  
+- **Czy obsługiwane jest przetwarzanie wsadowe?** Tak, API zapewnia możliwości adnotacji wsadowych dla dużych zestawów dokumentów.
 
-## Co to jest dodawanie sticky note pdf?
-Dodawanie adnotacji typu sticky note PDF w Javie oznacza programowe wstawianie notatek typu komentarz na stronach PDF przy użyciu biblioteki Java. GroupDocs.Annotation udostępnia czyste, obiektowo‑zorientowane API, które automatycznie spełnia standardy PDF, obsługuje szyfrowanie i renderuje adnotacje poprawnie we wszystkich przeglądarkach. Umożliwia deweloperom osadzanie kontekstowej informacji zwrotnej bezpośrednio w dokumencie, poprawiając współpracę i efektywność przeglądu.
+## Co to jest notatka samoprzylepna PDF?
+`Sticky note` is a PDF annotation type that lets you attach a free‑form comment to any page location. Adding a sticky note PDF annotation in Java means using GroupDocs.Annotation to programmatically create and embed that comment directly into the PDF file, preserving it across viewers.
 
-## Dlaczego używać GroupDocs.Annotation do dodawania sticky note pdf?
-- **Enterprise‑grade reliability** – sprawdzona w wielodzierżawczych przepływach dokumentów obsługujących miliony stron miesięcznie.  
-- **Zero‑configuration setup** – dodaj zależność Maven i zacznij natychmiast anotować.  
-- **Rich annotation types** – area, text, highlight, stamp, **sticky note**, link i inne.  
-- **Cross‑platform support** – działa na JVM Windows, Linux i macOS bez natywnych zależności.  
-- **Extensible customization** – możesz zmieniać kolory, czcionki, przezroczystość i dołączać wątki odpowiedzi.
+## Dlaczego używać GroupDocs.Annotation do dodawania notatki samoprzylepnej PDF?
+GroupDocs.Annotation processes **over 50 input and output formats** and can handle PDFs up to **500 MB** without loading the entire file into memory. It runs on Windows, Linux, and macOS JVMs, offers **99.9 % uptime** in enterprise deployments, and supports **multi‑tenant environments** handling millions of pages per month.
 
 ## Wymagania wstępne i konfiguracja środowiska
 
 ### Wymagane biblioteki i zależności
-Najpierw dodaj GroupDocs.Annotation do swojego projektu. Jeśli używasz Maven (najbardziej popularnego narzędzia budującego dla Javy), wstaw poniższy fragment do swojego `pom.xml`:
+First, add GroupDocs.Annotation to your project. If you use Maven (the most common build tool for Java), insert the following into your `pom.xml`:
 
 ```xml
 <repositories>
@@ -126,49 +126,47 @@ Najpierw dodaj GroupDocs.Annotation do swojego projektu. Jeśli używasz Maven (
 </dependencies>
 ```
 
-**Pro tip**: Zawsze sprawdzaj, czy używasz najnowszej stabilnej wersji. Wersja 25.2 dodaje 30 % przyspieszenia przy wsadowym anotowaniu i obsługuje pliki PDF do 500 MB bez ładowania całego pliku do pamięci.
+**Pro tip**: Always verify you are using the latest stable release. Version 25.2 adds a **30 % speed boost** for batch annotation and supports PDFs up to **500 MB** without loading the whole file into memory.
 
 ### Niezbędne elementy środowiska programistycznego
-- **Java 11+** (Java 8 działa, ale 11+ zapewnia lepszą wydajność garbage‑collection)  
-- **IDE of choice** – IntelliJ IDEA, Eclipse lub VS Code  
-- **Maven or Gradle** do zarządzania zależnościami  
-- **Sample PDF files** do testów – pokażemy, jak obsługiwać różne rozmiary i orientacje stron
+- **Java 11+** (Java 8 works, but 11+ gives better garbage‑collection performance)  
+- **IDE of choice** – IntelliJ IDEA, Eclipse, or VS Code  
+- **Maven or Gradle** for dependency management  
+- **Sample PDF files** for testing – we’ll show how to handle different page sizes and orientations
 
 ### Typowe pułapki przy konfiguracji, których należy unikać
-1. **Repository not added** – musisz dodać repozytorium Maven GroupDocs; w przeciwnym razie zależność nie zostanie rozwiązana.  
-2. **Version conflicts** – unikaj mieszania różnych bibliotek GroupDocs; utrzymuj wszystkie komponenty w tej samej linii wersji.  
-3. **License confusion** – rozwój działa bez licencji, ale produkcja wymaga ważnego pliku licencyjnego lub klucza chmurowego.
+1. **Repository not added** – you must add the GroupDocs Maven repository; otherwise the dependency won’t resolve.  
+2. **Version conflicts** – avoid mixing different GroupDocs libraries; keep all components on the same version line.  
+3. **License confusion** – development works without a license, but production requires a valid license file or cloud key.
 
 ## Rozpoczęcie pracy z GroupDocs.Annotation
 
 ### Proces początkowej konfiguracji
-Konfiguracja biblioteki jest prosta, ale zastosuj się do poniższych najlepszych praktyk, aby uniknąć problemów w przyszłości:
+Setting up the library is straightforward, but follow these best practices to prevent future headaches:
 
-**1. Maven installation** – dodaj repozytorium i zależność pokazane powyżej. Maven automatycznie pobierze wszystkie wymagane pliki JAR.  
+**1. Maven installation** – add the repository and dependency shown above. Maven will fetch all required JARs automatically.  
 
-**2. License management** – masz trzy opcje:  
-- **Free trial** – idealny do oceny i nauki (zdobądź go na [GroupDocs](https://purchase.groupdocs.com/buy))  
-- **Temporary license** – idealna do rozwoju i testów ([request here](https://purchase.groupdocs.com/temporary-license/))  
-- **Production license** – wymagana dla aplikacji produkcyjnych  
+**2. License management** – you have three options:  
+- **Free trial** – perfect for evaluation and learning (get yours at [GroupDocs](https://purchase.groupdocs.com/buy))  
+- **Temporary license** – ideal for development and testing ([request a temporary license](https://purchase.groupdocs.com/temporary-license/))  
+- **Production license** – required for live applications  
 
-**3. Project initialization** – po rozwiązaniu zależności możesz od razu rozpocząć korzystanie z API. Pliki konfiguracyjne XML nie są potrzebne.
+**3. Project initialization** – after the dependencies are resolved, you can start using the API immediately. No XML configuration files are needed.
 
 ### Zrozumienie architektury API
-API GroupDocs.Annotation opiera się na czystym, intuicyjnym projekcie:
+The GroupDocs.Annotation API follows a clean, intuitive design:
 
-- **Annotator** – główny punkt wejścia do pracy z dokumentami.  
-- **Annotation models** – obiekty reprezentujące każdy typ adnotacji (area, text, sticky note, itp.).  
-- **Configuration options** – dostosuj wygląd, zachowanie i ustawienia wyjściowe.
+- **Annotator** – the primary entry point for working with documents.  
+- **Annotation models** – objects representing each annotation type (area, text, sticky note, etc.).  
+- **Configuration options** – customize appearance, behavior, and output settings.
 
-Klasa `Annotator` jest głównym punktem wejścia do ładowania i modyfikacji plików PDF przy użyciu GroupDocs.Annotation.
-
-## Jak dodać sticky note pdf w Javie?
-Klasa `Annotator` jest głównym punktem wejścia do ładowania i modyfikacji plików PDF przy użyciu GroupDocs.Annotation. Załaduj docelowy PDF za pomocą `new Annotator("sample.pdf")`, utwórz obiekt `StickyNoteAnnotation`, ustaw numer strony, pozycję i tekst komentarza, następnie wywołaj `annotator.add(stickyNote)` i w końcu `annotator.save("output.pdf")`. Ta sekwencja dodaje adnotację typu sticky‑note w kilku linijkach kodu i zapewnia prawidłowe zamknięcie pliku.
+## Jak dodać notatkę samoprzylepną PDF w Javie?
+The `Annotator` class is the main entry point for loading and modifying PDF documents. Load your PDF with `new Annotator("sample.pdf")`, create a `StickyNoteAnnotation` object, set its page number, position, and comment text, then call `annotator.add(stickyNote)` and finally `annotator.save("output.pdf")`. This sequence adds a sticky‑note annotation in just a few lines of code and ensures the file is closed properly.
 
 ### Przewodnik krok po kroku
 
 #### Krok 1: importuj niezbędne klasy
-Klasa `Annotator` jest głównym punktem wejścia do pracy z dokumentami PDF. Klasa `StickyNoteAnnotation` modeluje komentarz typu sticky‑note, który może być umieszczony na stronie PDF. Klasa `Rectangle` definiuje pozycję i rozmiar adnotacji na stronie.
+`Annotator` is the core class in GroupDocs.Annotation that loads, modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed on a PDF page. The `Rectangle` class defines the position and size of an annotation on the page.  
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -179,7 +177,7 @@ import com.groupdocs.annotation.models.PenStyle;
 ```
 
 #### Krok 2: utwórz interaktywne odpowiedzi (opcjonalnie)
-Możesz dołączyć wątek odpowiedzi do sticky note, tworząc obiekt `Comment` i powiązując go z adnotacją.
+The `Comment` class represents a textual reply attached to an annotation. You can attach a reply thread to a sticky note by creating a `Comment` object and linking it to the annotation.  
 
 ```java
 Reply reply1 = new Reply();
@@ -196,14 +194,14 @@ replies.add(reply2);
 ```
 
 #### Krok 3: skonfiguruj ścieżki plików
-Zdefiniuj ścieżkę wejściowego PDF oraz miejsce wyjściowe, gdzie zostanie zapisany plik z adnotacjami.
+Define the input PDF path and the output location where the annotated file will be saved.  
 
 ```java
 String outputPath = YOUR_OUTPUT_DIRECTORY + "/AnnotatedOutput.pdf";
 ```
 
-#### Krok 4: utwórz i skonfiguruj adnotację sticky‑note
-Ustaw indeks strony (zerowy), współrzędne prostokąta, nazwę autora oraz tekst notatki.
+#### Krok 4: utwórz i skonfiguruj adnotację notatki samoprzylepnej
+Set the page index (zero‑based), rectangle coordinates, author name, and the note text.  
 
 ```java
 try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/InputDocument.pdf")) {
@@ -226,124 +224,125 @@ try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/Input
 ```
 
 #### Krok 5: zapisz i zweryfikuj
-Wywołaj `annotator.save()`, aby zapisać zmiany. Blok try‑with‑resources zapewnia zwolnienie wszystkich zasobów natywnych, co jest kluczowe dla usług o wysokiej przepustowości.
+Call `annotator.save()` to write the changes. The try‑with‑resources block guarantees that all native resources are released, which is essential for high‑throughput services.
 
 ## Dlaczego to ma znaczenie
-Programowe dodawanie sticky‑note automatyzuje cykle przeglądu, wymusza zgodność i zapewnia bogatsze, współpracujące doświadczenie bez ręcznej edycji PDF. W dużych przedsiębiorstwach przekłada się to na szybszy czas realizacji, mniej błędów ludzkich i wymierne zyski w produktywności.
+Programmatic sticky‑note addition automates review cycles, enforces compliance, and delivers a richer, collaborative experience without manual PDF editing. In large enterprises, this translates to **up to 40 % faster turnaround**, fewer human errors, and measurable productivity gains.
 
 ## Typowe przypadki użycia adnotacji PDF
-- **Legal contract reviews** – podświetlaj klauzule, dołączaj komentarze i śledź zmiany.  
-- **Educational content** – instruktorzy anotują PDF-y wykładów i natychmiast udostępniają opinie.  
-- **Financial auditing** – audytorzy oznaczają niezgodności bezpośrednio w raportach.  
-- **Engineering drawings** – inżynierowie wskazują problemy projektowe na schematach.
+- **Legal contract reviews** – highlight clauses, attach comments, and track changes.  
+- **Educational content** – instructors annotate lecture PDFs and share feedback instantly.  
+- **Financial auditing** – auditors mark discrepancies directly in reports.  
+- **Engineering drawings** – engineers pinpoint design issues on schematics.  
 
-## Jak używać adnotacji PDF z Spring Boot
-Jeśli tworzysz mikrousługę Spring Boot, dołącz tę samą zależność Maven, udostępnij endpoint REST przyjmujący plik PDF multipart, wstrzyknij bean `Annotator` i wywołaj przepływ pracy sticky‑note w kontrolerze. Ten wzorzec pozwala skalować usługi adnotacji w kontenerach i orkiestrację z Kubernetes.
+## Jak używać adnotacji PDF w Spring Boot
+If you’re building a Spring Boot microservice, include the same Maven dependency, expose a REST endpoint that accepts a multipart PDF file, inject an `Annotator` bean, and invoke the sticky‑note workflow inside the controller. This pattern lets you scale annotation services across containers and orchestrate them with Kubernetes.
 
 ## Typowe wyzwania implementacyjne i rozwiązania
 
 ### Przewodnik rozwiązywania problemów
-- **Problem 1: “Cannot find symbol” errors** – upewnij się, że repozytorium GroupDocs jest poprawnie dodane do `pom.xml`.  
-- **Problem 2: Annotations don’t appear** – sprawdź indeks strony (zerowy) oraz czy współrzędne prostokąta mieszczą się w granicach strony.  
-- **Problem 3: Memory issues with large PDFs** – przetwarzaj dokumenty wsadowo i zawsze używaj try‑with‑resources, aby zwolnić `Annotator`.  
-- **Problem 4: Licensing errors in production** – umieść plik licencyjny w miejscu dostępnym dla środowiska uruchomieniowego lub skonfiguruj klucz licencji w chmurze.
+- **Problem 1: “Cannot find symbol” errors** – ensure the GroupDocs repository is correctly added to `pom.xml`.  
+- **Problem 2: Annotations don’t appear** – verify the page index (zero‑based) and that rectangle coordinates lie inside the page bounds.  
+- **Problem 3: Memory issues with large PDFs** – process documents in batches and always use try‑with‑resources to release the `Annotator`.  
+- **Problem 4: Licensing errors in production** – place the license file in a location accessible to the runtime or configure the cloud license key.
 
-### Wskazówki optymalizacji wydajności
-1. Używaj try‑with‑resources dla każdej instancji `Annotator`.  
-2. Przetwarzaj duże PDF-y w mniejszych zakresach stron.  
-3. Buforuj wielokrotnie używane obiekty `AnnotationOptions`.  
-4. Monitoruj zużycie pamięci heap podczas operacji masowych i odpowiednio dostosuj garbage collector JVM.
+### Wskazówki dotyczące optymalizacji wydajności
+1. Use try‑with‑resources for every `Annotator` instance.  
+2. Process large PDFs in smaller page ranges.  
+3. Cache reusable `AnnotationOptions` objects.  
+4. Monitor heap usage during bulk operations and tune the JVM’s garbage collector accordingly.
 
 ## Praktyczne zastosowania i przypadki użycia
 
 ### Systemy przeglądu dokumentów
-- **Legal** – podświetlaj klauzule, dodawaj sticky notes i utrzymuj ścieżkę audytu.  
-- **Technical documentation** – oznaczaj specyfikacje i wstawiaj notatki implementacyjne.  
-- **Financial reports** – audytorzy anotują wyniki i utrzymują przeszukiwalną historię.  
+- **Legal** – highlight clauses, add sticky notes, and maintain an audit trail.  
+- **Technical documentation** – mark up specifications and embed implementation notes.  
+- **Financial reports** – auditors annotate findings and keep a searchable history.  
 
-**Implementation tip**: Przechowuj metadane adnotacji w relacyjnej bazie danych, aby umożliwić wersjonowanie i zapytania historyczne.
+**Implementation tip**: Store annotation metadata in a relational database to enable versioning and historical queries.
 
 ### Platformy edukacyjne
-- **Interactive textbooks** – studenci dodają osobiste sticky notes jako przewodniki nauki.  
-- **Assignment feedback** – nauczyciele udzielają komentarzy linia po linii bezpośrednio na zgłoszeniach.  
-- **Collaborative learning** – grupy studenckie udostępniają anotowane PDF-y w wspólnym repozytorium.  
+- **Interactive textbooks** – students add personal sticky notes for study guides.  
+- **Assignment feedback** – teachers provide line‑by‑line comments directly on submissions.  
+- **Collaborative learning** – study groups share annotated PDFs in a shared repository.  
 
-**Best practice**: Używaj oddzielnych warstw adnotacji dla każdego użytkownika, aby osobiste notatki pozostały prywatne.
+**Best practice**: Use separate annotation layers per user so personal notes stay private.
 
 ### Automatyzacja procesów biznesowych
-- **Contract management** – automatycznie podświetlaj kluczowe warunki i daty.  
-- **Compliance documentation** – oznaczaj punkty kontrolne regulacyjne i dołączaj dowody.  
-- **Project documentation** – śledź kamienie milowe i zadania wizualnie na diagramach.
+- **Contract management** – automatically highlight key terms and dates.  
+- **Compliance documentation** – mark regulatory checkpoints and attach evidence.  
+- **Project documentation** – track milestones and action items visually on diagrams.  
 
 ### Strategie integracji
-- **Web applications** – osadź GroupDocs.Annotation w usługach Spring Boot.  
-- **Desktop applications** – integruj z JavaFX lub Swing do anotacji offline.  
-- **Microservices** – udostępnij funkcjonalność adnotacji przez REST API dla innych systemów.
+- **Web applications** – embed GroupDocs.Annotation in Spring Boot services.  
+- **Desktop applications** – integrate with JavaFX or Swing for offline annotation.  
+- **Microservices** – expose annotation functionality via REST APIs for other systems.
 
 ## Zaawansowane opcje konfiguracji
 
 ### Dostosowywanie wyglądu adnotacji
-- **Color schemes** – dopasuj paletę firmową ustawiając wartości RGB.  
-- **Typography** – kontroluj rodzinę czcionki, rozmiar i styl tekstu sticky‑note.  
-- **Visual effects** – dodaj cienie lub półprzezroczyste tła dla podkreślenia.
+- **Color schemes** – match your corporate palette by setting RGB values.  
+- **Typography** – control font family, size, and style for sticky‑note text.  
+- **Visual effects** – add drop shadows or semi‑transparent backgrounds for emphasis.  
 
-### Typy adnotacji poza sticky notes
-GroupDocs.Annotation obsługuje również:
+### Typy adnotacji poza notatkami samoprzylepnymi
+GroupDocs.Annotation also supports:  
 
-- **Text annotations** – komentarze w linii i sugestie.  
-- **Highlight annotations** – klasyczne podświetlanie tekstu.  
-- **Stamp annotations** – przepływy zatwierdzania i śledzenie statusu.  
-- **Link annotations** – interaktywne odwołania i nawigacja.
+- **Text annotations** – inline comments and suggestions.  
+- **Highlight annotations** – classic text highlighting.  
+- **Stamp annotations** – approval workflows and status tracking.  
+- **Link annotations** – interactive references and navigation.  
 
 ### Możliwości przetwarzania wsadowego
-- Zastosuj szablon sticky note do całej biblioteki PDF.  
-- Wygeneruj podsumowujący raport wszystkich dodanych adnotacji.  
-- Przechowuj dane adnotacji w indeksie przeszukiwalnym dla analiz.
+- Apply a template sticky note to an entire library of PDFs.  
+- Generate a summary report of all annotations added.  
+- Store annotation data in a searchable index for analytics.
 
-## Rozważania przy wdrożeniu produkcyjnym
+## Rozważania dotyczące wdrożenia produkcyjnego
 
 ### Planowanie skalowalności
-- **Load testing** – symuluj realistyczne rozmiary dokumentów i jednoczesnych użytkowników.  
-- **Resource monitoring** – monitoruj CPU, pamięć i I/O przy maksymalnym obciążeniu.  
-- **Caching strategies** – buforuj często używane PDF-y w pamięci lub rozproszonym cache.  
-- **Database integration** – zachowuj metadane adnotacji dla raportowania i ścieżek audytu.
+- **Load testing** – simulate realistic document sizes and concurrent users.  
+- **Resource monitoring** – track CPU, memory, and I/O under peak load.  
+- **Caching strategies** – cache frequently accessed PDFs in memory or a distributed cache.  
+- **Database integration** – persist annotation metadata for reporting and audit trails.  
 
 ### Najlepsze praktyki bezpieczeństwa
-- **Input validation** – sanitizuj treść adnotacji podanej przez użytkownika, aby zapobiec atakom typu injection.  
-- **Access controls** – wymuszaj uwierzytelnianie oparte na rolach przy tworzeniu, edycji i usuwaniu adnotacji.  
-- **Audit logging** – rejestruj każdą operację adnotacji z znacznikami czasu i identyfikatorami użytkowników.  
-- **Data encryption** – zabezpiecz ładunki adnotacji w tranzycie (TLS) i w spoczynku (AES‑256).
+- **Input validation** – sanitize user‑provided annotation content to prevent injection attacks.  
+- **Access controls** – enforce role‑based authentication for annotation creation, editing, and deletion.  
+- **Audit logging** – record every annotation operation with timestamps and user IDs.  
+- **Data encryption** – protect annotation payloads in transit (TLS) and at rest (AES‑256).
 
 ## Najczęściej zadawane pytania
 
 **Q: Czy mogę dodać wiele typów adnotacji do tego samego PDF?**  
-A: Oczywiście. Możesz łączyć sticky notes, highlights, stamps i links w jednym dokumencie, tworząc każdy obiekt adnotacji przed wywołaniem `save()`.
+A: Absolutely. You can combine sticky notes, highlights, stamps, and links in a single document by creating each annotation object before calling `save()`.
 
-**Q: Jak obsługiwać PDF-y o różnych orientacjach stron?**  
-A: API automatycznie dostosowuje się do stron pionowych i poziomych. Pobierz wymiary strony za pomocą `annotator.getPageInfo(pageIndex)` i oblicz współrzędne prostokąta odpowiednio.
+**Q: Jak obsługiwać PDF‑y o różnych orientacjach stron?**  
+A: The API automatically adjusts for portrait and landscape pages. Retrieve the page dimensions via `annotator.getPageInfo(pageIndex)` and calculate rectangle coordinates accordingly.
 
-**Q: Czy istnieje limit liczby sticky notes w dokumencie?**  
-A: API nie narzuca sztywnego limitu, ale ze względu na wydajność zaleca się utrzymywanie łącznej liczby adnotacji poniżej kilku tysięcy na plik. W przypadku bardzo dużych zestawów adnotacji rozważ paginację lub leniwe ładowanie adnotacji na żądanie.
+**Q: Czy istnieje limit liczby notatek samoprzylepnych w dokumencie?**  
+A: There is no hard limit imposed by the API, but practical performance considerations suggest keeping the total annotation count below a few thousand per file. For massive annotation sets, consider paginating or lazy‑loading annotations on demand.
 
-**Q: Czy użytkownicy mogą edytować lub usuwać istniejące sticky notes?**  
-A: Tak. Użyj `annotator.getAnnotations()`, aby pobrać, zmodyfikować właściwość `Comment`, lub wywołaj `annotator.delete(annotationId)`, aby usunąć adnotację.
+**Q: Czy użytkownicy mogą edytować lub usuwać istniejące notatki samoprzylepne?**  
+A: Yes. Use `annotator.getAnnotations()` to retrieve, modify the `Comment` property, or call `annotator.delete(annotationId)` to remove an annotation.
 
 **Q: Jak GroupDocs.Annotation obsługuje funkcje zabezpieczeń PDF?**  
-A: API respektuje ochronę hasłem i ograniczenia edycji. Podaj hasło dokumentu przy tworzeniu `Annotator`; w przeciwnym razie biblioteka odmówi modyfikacji pliku.
+A: The API respects password protection and editing restrictions. Provide the document password when constructing the `Annotator`; otherwise, the library will refuse to modify the file.
 
-**Q: Czy mogę eksportować anotowane PDF-y do innych formatów?**  
-A: GroupDocs.Annotation może eksportować do DOCX, PPTX i popularnych formatów obrazów, zachowując wygląd i metadane adnotacji.
+**Q: Czy mogę eksportować oznaczone PDF‑y do innych formatów?**  
+A: GroupDocs.Annotation can export to DOCX, PPTX, and common image formats, preserving annotation appearance and metadata.
 
 ## Zasoby
-- [Dokumentacja GroupDocs Annotation](https://docs.groupdocs.com/annotation/java/)  
-- [Referencja API GroupDocs](https://reference.groupdocs.com/annotation/java/)  
-- [Pobierz GroupDocs.Annotation dla Javy](https://downloads.groupdocs.com/annotation/java/)  
+- [GroupDocs Annotation Documentation](https://docs.groupdocs.com/annotation/java/)  
+- [GroupDocs API Reference](https://reference.groupdocs.com/annotation/java/)  
+- [Download GroupDocs.Annotation for Java](https://downloads.groupdocs.com/annotation/java/)  
 
-**Ostatnia aktualizacja:** 2026-09-05  
-**Testowano z:** GroupDocs.Annotation 25.2 for Java  
-**Autor:** GroupDocs
+**Last Updated:** 2026-12-10  
+**Tested With:** GroupDocs.Annotation 25.2 for Java  
+**Author:** GroupDocs
 
 ## Powiązane samouczki
-- [Dodaj pole tekstowe PDF w Javie – Przewodnik GroupDocs.Annotation](/annotation/java/form-field-annotations/)  
-- [Jak dodać strzałkę do PDF w Javie – Kompletny samouczek i najlepsze praktyki](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)  
-- [Ładowanie PDF w Javie z GroupDocs Annotation: Przewodnik ładowania dokumentów](/annotation/java/document-loading/)
+
+- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)
+- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)
+- [Load PDF Java with GroupDocs Annotation: Document Loading Guide](/annotation/java/document-loading/)

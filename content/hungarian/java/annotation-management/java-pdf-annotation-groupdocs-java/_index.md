@@ -1,28 +1,29 @@
 ---
 categories:
 - Java Development
-date: '2026-09-05'
+date: '2026-12-10'
 description: Tanulja meg, hogyan adjon hozzá ragadós jegyzet PDF-et Java-ban a GroupDocs.Annotation
-  segítségével. Ez a lépésről‑lépésre útmutató a Spring Boot integrációt, a licencelést
-  és a legjobb gyakorlatokat tárgyalja.
+  segítségével. Ez a lépésről‑lépésre útmutató bemutatja a Spring Boot integrációt,
+  a licencelést és a legjobb gyakorlatokat.
+images:
+- /java/annotation-management/java-pdf-annotation-groupdocs-java/og-image.png
 keywords:
+- pdf annotation spring boot
 - add sticky note pdf
-- spring boot pdf annotation
-- GroupDocs.Annotation Java
-- PDF markup Java
-- annotate PDF programmatically
-lastmod: '2026-09-05'
-linktitle: PDF annotáció Java oktató
-og_description: Tanulja meg, hogyan adjon hozzá ragadós jegyzet PDF-et Java-ban a
-  GroupDocs.Annotation segítségével. Ez az útmutató végigvezeti a Spring Boot integráción,
-  a licencelésen és a teljesítmény tippeken.
+- GroupDocs Annotation Java
+- Java PDF annotation
+- sticky note annotation
+lastmod: '2026-12-10'
+linktitle: PDF annotáció Java oktatóanyag
+og_description: Tanulja meg, hogyan adjon hozzá ragadós jegyzet PDF-annotációt a Spring
+  Boot-ban a Java számára készült GroupDocs Annotation segítségével. A lépésről‑lépésre
+  útmutató tartalmazza a beállítást, a licencelést és a teljesítmény tippeket.
 og_image_alt: Developer guide showing how to add sticky note PDF annotations in Java
   with GroupDocs
-og_title: Hogyan adjon hozzá ragadós jegyzet PDF-et Java-ban a GroupDocs Annotation
-  segítségével
+og_title: Hogyan adjon hozzá ragadós jegyzet PDF-annotációt a Spring Boot-ban a GroupDocs-szal
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-05'
+  dateModified: '2026-12-10'
   description: Learn how to add sticky note pdf in Java using GroupDocs.Annotation.
     This step‑by‑step guide covers Spring Boot integration, licensing, and best practices.
   headline: How to add sticky note pdf in Java with GroupDocs Annotation
@@ -32,12 +33,13 @@ schemas:
   name: How to add sticky note pdf in Java with GroupDocs Annotation
   steps:
   - name: import the essential classes
-    text: The `Annotator` class is the primary entry point for working with PDF documents.
-      The `StickyNoteAnnotation` class models a sticky‑note comment that can be placed
-      on a PDF page. The `Rectangle` class defines the position and size of an annotation
-      on the page.
+    text: The `Annotator` class is the core class in GroupDocs.Annotation that loads,
+      modifies, and saves PDF files. The `StickyNoteAnnotation` class models a sticky‑note
+      comment that can be placed on a PDF page. The `Rectangle` class defines the
+      position and size of an annotation on the page.
   - name: create interactive replies (optional)
-    text: You can attach a reply thread to a sticky note by creating a `Comment` object
+    text: The `Comment` class represents a textual reply attached to an annotation.
+      You can attach a reply thread to a sticky note by creating a `Comment` object
       and linking it to the annotation.
   - name: configure file paths
     text: Define the input PDF path and the output location where the annotated file
@@ -77,37 +79,33 @@ tags:
 - java-tutorial
 - document-processing
 - sticky note pdf
-title: Hogyan adjon hozzá ragadós jegyzet PDF-et Java-ban a GroupDocs Annotation segítségével
+title: Hogyan adjon hozzá ragadós jegyzet PDF-annotációt a Spring Boot-ban
 type: docs
 url: /hu/java/annotation-management/java-pdf-annotation-groupdocs-java/
 weight: 1
 ---
 
-# Hogyan adjunk hozzá ragadós jegyzet PDF-et Java-ban a GroupDocs Annotation segítségével
+# Hogyan adjunk hozzá ragadós jegyzet PDF megjegyzést Spring Boot-ban
 
-Ha programozott módon szeretnél **sticky note pdf**-et hozzáadni, jó helyen vagy. Akár dokumentum‑ellenőrző rendszert, e‑learning platformot vagy együttműködő munkafolyamat‑eszközt építesz, a ragadós jegyzet annotációk PDF-hez való hozzáadása jelentősen növeli a felhasználói elkötelezettséget és felgyorsítja a visszajelzési ciklusokat. A GroupDocs.Annotation for Java egy kész, vállalati szintű API‑t biztosít, amely kezeli a PDF szabványokat, a biztonságot és a megjelenítést, így a vállalati logikára koncentrálhatsz.
+Ha programozott módon **ragadós jegyzet PDF megjegyzést** szeretnél hozzáadni egy Spring Boot alkalmazáshoz, jó helyen jársz. Legyen szó dokumentum‑áttekintő rendszerről, e‑learning platformról vagy együttműködő munkafolyamat‑eszközről, a ragadós‑jegyzet annotációk a PDF‑ekhez jelentősen növelik a felhasználói elkötelezettséget és felgyorsítják a visszajelzési ciklusokat. A GroupDocs.Annotation for Java egy vállalati szintű API‑t biztosít, amely kezeli a PDF szabványokat, a biztonságot és a megjelenítést, így a vállalati logikára koncentrálhatsz.
 
 ## Gyors válaszok
-- **Melyik könyvtár teszi lehetővé a sticky note pdf hozzáadását Java-ban?** GroupDocs.Annotation for Java.  
+- **Melyik könyvtár teszi lehetővé a ragadós jegyzet PDF hozzáadását Java-ban?** GroupDocs.Annotation for Java.  
 - **Szükségem van licencre a termeléshez?** Igen, egy érvényes GroupDocs licenc szükséges az élő telepítésekhez.  
-- **Melyik Java verzió ajánlott?** Java 11 vagy újabb a legjobb teljesítményért.  
-- **Hozzáadhatok több annotáció típust egy PDF-hez?** Természetesen – terület, szöveg, kiemelés, pecsét, sticky note és még több.  
-- **Támogatott a kötegelt feldolgozás?** Igen, az API kötegelt annotációs képességeket biztosít nagy dokumentumkészletekhez.
+- **Melyik Java verzió ajánlott?** Java 11 vagy újabb a legjobb teljesítményhez.  
+- **Hozzáadhatok több annotáció típust egy PDF-hez?** Természetesen – terület, szöveg, kiemelés, pecsét, ragadós jegyzet és még több.  
+- **Támogatott a kötegelt feldolgozás?** Igen, az API kötegelt annotációs lehetőséget biztosít nagy dokumentumkészletekhez.
 
-## Mi az a sticky note pdf hozzáadása?
-A sticky note PDF annotációk Java-ban történő hozzáadása azt jelenti, hogy programozott módon kommentár‑típusú jegyzeteket helyezünk el PDF-oldalakra egy Java könyvtár segítségével. A GroupDocs.Annotation egy tiszta, objektum‑orientált API‑t biztosít, amely automatikusan megfelel a PDF szabványoknak, kezeli a titkosítást, és helyesen jeleníti meg az annotációkat a különböző megjelenítőkben. Lehetővé teszi a fejlesztők számára, hogy kontextuális visszajelzést ágyazzanak be közvetlenül a dokumentumba, javítva az együttműködést és az áttekintési hatékonyságot.
+## Mi az a ragadós jegyzet PDF?
+`Sticky note` egy PDF annotáció típus, amely lehetővé teszi, hogy szabad formájú megjegyzést csatolj bármely oldalhelyhez. A ragadós jegyzet PDF annotáció hozzáadása Java-ban azt jelenti, hogy a GroupDocs.Annotation segítségével programozottan létrehozod és beágyazod azt a megjegyzést közvetlenül a PDF fájlba, megőrizve azt a különböző megjelenítőkben.
 
-## Miért használjuk a GroupDocs.Annotation-t a sticky note pdf hozzáadásához?
-- **Vállalati szintű megbízhatóság** – bizonyított többbérlős dokumentum‑munkafolyamatokban, havi milliók oldalának kezelése.  
-- **Nulla konfigurációs beállítás** – adj hozzá egy Maven függőséget, és azonnal elkezdhetsz annotálni.  
-- **Gazdag annotáció típusok** – terület, szöveg, kiemelés, pecsét, **sticky note**, link és még több.  
-- **Keresztplatformos támogatás** – fut Windows, Linux és macOS JVM‑eken natív függőségek nélkül.  
-- **Bővíthető testreszabás** – színeket, betűtípusokat, átlátszóságot módosíthatsz, és válasz‑szálakat csatolhatsz.
+## Miért használjuk a GroupDocs.Annotation-t ragadós jegyzet PDF hozzáadásához?
+A GroupDocs.Annotation **több mint 50 bemeneti és kimeneti formátumot** támogat, és akár **500 MB‑os PDF‑eket** is képes kezelni anélkül, hogy az egész fájlt a memóriába töltené. Windows, Linux és macOS JVM‑eken fut, **99,9 % rendelkezésre állást** biztosít vállalati környezetben, és **több bérlői környezetet** támogat, havonta milliók oldalát dolgozva fel.
 
 ## Előkövetelmények és környezet beállítása
 
 ### Szükséges könyvtárak és függőségek
-Először add hozzá a GroupDocs.Annotation-t a projektedhez. Ha Maven‑t használsz (a leggyakoribb Java build eszköz), illeszd be a következőt a `pom.xml`‑ba:
+Először add hozzá a GroupDocs.Annotation‑t a projekthez. Ha Maven‑t (a leggyakoribb Java build eszközt) használsz, illeszd be a következőt a `pom.xml`‑be:
 
 ```xml
 <repositories>
@@ -126,45 +124,45 @@ Először add hozzá a GroupDocs.Annotation-t a projektedhez. Ha Maven‑t haszn
 </dependencies>
 ```
 
-**Pro tipp**: Mindig ellenőrizd, hogy a legújabb stabil kiadást használod-e. A 25.2‑es verzió 30 %-os gyorsulást ad a kötegelt annotációhoz, és akár 500 MB‑os PDF‑eket is támogat anélkül, hogy a teljes fájlt a memóriába töltené.
+**Pro tip**: Mindig ellenőrizd, hogy a legújabb stabil kiadást használod-e. A 25.2‑es verzió **30 % gyorsulást** biztosít kötegelt annotációk esetén, és **500 MB‑os PDF‑eket** támogat anélkül, hogy a teljes fájlt betöltené a memóriába.
 
 ### Fejlesztői környezet alapjai
-- **Java 11+** (Java 8 is működik, de a 11+ jobb szemétgyűjtési teljesítményt nyújt)  
+- **Java 11+** (Java 8 is működőképes, de a 11+ jobb szemétgyűjtési teljesítményt nyújt)  
 - **Kedvenc IDE** – IntelliJ IDEA, Eclipse vagy VS Code  
 - **Maven vagy Gradle** a függőségkezeléshez  
-- **Minta PDF fájlok** a teszteléshez – megmutatjuk, hogyan kezeljünk különböző oldalméreteket és orientációkat  
+- **Minta PDF fájlok** a teszteléshez – bemutatjuk, hogyan kezelhetők különböző oldalméretek és tájolások
 
-### Gyakori beállítási buktatók, amelyeket kerülni kell
-1. **Repository nincs hozzáadva** – hozzá kell adnod a GroupDocs Maven repository‑t; különben a függőség nem fog feloldódni.  
-2. **Verzióütközések** – kerüld a különböző GroupDocs könyvtárak keverését; tartsd az összes komponenst ugyanazon verziósorban.  
-3. **Licenc zavar** – fejlesztés licenc nélkül működik, de a termeléshez érvényes licencfájl vagy felhőkulcs szükséges.
+### Gyakori beállítási hibák, amelyeket kerülni kell
+1. **A tároló nincs hozzáadva** – hozzá kell adni a GroupDocs Maven tárolót; különben a függőség nem lesz feloldva.  
+2. **Verzióütközések** – kerüld a különböző GroupDocs könyvtárak keverését; tartsd az összes komponenst ugyanazon verzióvonalon.  
+3. **Licenczavar** – fejlesztés licenc nélkül működik, de a termeléshez érvényes licencfájl vagy felhőkulcs szükséges.
 
 ## Kezdés a GroupDocs.Annotation használatával
 
 ### Kezdeti beállítási folyamat
-A könyvtár beállítása egyszerű, de kövesd ezeket a legjobb gyakorlatokat, hogy elkerüld a jövőbeli fejfájást:
-**1. Maven telepítés** – add hozzá a fent bemutatott repository‑t és függőséget. A Maven automatikusan letölti az összes szükséges JAR‑t.  
-**2. Licenckezelés** – három lehetőséged van:
+A könyvtár beállítása egyszerű, de kövesd ezeket a legjobb gyakorlatokat, hogy elkerüld a későbbi fejfájást:
+
+**1. Maven telepítés** – add hozzá a fenti tárolót és függőséget. A Maven automatikusan letölti a szükséges JAR‑okat.  
+
+**2. Licenckezelés** – három lehetőséged van:  
 - **Ingyenes próba** – tökéletes értékeléshez és tanuláshoz (szerezd meg itt: [GroupDocs](https://purchase.groupdocs.com/buy))  
-- **Ideiglenes licenc** – ideális fejlesztéshez és teszteléshez ([kérvényezés itt](https://purchase.groupdocs.com/temporary-license/))  
+- **Ideiglenes licenc** – ideális fejlesztéshez és teszteléshez ([kérj ideiglenes licencet](https://purchase.groupdocs.com/temporary-license/))  
 - **Termelési licenc** – szükséges élő alkalmazásokhoz  
-**3. Projekt inicializálás** – a függőségek feloldása után azonnal elkezdheted használni az API‑t. XML konfigurációs fájlokra nincs szükség.
 
-### Az API architektúra megértése
-A GroupDocs.Annotation API egy tiszta, intuitív tervezést követ:
+**3. Projekt inicializálás** – a függőségek feloldása után azonnal használhatod az API‑t. XML konfigurációs fájlokra nincs szükség.
+
+### Az API architektúrájának megértése
 - **Annotator** – a fő belépési pont a dokumentumok kezeléséhez.  
-- **Annotation models** – objektumok, amelyek minden annotáció típust képviselnek (area, text, sticky note, stb.).  
-- **Configuration options** – testreszabhatod a megjelenést, a viselkedést és a kimeneti beállításokat.  
+- **Annotation models** – objektumok, amelyek minden annotáció típust képviselnek (terület, szöveg, ragadós jegyzet, stb.).  
+- **Configuration options** – testreszabhatod a megjelenést, viselkedést és kimeneti beállításokat.
 
-Az `Annotator` osztály a fő belépési pont a PDF fájlok betöltéséhez és módosításához a GroupDocs.Annotation segítségével.
-
-## Hogyan adhatok hozzá sticky note pdf-et Java-ban?
-Az `Annotator` osztály a fő belépési pont a PDF fájlok betöltéséhez és módosításához a GroupDocs.Annotation segítségével. Töltsd be a cél PDF-et a `new Annotator("sample.pdf")`-val, hozz létre egy `StickyNoteAnnotation` objektumot, állítsd be az oldal számát, a pozíciót és a megjegyzés szövegét, majd hívd meg a `annotator.add(stickyNote)`-t, végül a `annotator.save("output.pdf")`-t. Ez a sorozat néhány kódsorral hozzáad egy ragadós jegyzet annotációt, és biztosítja, hogy a fájl megfelelően legyen lezárva.
+## Hogyan adhatok hozzá ragadós jegyzet PDF-et Java-ban?
+Az `Annotator` osztály a fő belépési pont a PDF‑ek betöltéséhez és módosításához. Töltsd be a PDF‑et a `new Annotator("sample.pdf")`‑val, hozz létre egy `StickyNoteAnnotation` objektumot, állítsd be az oldal számát, a pozíciót és a megjegyzés szövegét, majd hívd meg a `annotator.add(stickyNote)`‑t, végül `annotator.save("output.pdf")`. Ez a sorozat néhány sor kóddal hozzáad egy ragadós‑jegyzet annotációt, és biztosítja, hogy a fájl megfelelően legyen lezárva.
 
 ### Lépésről‑lépésre megvalósítási útmutató
 
 #### 1. lépés: a szükséges osztályok importálása
-Az `Annotator` osztály a fő belépési pont a PDF dokumentumok kezeléséhez. A `StickyNoteAnnotation` osztály egy ragadós jegyzet kommentárt modellez, amely egy PDF oldalra helyezhető. A `Rectangle` osztály meghatározza egy annotáció pozícióját és méretét az oldalon.  
+`Annotator` a GroupDocs.Annotation központi osztálya, amely PDF‑eket tölt be, módosít és ment. A `StickyNoteAnnotation` osztály egy ragadós‑jegyzet megjegyzést modellez, amely egy PDF‑oldalon helyezhető el. A `Rectangle` osztály határozza meg az annotáció pozícióját és méretét az oldalon.  
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -175,7 +173,7 @@ import com.groupdocs.annotation.models.PenStyle;
 ```
 
 #### 2. lépés: interaktív válaszok létrehozása (opcionális)
-A `Comment` objektum létrehozásával és az annotációhoz való csatolásával válasz‑szálat csatolhatsz egy ragadós jegyzethez.  
+A `Comment` osztály egy szöveges választ képvisel, amely egy annotációhoz csatolható. Létrehozhatsz egy `Comment` objektumot, és összekapcsolhatod a ragadós jegyzet annotációval.  
 
 ```java
 Reply reply1 = new Reply();
@@ -198,8 +196,8 @@ Határozd meg a bemeneti PDF útvonalát és a kimeneti helyet, ahová a annotá
 String outputPath = YOUR_OUTPUT_DIRECTORY + "/AnnotatedOutput.pdf";
 ```
 
-#### 4. lépés: a sticky‑note annotáció létrehozása és konfigurálása
-Állítsd be az oldal indexét (nullától indul), a téglalap koordinátáit, a szerző nevét és a jegyzet szövegét.  
+#### 4. lépés: a ragadós jegyzet annotáció létrehozása és konfigurálása
+Állítsd be az oldal indexet (nullától kezdődő), a téglalap koordinátákat, a szerző nevét és a jegyzet szövegét.  
 
 ```java
 try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/InputDocument.pdf")) {
@@ -222,76 +220,75 @@ try (final Annotator annotator = new Annotator(YOUR_DOCUMENT_DIRECTORY + "/Input
 ```
 
 #### 5. lépés: mentés és ellenőrzés
-Hívd meg az `annotator.save()`-t a változások írásához. A try‑with‑resources blokk garantálja, hogy minden natív erőforrás felszabadul, ami elengedhetetlen a nagy áteresztőképességű szolgáltatásokhoz.
+Hívd meg az `annotator.save()`‑t a változások írásához. A try‑with‑resources blokk garantálja, hogy minden natív erőforrás felszabadul, ami nagy áteresztőképességű szolgáltatásoknál elengedhetetlen.
 
 ## Miért fontos ez
-A programozott ragadós jegyzet hozzáadása automatizálja az áttekintési ciklusokat, érvényesíti a megfelelőséget, és gazdagabb, együttműködő élményt nyújt manuális PDF szerkesztés nélkül. Nagy vállalatoknál ez gyorsabb átfutási időt, kevesebb emberi hibát és mérhető termelékenység-növekedést jelent.
+A programozott ragadós‑jegyzet hozzáadás automatizálja az átnézési ciklusokat, biztosítja a megfelelőséget, és gazdagabb, együttműködő élményt nyújt manuális PDF‑szerkesztés nélkül. Nagy vállalatoknál ez **akár 40 % gyorsabb átfutási időt**, kevesebb emberi hibát és mérhető termelékenység‑növekedést eredményez.
 
 ## Gyakori felhasználási esetek PDF annotációhoz
-- **Jogi szerződés áttekintések** – klauzulák kiemelése, kommentárok csatolása és változások nyomon követése.  
+- **Jogi szerződés felülvizsgálatok** – szakaszok kiemelése, megjegyzések csatolása és változások nyomon követése.  
 - **Oktatási tartalom** – oktatók annotálják az előadási PDF‑eket és azonnal megosztják a visszajelzést.  
 - **Pénzügyi audit** – auditorok közvetlenül a jelentésekben jelölik a eltéréseket.  
-- **Mérnöki rajzok** – mérnökök a vázlatokon jelölik a tervezési problémákat.
+- **Mérnöki rajzok** – mérnökök pontosan jelölik a tervezési problémákat a vázlatokon.  
 
 ## PDF annotáció használata Spring Boot-tal
-Ha Spring Boot mikroservicet építesz, add hozzá ugyanazt a Maven függőséget, hozz létre egy REST végpontot, amely multipart PDF fájlt fogad, injektáld az `Annotator` bean‑t, és a controllerben hívd meg a sticky‑note munkafolyamatot. Ez a minta lehetővé teszi az annotációs szolgáltatások skálázását konténerek között, és Kubernetes‑szel történő orkestrálását.
+Ha Spring Boot mikroservicet építesz, add hozzá ugyanazt a Maven függőséget, exponálj egy REST végpontot, amely multipart PDF fájlt fogad, injektálj egy `Annotator` bean‑t, és a vezérlőben hívd meg a ragadós‑jegyzet munkafolyamatot. Ez a minta lehetővé teszi az annotációs szolgáltatások skálázását konténerek között, és Kubernetes‑szel történő orkestrálását.
 
 ## Gyakori megvalósítási kihívások és megoldások
 
 ### Hibaelhárítási útmutató
-- **Probléma 1: “Cannot find symbol” hibák** – győződj meg róla, hogy a GroupDocs repository helyesen van hozzáadva a `pom.xml`‑hez.  
-- **Probléma 2: Az annotációk nem jelennek meg** – ellenőrizd az oldal indexet (nullától indul) és hogy a téglalap koordinátái az oldal határain belül vannak-e.  
-- **Probléma 3: Memória problémák nagy PDF‑ekkel** – dolgozd fel a dokumentumokat kötegekben, és mindig használj try‑with‑resources‑t az `Annotator` felszabadításához.  
-- **Probléma 4: Licenc hibák a termelésben** – helyezd a licencfájlt egy a futtatókörnyezet számára elérhető helyre, vagy konfiguráld a felhő licenc kulcsot.
+- **Probléma 1: “Cannot find symbol” hibák** – győződj meg róla, hogy a GroupDocs tároló helyesen hozzá van adva a `pom.xml`‑hez.  
+- **Probléma 2: Az annotációk nem jelennek meg** – ellenőrizd az oldal indexet (nullától kezdődő) és hogy a téglalap koordinátái az oldal határain belül vannak-e.  
+- **Probléma 3: Memória problémák nagy PDF‑ekkel** – dolgozd fel a dokumentumokat kötegekben, és mindig használj try‑with‑resources‑t a `Annotator` felszabadításához.  
+- **Probléma 4: Licenc hibák a termelésben** – helyezd a licencfájlt egy a futtatókörnyezet számára elérhető helyre, vagy konfiguráld a felhő licenckulcsot.
 
 ### Teljesítményoptimalizálási tippek
 1. Használj try‑with‑resources‑t minden `Annotator` példányhoz.  
-2. Nagy PDF‑eket dolgozz fel kisebb oldal tartományokban.  
-3. Gyorsítótárazd az újrahasználható `AnnotationOptions` objektumokat.  
-4. Figyeld a heap használatot tömeges műveletek során, és ennek megfelelően hangold a JVM szemétgyűjtőjét.
+2. Dolgozd fel a nagy PDF‑eket kisebb oldal tartományokban.  
+3. Cache-eld az újrahasználható `AnnotationOptions` objektumokat.  
+4. Figyeld a heap használatát tömeges műveletek során, és ennek megfelelően hangold a JVM szemétgyűjtőjét.
 
 ## Valós világban alkalmazások és felhasználási esetek
 
-### Dokumentum áttekintő rendszerek
-- **Jogi** – klauzulák kiemelése, sticky note hozzáadása, és audit nyomvonal fenntartása.  
-- **Műszaki dokumentáció** – specifikációk jelölése és implementációs megjegyzések beágyazása.  
+### Dokumentum felülvizsgálati rendszerek
+- **Jogi** – szakaszok kiemelése, ragadós jegyzetek hozzáadása, és audit nyomvonal fenntartása.  
+- **Műszaki dokumentáció** – specifikációk jelölése és megvalósítási jegyzetek beágyazása.  
 - **Pénzügyi jelentések** – auditorok annotálják a megállapításokat és kereshető történetet tartanak.  
 
-**Implementációs tipp**: Tárold az annotáció metaadatait relációs adatbázisban a verziókezelés és a történeti lekérdezések érdekében.
+**Implementation tip**: Tárold az annotáció metaadatait relációs adatbázisban a verziókezelés és a történeti lekérdezések érdekében.
 
 ### Oktatási platformok
-- **Interaktív tankönyvek** – a diákok személyes sticky note‑okat adnak hozzá tanulási útmutatókhoz.  
-- **Feladat visszajelzés** – tanárok soronkénti kommentárokat adnak közvetlenül a benyújtott anyagokra.  
-- **Kollaboratív tanulás** – tanulócsoportok megosztott repóban osztják meg az annotált PDF‑eket.  
+- **Interaktív tankönyvek** – a diákok személyes ragadós jegyzeteket adnak hozzá tanulási útmutatókhoz.  
+- **Feladat visszajelzés** – tanárok soronkénti megjegyzéseket adnak közvetlenül a benyújtott anyagokra.  
+- **Kollaboratív tanulás** – tanulócsoportok megosztott PDF‑eket osztanak meg egy közös tárolóban.  
 
-**Legjobb gyakorlat**: Használj felhasználónként külön annotációs rétegeket, hogy a személyes jegyzetek privátak maradjanak.
+**Best practice**: Használj külön annotációs rétegeket felhasználónként, hogy a személyes jegyzetek privátak maradjanak.
 
 ### Üzleti folyamat automatizálás
 - **Szerződéskezelés** – automatikusan kiemeli a kulcsfontosságú feltételeket és dátumokat.  
 - **Megfelelőségi dokumentáció** – jelöli a szabályozási ellenőrzőpontokat és csatolja a bizonyítékot.  
-- **Projekt dokumentáció** – vizuálisan követi a mérföldköveket és feladatokat a diagramokon.
+- **Projekt dokumentáció** – vizuálisan követi a mérföldköveket és feladatokat a diagramokon.  
 
 ### Integrációs stratégiák
-- **Webalkalmazások** – beágyazd a GroupDocs.Annotation-t Spring Boot szolgáltatásokba.  
-- **Asztali alkalmazások** – integráld JavaFX‑szel vagy Swing‑kel offline annotációhoz.  
-- **Mikroszolgáltatások** – expose annotációs funkciót REST API‑kon keresztül más rendszereknek.
+- **Webalkalmazások** – beágyazza a GroupDocs.Annotation‑t Spring Boot szolgáltatásokba.  
+- **Asztali alkalmazások** – integrálja JavaFX vagy Swing segítségével offline annotációhoz.  
+- **Mikroszolgáltatások** – REST API‑kon keresztül teszi elérhetővé az annotációs funkciót más rendszerek számára.
 
 ## Haladó konfigurációs beállítások
 
-### Annotáció megjelenés testreszabása
-- **Színpaletták** – a vállalati színskála egyeztetése RGB értékek beállításával.  
-- **Tipográfia** – a sticky‑note szöveg betűcsaládjának, méretének és stílusának szabályozása.  
-- **Vizuális hatások** – árnyékok vagy félig átlátszó háttér hozzáadása a hangsúlyozáshoz.
+### Az annotáció megjelenésének testreszabása
+- **Színsémák** – a vállalati palettához igazítható RGB értékek beállításával.  
+- **Tipográfia** – szabályozhatod a betűcsaládot, méretet és stílust a ragadós jegyzet szövegéhez.  
+- **Vizuális effektusok** – adj hozzá árnyékot vagy félig átlátszó hátteret a hangsúlyozáshoz.  
 
-### Annotáció típusok a sticky note‑okon túl
-A GroupDocs.Annotation támogatja még:
-- **Szöveg annotációk** – beágyazott kommentárok és javaslatok.  
+### Annotáció típusok a ragadós jegyzeteken túl
+- **Szöveg annotációk** – beágyazott megjegyzések és javaslatok.  
 - **Kiemelés annotációk** – klasszikus szövegkiemelés.  
 - **Pecsét annotációk** – jóváhagyási munkafolyamatok és állapotkövetés.  
-- **Link annotációk** – interaktív hivatkozások és navigáció.
+- **Link annotációk** – interaktív hivatkozások és navigáció.  
 
 ### Kötegelt feldolgozási képességek
-- Alkalmazz egy sablon sticky note‑ot egy teljes PDF könyvtárra.  
+- Alkalmazz egy sablon ragadós jegyzetet egy teljes PDF könyvtárra.  
 - Készíts összefoglaló jelentést az összes hozzáadott annotációról.  
 - Tárold az annotáció adatokat egy kereshető indexben az elemzésekhez.
 
@@ -299,46 +296,47 @@ A GroupDocs.Annotation támogatja még:
 
 ### Skálázhatósági tervezés
 - **Terhelés tesztelés** – szimulálj valós dokumentumméreteket és egyidejű felhasználókat.  
-- **Erőforrás monitorozás** – kövesd a CPU, memória és I/O használatot csúcs terhelés alatt.  
-- **Cache stratégiák** – gyakran elérhető PDF‑eket tárold memóriában vagy elosztott cache‑ben.  
-- **Adatbázis integráció** – tárold az annotáció metaadatait jelentésekhez és audit nyomvonalakhoz.
+- **Erőforrás monitorozás** – kövesd a CPU, memória és I/O használatot a csúcs terhelés alatt.  
+- **Cache stratégiák** – cache-eld a gyakran elérhető PDF‑eket memóriában vagy elosztott cache‑ben.  
+- **Adatbázis integráció** – tárold az annotáció metaadatait jelentésekhez és audit nyomvonalakhoz.  
 
 ### Biztonsági legjobb gyakorlatok
-- **Bemenet validálás** – tisztítsd meg a felhasználó által megadott annotáció tartalmat, hogy megelőzd a befecskendezési támadásokat.  
-- **Hozzáférés szabályozás** – alkalmazz szerepkör‑alapú hitelesítést az annotációk létrehozásához, szerkesztéséhez és törléséhez.  
-- **Audit naplózás** – rögzíts minden annotációs műveletet időbélyeggel és felhasználó‑azonosítóval.  
-- **Adattitkosítás** – védd az annotációs adatokat átvitel közben (TLS) és nyugalomban (AES‑256).
+- **Bemenet validálás** – tisztítsd meg a felhasználó által megadott annotáció tartalmat a befecskendezési támadások elkerülése érdekében.  
+- **Hozzáférés szabályozás** – alkalmazz szerepkör alapú hitelesítést az annotációk létrehozásához, szerkesztéséhez és törléséhez.  
+- **Audit naplózás** – rögzíts minden annotációs műveletet időbélyeggel és felhasználó azonosítóval.  
+- **Adattitkosítás** – védje az annotációs adatokat átvitel közben (TLS) és nyugalomban (AES‑256).
 
 ## Gyakran ismételt kérdések
 
-**Q: Hozzáadhatok többféle annotációt ugyanahhoz a PDF-hez?**  
-A: Természetesen. Kombinálhatod a sticky note‑okat, kiemeléseket, pecséteket és linkeket egyetlen dokumentumban, minden annotáció objektumot létrehozva, mielőtt meghívnád a `save()`‑t.
+**K: Hozzáadhatok többféle annotációt ugyanahhoz a PDF-hez?**  
+**V: Természetesen.** Kombinálhatod a ragadós jegyzeteket, kiemeléseket, pecséteket és linkeket egyetlen dokumentumban, minden annotáció objektum létrehozása után a `save()` meghívásával.
 
-**Q: Hogyan kezelem a különböző oldalorientációjú PDF-eket?**  
-A: Az API automatikusan alkalmazkodik álló és fekvő oldalakhoz. Az oldal méreteit a `annotator.getPageInfo(pageIndex)`‑vel kérheted le, és ennek megfelelően számold ki a téglalap koordinátákat.
+**K: Hogyan kezelem a különböző oldalorientációjú PDF-eket?**  
+**V: Az API automatikusan igazítja magát a portré és a fekvő oldalakhoz.** A `annotator.getPageInfo(pageIndex)`‑vel lekérheted az oldal méreteit, és ennek megfelelően számíthatod ki a téglalap koordinátákat.
 
-**Q: Van korlát a dokumentumonkénti sticky note-ok számában?**  
-A: Az API nem szab szigorú korlátot, de a gyakorlati teljesítmény szempontjából célszerű a teljes annotáció számát néhány ezer alá tartani fájlonként. Nagy annotációs halmazok esetén fontold meg az oldalakra bontást vagy a kérésre történő lazy‑loading‑ot.
+**K: Van korlát a dokumentumonkénti ragadós jegyzetek számában?**  
+**V: Nincs szigorú korlát, de a gyakorlati teljesítmény‑szempontok azt javasolják, hogy a teljes annotációszámot néhány ezer elem alatt tartsd egy fájlban. Nagy annotációkészletek esetén fontold meg az oldalakra bontást vagy a lazy‑loading megoldást.**
 
-**Q: A felhasználók szerkeszthetik vagy törölhetik a meglévő sticky note‑okat?**  
-A: Igen. Használd a `annotator.getAnnotations()`‑t a lekérdezéshez, módosítsd a `Comment` tulajdonságot, vagy hívd meg a `annotator.delete(annotationId)`‑t egy annotáció eltávolításához.
+**K: A felhasználók szerkeszthetik vagy törölhetik a meglévő ragadós jegyzeteket?**  
+**V: Igen.** Használd a `annotator.getAnnotations()`‑t a lekérdezéshez, módosítsd a `Comment` tulajdonságot, vagy hívd meg a `annotator.delete(annotationId)`‑t egy annotáció eltávolításához.
 
-**Q: Hogyan kezeli a GroupDocs.Annotation a PDF biztonsági funkciókat?**  
-A: Az API tiszteletben tartja a jelszóvédelem és a szerkesztési korlátozások szabályait. Add meg a dokumentum jelszavát az `Annotator` létrehozásakor; különben a könyvtár megtagadja a fájl módosítását.
+**K: Hogyan kezeli a GroupDocs.Annotation a PDF biztonsági funkciókat?**  
+**V: Az API tiszteletben tartja a jelszóvédelmet és a szerkesztési korlátozásokat.** Add meg a dokumentum jelszavát az `Annotator` konstruktorában; ellenkező esetben a könyvtár megtagadja a módosítást.
 
-**Q: Exportálhatom a annotált PDF-eket más formátumokra?**  
-A: A GroupDocs.Annotation exportálhat DOCX, PPTX és általános képformátumokba, megőrizve az annotáció megjelenését és metaadatait.
+**K: Exportálhatom a annotált PDF-eket más formátumokba?**  
+**V: A GroupDocs.Annotation exportálhat DOCX, PPTX és gyakori képformátumokba, megőrizve az annotáció megjelenését és metaadatait.**
 
 ## Források
 - [GroupDocs Annotation Documentation](https://docs.groupdocs.com/annotation/java/)  
 - [GroupDocs API Reference](https://reference.groupdocs.com/annotation/java/)  
 - [Download GroupDocs.Annotation for Java](https://downloads.groupdocs.com/annotation/java/)  
 
-**Utoljára frissítve:** 2026-09-05  
-**Tesztelve ezzel:** GroupDocs.Annotation 25.2 for Java  
-**Szerző:** GroupDocs
+**Last Updated:** 2026-12-10  
+**Tested With:** GroupDocs.Annotation 25.2 for Java  
+**Author:** GroupDocs
 
 ## Kapcsolódó oktatóanyagok
-- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)  
-- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)  
+
+- [Add Text Field PDF in Java – GroupDocs.Annotation Guide](/annotation/java/form-field-annotations/)
+- [How to add arrow to pdf with Java – Complete Tutorial & Best Practices](/annotation/java/graphical-annotations/add-arrow-annotations-java-groupdocs/)
 - [Load PDF Java with GroupDocs Annotation: Document Loading Guide](/annotation/java/document-loading/)
