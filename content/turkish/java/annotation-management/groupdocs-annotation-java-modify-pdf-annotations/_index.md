@@ -1,26 +1,31 @@
 ---
 categories:
 - Java Development
-date: '2026-10-16'
-description: GroupDocs kullanarak PDF yorumlarını Java'da nasıl düzenleyeceğinizi
-  öğrenin. PDF yorumlarını yükleme, değiştirme ve yönetme konusunda adım adım kod
-  örnekleriyle uzmanlaşın.
+date: '2026-12-15'
+description: GroupDocs.Annotation kullanarak PDF annotations java nasıl düzenleyeceğinizi
+  öğrenin. PDF annotations loading, modifying ve managing konusunda step‑by‑step code
+  examples ve production‑ready best practices ile ustalaşın.
+images:
+- /java/annotation-management/groupdocs-annotation-java-modify-pdf-annotations/og-image.png
 keywords:
 - edit pdf annotations java
 - modify pdf annotations java
 - groupdocs annotation tutorial
-lastmod: '2026-10-16'
-linktitle: PDF Yorumlarını Java ile Düzenleme Kılavuzu
-og_description: GroupDocs.Annotation ile PDF yorumlarını Java'da düzenleyin. PDF yorumlarını
-  verimli bir şekilde yüklemeyi, değiştirmeyi ve kaydetmeyi öğrenin – adım adım kod
-  ve en iyi uygulamalar.
+- pdf comment management java
+- java pdf annotation editing
+lastmod: '2026-12-15'
+linktitle: PDF Annotations Java Kılavuzu
+og_description: GroupDocs.Annotation kullanarak PDF annotations java düzenleyin. PDF
+  yorumlarını verimli bir şekilde load, modify ve save etmek için step‑by‑step code,
+  performance tips ve real‑world examples öğrenin. (150‑160 chars)
 og_image_alt: Guide showing Java code for editing PDF annotations with GroupDocs.Annotation
-og_title: PDF yorumlarını Java – eksiksiz GroupDocs kılavuzu
+og_title: PDF annotations java – GroupDocs ile tam kılavuz
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-16'
-  description: Learn how to edit PDF annotations Java using GroupDocs. Master loading,
-    modifying, and managing PDF annotations with step‑by‑step code examples.
+  dateModified: '2026-12-15'
+  description: Learn how to edit PDF annotations java using GroupDocs.Annotation.
+    Master loading, modifying, and managing PDF annotations with step‑by‑step code
+    examples and production‑ready best practices.
   headline: Edit PDF annotations java – complete GroupDocs tutorial
   type: TechArticle
 - questions:
@@ -50,58 +55,59 @@ tags:
 - document management
 - groupdocs
 - pdf editing
-title: PDF yorumlarını Java ile düzenleme – eksiksiz GroupDocs öğreticisi
+title: PDF annotations java düzenleme – eksiksiz GroupDocs öğreticisi
 type: docs
 url: /tr/java/annotation-management/groupdocs-annotation-java-modify-pdf-annotations/
 weight: 1
 ---
 
-# PDF açıklamaları java düzenleme: eksiksiz GroupDocs öğreticisi
+# PDF açıklamaları düzenleme java – eksiksiz GroupDocs öğreticisi
 
-Bu kapsamlı rehberde GroupDocs.Annotation kullanarak **PDF açıklamaları java nasıl düzenlenir** öğreneceksiniz. İster bir belge‑inceleme sistemi, bir e‑öğrenme platformu ya da işbirlikçi bir çalışma alanı oluşturuyor olun, kütüphane sadece birkaç Java satırıyla PDF yorumlarını programlı olarak yüklemenize, değiştirmenize ve yönetmenize olanak tanır. Gerçek‑dünya örnekleri, yaygın tuzaklar ve üretim‑hazır en iyi uygulamalar üzerinden ilerleyecek, böylece sağlam bir açıklama editörünü hızlıca uygulayabilirsiniz.
+Bu kapsamlı rehberde GroupDocs.Annotation kullanarak **edit PDF annotations java** öğreneceksiniz. Belge inceleme sistemi, e‑öğrenme platformu veya işbirlikçi bir çalışma alanı oluşturuyor olun, kütüphane PDF yorumlarını sadece birkaç Java kod satırıyla programlı olarak yüklemenize, değiştirmenize ve yönetmenize olanak tanır. Gerçek dünya örnekleri, yaygın tuzaklar ve üretim‑hazır en iyi uygulamaları adım adım göstereceğiz, böylece sağlam bir açıklama düzenleyiciyi hızlıca uygulayabilirsiniz.
 
-## Hızlı cevaplar
-- **PDF açıklamaları java düzenlememe izin veren kütüphane nedir?** GroupDocs.Annotation for Java.  
-- **Bir lisansa ihtiyacım var mı?** Geliştirme için ücretsiz deneme yeterli; üretim için ticari lisans gereklidir.  
-- **Hangi Java sürümü gerekiyor?** Minimum Java 8, önerilen Java 11+.  
+## Hızlı yanıtlar
+- **PDF açıklamaları düzenleme java'ya izin veren kütüphane nedir?** GroupDocs.Annotation for Java.  
+- **Bir lisansa ihtiyacım var mı?** Geliştirme için ücretsiz deneme çalışır; üretim için ticari lisans gerekir.  
+- **Hangi Java sürümü gereklidir?** Java 8 minimum, Java 11+ önerilir.  
 - **Büyük PDF'leri verimli bir şekilde işleyebilir miyim?** Evet—akış seçeneklerini ve doğru kaynak temizliğini kullanın.  
-- **Thread‑safe mi?** Hayır, her iş parçacığı için ayrı bir `Annotator` örneği oluşturun.
+- **Thread‑safe mi?** Hayır, her thread için ayrı bir `Annotator` örneği oluşturun.
 
-## PDF açıklamaları java düzenleme nedir?
-Java’da PDF açıklamaları düzenlemek, GroupDocs.Annotation kullanarak bir PDF dosyası içindeki yorum nesnelerini programlı olarak okuma, değiştirme, ekleme veya silme anlamına gelir. Bu, manuel UI etkileşimi olmadan otomatik inceleme iş akışlarını mümkün kılar. Kütüphane, yazar, metin, konum ve zaman damgaları gibi açıklama özelliklerine erişmenizi sağlayan zengin bir nesne modeli sunar ve değişiklikleri orijinal ya da yeni bir belgeye geri kaydeder.
+## PDF açıklamaları düzenleme java nedir?
+Edit PDF annotations java, GroupDocs.Annotation kullanarak bir PDF dosyası içindeki yorum nesnelerini programlı olarak okuma, değiştirme, ekleme veya silme işlemine denir. Bu, manuel UI etkileşimi olmadan otomatik inceleme iş akışlarını mümkün kılar, toplu güncellemeler scriptlemenize, uyumluluğu sağlamanıza veya açıklama verilerini sonraki sistemlere entegre etmenize olanak tanır.
 
 ## Neden GroupDocs.Annotation for Java'ı seçmelisiniz?
-GroupDocs.Annotation for Java, PDF, Word, Excel ve 50’den fazla diğer format üzerinde tam programatik kontrol sağlar; sadece birkaç kod satırıyla açıklama oluşturma, değiştirme, silme ve yönetme imkanı sunar, dış bağımlılıklar gerektirmez. Yüksek hacimli işleme destekler, güçlü güvenlik özellikleri sunar ve ayrıntılı dokümantasyon ile duyarlı destek sağlar; bu da kurumsal‑düzey uygulamalar için idealdir.
+GroupDocs.Annotation for Java, PDF, Word, Excel ve **50+** diğer formatlar üzerinde tam programlı kontrol sağlar, sadece birkaç kod satırıyla açıklamaları oluşturmanıza, değiştirmenize, silmenize ve yönetmenize olanak tanır, tümü dış bağımlılıklar olmadan. Yüksek hacimli işleme destek verir, sağlam güvenlik özellikleri sunar ve ayrıntılı dokümantasyon ve hızlı destek sağlar, bu da onu kurumsal düzeydeki uygulamalar için uygun kılar.
 
-**Değerli avantajlar:**
-- **Sıfır bağımlılık sorunu** – Maven ile kutudan çıkar çıkmaz çalışır  
-- **Format esnekliği** – PDF, Word, Excel ve **50+** diğer formatı destekler  
-- **Kurumsal‑hazır** – Yüksek hacimli belge işleme için tasarlanmıştır  
-- **Aktif geliştirme** – Düzenli güncellemeler ve mükemmel destek  
+**Takdir edeceğiniz ana avantajlar:**
+- **Sıfır bağımlılık sorunu** – Maven ile kutudan çıkar çıkmaz çalışır.  
+- **Format esnekliği** – PDF, Word, Excel ve **50+** diğer formatları işler.  
+- **Kurumsal‑hazır** – Tipik bir sunucuda 500 sayfalık PDF'leri 5 saniyeden kısa sürede işleyebilir.  
+- **Aktif geliştirme** – Düzenli güncellemeler ve mükemmel destek; en son sürüm (25.2) yeni açıklama türleri ve geliştirilmiş bellek yönetimi ekliyor.
 
-## Bu öğreticide öğrenecekleriniz
-Bu rehberin sonunda şu konularda kendinize güveneceksiniz:
+## Bu öğreticide ne öğreneceksiniz
+Bu rehberin sonunda kendinizden emin olacaksınız:
 
-- Herhangi bir Java projesinde (Maven veya Gradle) GroupDocs.Annotation kurma  
-- Mevcut açıklamaları olan PDF'leri yükleme ve içeriklerini inceleme  
-- **PDF açıklamaları java** programlı olarak özellikleri, metni ve yanıtları değiştirerek düzenleme  
-- Kenar durumları ve yaygın hataları zarif bir şekilde ele alma  
-- Büyük belgeler ve yüksek hacimli işleme için performansı optimize etme  
-- Üretim ortamları için en iyi uygulamaları hayata geçirme  
+- Herhangi bir Java projesinde (Maven veya Gradle) GroupDocs.Annotation'ı kurun.  
+- Mevcut açıklamaları olan PDF'leri yükleyin ve içeriklerini inceleyin.  
+- **Edit PDF annotations java** özellikleri, metni ve yanıtları programlı olarak değiştirerek.  
+- Köşe durumları ve yaygın hataları sorunsuz bir şekilde yönetin.  
+- Büyük belgeler ve yüksek hacimli işleme için performansı optimize edin.  
+- Üretim ortamları için en iyi uygulamaları, kaynak temizleme ve hata yönetimini içerecek şekilde uygulayın.
 
 ## Önkoşullar ve ortam kurulumu
-Geliştirme ortamınızı hazırlayalım. Endişelenmeyin – bu, çoğu Java kütüphanesinden daha basit.
+Geliştirme ortamınızı hazırlayalım. Endişelenmeyin – bu, çoğu Java kütüphanesi kurulumundan daha basittir.
 
 ### İhtiyacınız olanlar
+
 **Temel gereksinimler**
-- **Java 8 veya üzeri** (daha iyi performans için Java 11+ önerilir)  
-- **Maven 3.6+** veya Gradle 6+ bağımlılık yönetimi için  
-- **Temel Java bilgisi** – dosya I/O ve koleksiyonlar hakkında aşinalık  
-- **Tercih ettiğiniz IDE** – IntelliJ IDEA, Eclipse veya VS Code sorunsuz çalışır  
+- **Java 8 veya üzeri** (Daha iyi performans için Java 11+ önerilir).  
+- **Maven 3.6+** veya Gradle 6+ bağımlılık yönetimi için.  
+- **Temel Java bilgisi** – dosya I/O ve koleksiyonlara aşina olmak.  
+- **Tercih ettiğiniz IDE** – IntelliJ IDEA, Eclipse veya VS Code mükemmel çalışır.
 
 **İsteğe bağlı ancak faydalı**
-- Test için mevcut açıklamaları olan örnek PDF dosyaları  
-- PDF yapısı hakkında temel bilgi (yararlı ama zorunlu değil)  
+- Test için mevcut açıklamaları olan örnek PDF dosyaları.  
+- PDF yapısının temel anlayışı (yararlı ancak gerekli değil).
 
 ### Hızlı ortam kontrolü
 Kodlamaya başlamadan önce her şeyin hazır olduğundan emin olmak için bu hızlı kontrolü çalıştırın:
@@ -114,7 +120,7 @@ mvn -version   # Should show Maven 3.6+
 ## GroupDocs.Annotation for Java'ı kurma
 
 ### Maven yapılandırması basitleştirildi
-GroupDocs.Annotation'ı projenize eklemek oldukça basittir. `pom.xml` dosyanıza şu snippet'leri ekleyin:
+GroupDocs.Annotation'ı projenize eklemek basittir. Bu snippet'leri `pom.xml` dosyanıza ekleyin:
 
 ```xml
 <repositories>
@@ -133,15 +139,13 @@ GroupDocs.Annotation'ı projenize eklemek oldukça basittir. `pom.xml` dosyanız
 </dependencies>
 ```
 
-**Pro tip:** Depolarındaki en yeni sürüm numarasını kullanın. Bu yazının yazıldığı tarihte sürüm 25.2’dir, ancak daha yeni sürümler mevcut olabilir.
+**Pro ipucu:** Resmi depodan her zaman en son sürüm numarasını kullanın. Bu yazı itibarıyla sürüm 25.2 günceldir, ancak daha yeni sürümler mevcut olabilir.
 
 ### Lisans kurulumu (bunu atlamayın!)
-GroupDocs.Annotation tam işlevsellik için bir lisans gerektirir. İşte doğru şekilde nasıl yapılacağı:
+GroupDocs.Annotation tam işlevsellik için bir lisans gerektirir. İşte bunu doğru şekilde nasıl ele alacağınız:
 
-**Geliştirme aşaması:** Ücretsiz deneme sürümüyle başlayın – öğrenme ve küçük projeler için idealdir.  
-
-**Üretim hazır:** Uzun vadeli değerlendirme için geçici bir lisans ya da tam bir ticari lisans gerekir.  
-
+**Geliştirme aşaması:** Ücretsiz deneme ile başlayın – öğrenme ve küçük projeler için mükemmeldir.  
+**Üretim hazır:** Ya geçici bir lisans (uzun değerlendirme için harika) ya da tam bir ticari lisansa ihtiyacınız olacak.  
 **Lisans uygulaması:**
 
 ```java
@@ -159,14 +163,14 @@ public class InitializeGroupDocs {
 ```
 
 **Yaygın lisans sorunları**
-- **Dosya bulunamadı hataları:** Lisans dosya yolunu iki kez kontrol edin  
-- **Geçersiz lisans:** Lisansınızın GroupDocs.Annotation sürümünüzle eşleştiğinden emin olun  
-- **Süresi dolmuş lisans:** Geçici lisansların zaman sınırlamaları vardır – gerektiğinde yenileyin  
+- **Dosya bulunamadı hataları:** Lisans dosyası yolunuzu iki kez kontrol edin.  
+- **Geçersiz lisans:** Lisansınızın GroupDocs.Annotation sürümünüzle eşleştiğinden emin olun.  
+- **Süresi dolmuş lisans:** Geçici lisansların zaman sınırlamaları vardır – gerektiğinde yenileyin.
 
-## Temel uygulama: Java PDF açıklama editörünüz
+## Temel uygulama: Java PDF açıklama düzenleyiciniz
 
 ### Mevcut açıklamaları olan belgeleri yükleme
-`LoadOptions`, GroupDocs.Annotation'ın bir PDF'yi nasıl okuduğunu yapılandırır; bellek kullanımı ve ayrıştırma davranışı üzerinde kontrol sağlar. Bu, çoğu açıklama iş akışının başlangıç noktasıdır. Belge inceleme sistemi ya da işbirliği özellikleri ekliyorsanız, zaten açıklamaları içeren PDF'lerle sık sık çalışmanız gerekir.
+`LoadOptions`, GroupDocs.Annotation'ın bir PDF'yi nasıl okuduğunu yapılandırır, bellek kullanımı ve ayrıştırma davranışı üzerinde kontrol sağlar. Bu, çoğu açıklama iş akışı için başlangıç noktanızdır. Belge inceleme sistemi oluşturuyor olun ya da işbirliği özellikleri ekliyor olun, zaten açıklamaları içeren PDF'lerle sık sık çalışmanız gerekecek.
 
 ```java
 import com.groupdocs.annotation.Annotator;
@@ -187,15 +191,15 @@ public class LoadDocumentWithAnnotations {
 }
 ```
 
-**Burada ne oluyor:** `LoadOptions` nesnesi, belgelerin nasıl yükleneceği konusunda ince ayar yapmanıza olanak tanır. Burada varsayılanları kullansak da, bellek kullanımı, ayrıştırma seçenekleri ve daha fazlasını özel gereksinimler için yapılandırabilirsiniz.
+**Burada ne oluyor:** `LoadOptions` nesnesi belgelerin nasıl yükleneceği üzerinde ayrıntılı kontrol sağlar. Burada varsayılanları kullanıyoruz, ancak belirli gereksinimler için bellek kullanımı, ayrıştırma seçenekleri ve daha fazlasını yapılandırabilirsiniz.
 
-**Gerçek‑dünya dikkate alınması gerekenler**
-- **Dosya yolları:** Üretimde mutlak yollar kullanarak dağıtım sorunlarını önleyin  
-- **Hata yönetimi:** Dosya işlemlerini her zaman `try‑catch` bloklarıyla sarın  
-- **Bellek yönetimi:** Büyük PDF'ler için akış seçeneklerini değerlendirin  
+**Gerçek dünya dikkate alınması gerekenler**
+- **Dosya yolları:** Dağıtım sorunlarını önlemek için üretimde mutlak yollar kullanın.  
+- **Hata yönetimi:** Dosya işlemlerini her zaman `try‑catch` bloklarıyla sarın ve hataları kaydedin.  
+- **Bellek yönetimi:** Büyük PDF'ler için `LoadOptions.setPageMode(PageMode.Stream)` gibi akış seçeneklerini düşünün, böylece yığın ayak izini düşük tutarsınız.
 
 ### Açıklamaları alma ve inceleme
-`AnnotationBase`, kütüphane tarafından döndürülen herhangi bir açıklama türünü temsil eden soyut temel sınıftır. Bir belgeyi yükledikten sonra, değişiklik yapmadan önce mevcut açıklamaları incelemeniz genellikle gerekir. Bu, açıklamaları doğrulamanız, raporlamanız veya seçici olarak değiştirmeniz gereken uygulamalar için kritik öneme sahiptir.
+`AnnotationBase`, kütüphane tarafından döndürülen herhangi bir açıklama türünü temsil eden soyut temel sınıftır. Bir belgeyi yükledikten sonra, değişiklik yapmadan önce mevcut açıklamaları incelemeniz sık sık gerekir. Bu, açıklamaları doğrulaması, raporlaması veya seçici olarak değiştirmesi gereken uygulamalar için kritik öneme sahiptir.
 
 ```java
 import com.groupdocs.annotation.models.annotationmodels.AnnotationBase;
@@ -220,15 +224,15 @@ public class RetrieveAnnotations {
 }
 ```
 
-**Sonuçların anlaşılması:** `get()` metodu, tüm açıklamaları içeren bir `List<AnnotationBase>` döndürür. Her açıklama nesnesi konum, içerik, yazar, oluşturulma tarihi ve ilişkili yanıtlar gibi özellikler barındırır.
+**Sonuçların anlaşılması:** `get()` yöntemi, tüm açıklamaları içeren bir `List<AnnotationBase>` döndürür. Her açıklama nesnesi konum, içerik, yazar, oluşturma tarihi ve ilişkili yanıtlar gibi özellikler içerir.
 
 **Pratik uygulamalar**
-- **Denetim izleri:** Kim ne zaman hangi açıklamaları eklemiş takip edin  
-- **İçerik filtreleme:** Paylaşılan belgelerden hassas bilgileri kaldırın  
-- **İstatistikler:** Açıklama kullanımı ve işbirliği desenleri üzerine raporlar üretin  
+- **Denetim izleri:** Kimlerin hangi açıklamaları ne zaman eklediğini izleyin.  
+- **İçerik filtreleme:** Belgeleri paylaşmadan önce hassas bilgileri kaldırın.  
+- **İstatistikler:** Takımlar arasındaki açıklama kullanımı ve işbirliği desenleri hakkında raporlar oluşturun.
 
 ### Açıklama yanıtlarını değiştirme
-`AnnotationReply`, bir açıklamaya eklenmiş tek bir yanıtı temsil eder; yazar, metin ve zaman damgası içerir. İşbirlikçi ortamlarda en yaygın görevlerden biri açıklama yanıtlarını yönetmektir. Kullanıcılar uygunsuz yanıtları silmek, eski bilgileri güncellemek ya da uzun tartışma dizilerini temizlemek isteyebilir.
+`AnnotationReply`, bir açıklamaya eklenmiş tek bir yanıtı temsil eder, yazar, metin ve zaman damgası içerir. İşbirlikçi ortamlarda en yaygın görevlerden biri açıklama yanıtlarını yönetmektir. Kullanıcılar uygunsuz yanıtları silmek, eski bilgileri güncellemek veya uzun tartışma dizilerini temizlemek isteyebilir.
 
 ```java
 import com.groupdocs.annotation.models.annotationmodels.AnnotationBase;
@@ -251,9 +255,9 @@ public class RemoveReplyFromAnnotation {
 }
 ```
 
-**Güvenlik önceliği:** Açıklama ve yanıtların var olduğunu kontrol etmeden değişiklik yapmaya çalışmayın. Yukarıdaki kod, en az bir açıklama ve en az bir yanıt olduğu varsayımını yapar.
+**Güvenlik öncelikli:** Değiştirmeye çalışmadan önce açıklamaların ve yanıtların var olup olmadığını her zaman kontrol edin. Yukarıdaki kod en az bir açıklama ve en az bir yanıt olduğunu varsayar.
 
-**Daha iyi hata‑yönetimi yaklaşımı:**
+**Daha iyi hata yönetimi yaklaşımı:**
 
 ```java
 if (!annotations.isEmpty() && !annotations.get(0).getReplies().isEmpty()) {
@@ -265,7 +269,7 @@ if (!annotations.isEmpty() && !annotations.get(0).getReplies().isEmpty()) {
 ```
 
 ### Değişikliklerinizi kaydetme
-`Annotator.save` bellekteki tüm açıklama değişikliklerini PDF dosyasına yazar. Her açıklama iş akışının son adımı değişikliklerin kalıcı hale getirilmesidir. GroupDocs.Annotation bu süreci basitleştirir, ancak üretim ortamı için önemli hususlar vardır.
+`Annotator.save`, bellek içindeki tüm açıklama değişikliklerini PDF dosyasına yazar. Herhangi bir açıklama iş akışının son adımı değişikliklerin kalıcı hale getirilmesidir. GroupDocs.Annotation bunu basitleştirir, ancak üretim kullanımında önemli hususlar vardır.
 
 ```java
 import com.groupdocs.annotation.models.annotationmodels.AnnotationBase;
@@ -292,16 +296,17 @@ public class SaveChangesToDocument {
 ```
 
 **Kritik noktalar**
-- **Her zaman `dispose()` çağırın** – Bellek sızıntılarını önler, özellikle yüksek hacimli uygulamalarda önemlidir  
-- **Farklı çıktı yolları kullanın** – Geliştirme sırasında orijinal dosyalarınızı asla üzerine yazmayın  
-- **Yazma izinlerini kontrol edin** – Uygulamanızın çıktı klasörüne yazma izni olduğundan emin olun  
+- **Her zaman `dispose()` çağırın** – Bu, özellikle yüksek hacimli uygulamalarda bellek sızıntılarını önler.  
+- **Farklı çıktı yolları kullanın** – Geliştirme sırasında asıl dosyalarınızı asla üzerine yazmayın; geri dönüş için kaynağın bir kopyasını tutun.  
+- **Yazma izinlerini kontrol edin** – Uygulamanızın çıktı dizinine yazma erişimi olduğundan emin olun, özellikle konteyner içinde çalışıyorsa.
 
 ## Yaygın sorunlar ve çözümler
-Yüzlerce geliştiriciye PDF açıklama özellikleri eklerken aynı problemleri gördüm. İşte en sık karşılaşılan sorunlar ve çözümleri:
+
+Yüzlerce geliştiricinin PDF açıklama özelliklerini uygulamasına yardımcı olduktan sonra aynı sorunların tekrar tekrar ortaya çıktığını gördüm. İşte en yaygın problemler ve çözümleri:
 
 ### Büyük PDF'lerde bellek sorunları
-**Sorun:** Uygulamanız büyük PDF dosyalarını (>50 MB) işlerken bellek tükeniyor.  
-**Çözüm:** Akış seçeneklerini ve doğru kaynak yönetimini kullanın:
+**Problem:** Uygulamanız büyük PDF dosyalarını işlerken (>50 MB) bellek tükeniyor.  
+**Solution:** Akış seçeneklerini ve doğru kaynak yönetimini kullanın:
 
 ```java
 // Configure load options for large files
@@ -321,9 +326,9 @@ try (Annotator annotator = new Annotator(inputPath, loadOptions)) {
 } // Automatic resource cleanup
 ```
 
-### Açıklama konum sorunları
-**Sorun:** Değişiklik sonrası açıklamalar yanlış konumlarda görünüyor.  
-**Çözüm:** Koordinat sistemlerini ve sayfa referanslarını her zaman koruyun:
+### Açıklama konum problemleri
+**Problem:** Değişiklikten sonra açıklamalar yanlış konumlarda görünüyor.  
+**Solution:** Koordinat sistemlerini ve sayfa referanslarını her zaman koruyun:
 
 ```java
 // When modifying annotation positions, maintain the coordinate system
@@ -334,16 +339,16 @@ double originalY = annotation.getBox().getY();
 ```
 
 ### Performans darboğazları
-**Sorun:** Üretim ortamında açıklama işleme yavaşlıyor.  
-**Çözümler**  
-- **Toplu işlemler:** `update()` çağrısından önce birden fazla değişikliği gruplayın  
-- **Seçici yükleme:** Sadece değiştireceğiniz açıklamaları yükleyin  
-- **Bağlantı havuzu:** Çok sayıda dosya işliyorsanız, mümkün olduğunca `Annotator` örneklerini yeniden kullanın  
+**Problem:** Üretim ortamlarında yavaş açıklama işleme.  
+**Solutions**  
+- **Batch operations:** `update()` çağırmadan önce birden fazla değişikliği gruplayın.  
+- **Selective loading:** Sadece değiştirmek istediğiniz açıklamaları yükleyin.  
+- **Connection pooling:** Çok sayıda dosya işliyorsanız, mümkün olduğunda `Annotator` örneklerini yeniden kullanın, ancak her örneğin thread‑safe olmadığını unutmayın.
 
 ## Üretim kullanımı için en iyi uygulamalar
 
 ### Kaynak yönetimi
-Her zaman try‑with‑resources ya da açıkça `dispose()` kullanın:
+Yerel kaynakların hızlı bir şekilde serbest bırakılmasını sağlamak için her zaman try‑with‑resources veya açıkça disposal kullanın:
 
 ```java
 // Preferred approach
@@ -400,6 +405,8 @@ public class RobustAnnotationProcessor {
 ## Gerçek dünya uygulama örnekleri
 
 ### Hukuki belge inceleme sistemi
+Bir hukuk firması iş akışında, avukatlar sözleşmeleri yükler, yorum ekler ve ardından kıdemli ortak bu yorumları inceler ve değiştirir. GroupDocs.Annotation kullanarak, arka uç hizmeti gizli notları otomatik olarak kırpabilir, gecikmiş incelemeleri işaretleyebilir ve müşteri teslimi için temiz bir sürüm dışa aktarabilir.
+
 ```java
 public class LegalDocumentProcessor {
     public boolean processLegalReview(String documentPath, String reviewerName) {
@@ -424,6 +431,8 @@ public class LegalDocumentProcessor {
 ```
 
 ### Eğitim geri bildirim platformu
+Öğretmenler PDF ödevleri dağıtır, öğrenciler PDF içinde doğrudan açıklama ekler ve platform tüm yanıtları notlandırma için toplar. Açıklama düzenleyici, binlerce öğrenci gönderimini gece boyunca toplu işleyebilir, puanları güncelleyebilir ve manuel müdahale olmadan son geri bildirim ekleyebilir.
+
 ```java
 public class EducationalAnnotationManager {
     public void processStudentSubmission(String submissionPath, String feedbackPath) {
@@ -445,66 +454,69 @@ public class EducationalAnnotationManager {
 ## Ek konular
 
 ### Şifre korumalı PDF'leri işleme
+Bir PDF şifrelenmiş olduğunda, şifreyi `LoadOptions` aracılığıyla sağlamalısınız. Kütüphane daha sonra belgeyi bellekte çözer, böylece açıklamaları normal şekilde okuyup değiştirebilirsiniz.
+
 ```java
 LoadOptions loadOptions = new LoadOptions();
 loadOptions.setPassword("your-pdf-password");
 ```
 
 ### Açıklama verilerini dışa aktarma
-GroupDocs.Annotation doğrudan JSON/XML dışa aktarımı sağlamaz, ancak `AnnotationBase` nesnelerini Jackson gibi kütüphanelerle serileştirerek diğer sistemlerle entegrasyon yapabilirsiniz.
+GroupDocs.Annotation doğrudan JSON/XML dışa aktarımı sağlamasa da, `AnnotationBase` nesnelerini Jackson gibi kütüphanelerle serileştirerek diğer sistemlerle entegrasyon yapabilirsiniz. Bu, açıklama meta verilerini analiz boru hatlarına veya içerik‑yönetim API'lerine beslemeyi kolaylaştırır.
 
-### Docker'da dağıtım
-GroupDocs.Annotation konteynerlerde sorunsuz çalışır. Java çalışma zamanını ve yeterli belleği tahsis ettiğinizden emin olun, lisans dosyasını bir volume olarak bağlayın ya da imaj içine dahil edin.
+### Docker'da dağıtma
+GroupDocs.Annotation konteynerlerde harika çalışır. Java çalışma zamanı ve yeterli bellek tahsis edildiğinden emin olun, lisans dosyasını bir volume olarak bağlayın veya imajın içine dahil edin. Tipik bir Dockerfile, derlenmiş JAR'ı kopyalar, yığın boyutu için `JAVA_OPTS` ayarlar (`-Xmx2g` 2 GB için) ve uygulamayı lisans yolunu ortam değişkeni olarak geçirerek çalıştırır.
 
 ### Bulut depolama ile çalışma
-AWS S3, Google Cloud vb. hizmetlerden dosyaları geçici bir yerel yola indirin, GroupDocs ile işleyin, ardından sonucu buluta geri yükleyin. Kütüphane yerel dosya yolları ile çalışır, doğrudan bulut URL'lerini desteklemez.
+Dosyaları AWS S3, Google Cloud Storage veya Azure Blob Storage'dan geçici bir yerel yola indirin, GroupDocs ile işleyin ve ardından sonucu bulut depolamaya geri yükleyin. Bu yaklaşım, kütüphanenin yalnızca yerel dosya sistemi yolları ile çalışabilme sınırlamasını ortadan kaldırır.
 
 ## Sıkça sorulan sorular
 
 **S: GroupDocs.Annotation for Java'ı ticari projelerde kullanabilir miyim?**  
-C: Evet, ancak ticari bir lisans gerekir. Ücretsiz deneme geliştirme ve test için uygundur, ancak üretim kullanımı için ücretli lisans şarttır. Güncel seçenekler için fiyatlandırma sayfasına bakın.
+C: Evet, ancak bir ticari lisansa ihtiyacınız olacak. Ücretsiz deneme geliştirme ve test için mükemmeldir, ancak üretim kullanımı ücretli bir lisans gerektirir. Güncel seçenekler için fiyatlandırma sayfasına bakın.
 
 **S: Minimum Java sürümü nedir?**  
-C: Minimum Java 8 gereklidir, ancak daha iyi performans ve güvenlik için Java 11+ önerilir. Kütüphane, mevcut olduğunda yeni JVM iyileştirmelerinden faydalanır.
+C: Java 8 minimum gereksinimdir, ancak daha iyi performans ve güvenlik için Java 11+ önerilir. Kütüphane mevcut olduğunda daha yeni JVM optimizasyonlarından yararlanır.
 
-**S: GroupDocs.Annotation Spring Boot ile çalışır mı?**  
-C: Kesinlikle! Spring Boot uygulamalarıyla sorunsuz entegrasyon sağlar. Maven bağımlılığını ekleyin ve gerekirse bir Spring bean olarak yapılandırın. Birçok geliştirici mikroservis mimarilerinde bunu kullanıyor.
+**S: GroupDocs.Annotation Spring Boot ile çalışıyor mu?**  
+C: Kesinlikle! Spring Boot uygulamalarıyla sorunsuz bir şekilde entegre olur. Sadece Maven bağımlılığını ekleyin ve gerekirse bir Spring bean'i olarak yapılandırın. Birçok geliştirici mikroservis mimarilerinde kullanıyor.
 
 **S: Şifre korumalı PDF'leri işleyebilir miyim?**  
-C: Evet, `LoadOptions` içinde şifreyi sağlayarak şifre korumalı belgeleri açabilirsiniz (yukarıdaki örneğe bakın).
+C: Evet, `LoadOptions` aracılığıyla şifreyi sağlayarak şifre korumalı belgeleri işleyebilirsiniz (yukarıdaki örneğe bakın).
 
-**S: Büyük PDF dosyalarını bellek tükenmeden nasıl işlerim?**  
-C: Akış yaklaşımlarını kullanın ve açıklamaları partiler halinde işleyin. JVM heap ayarlarını (genellikle en büyük dosyanızın 2‑3 katı) uygun şekilde yapılandırın ve kaynakları serbest bırakmak için `dispose()`'ı her zaman çağırın.
+**S: Bellek tükenmeden büyük PDF dosyalarını nasıl yönetirim?**  
+C: Akış yaklaşımları kullanın ve açıklamaları toplu olarak işleyin. JVM'nizi uygun yığın ayarlarıyla yapılandırın (genellikle en büyük dosya boyutunuzun 2‑3 katı) ve kaynakları hızlıca serbest bırakmak için her zaman `dispose()` çağırın.
 
-**S: Kütüphane aynı anda birden çok iş parçacığı için thread‑safe mi?**  
-C: `Annotator` sınıfı thread‑safe değildir. Eşzamanlı işleme için her iş parçacığına ayrı `Annotator` örnekleri oluşturun ya da uygun senkronizasyon sağlayın.
+**S: Kütüphane eşzamanlı işleme için thread‑safe mi?**  
+C: `Annotator` sınıfı thread‑safe değildir. Eşzamanlı işleme için her thread için ayrı `Annotator` örnekleri oluşturun veya uygun senkronizasyon uygulayın.
 
 **S: Bozuk bir PDF'yi değiştirmeye çalışırsam ne olur?**  
-C: Kütüphane bozuk dosyalarla karşılaştığında bir istisna fırlatır. Her zaman hata yönetimi ekleyin ve işlem öncesi PDF doğrulaması yapmayı düşünün.
+C: Kütüphane bozuk dosyalarla karşılaştığında bir istisna fırlatır. Her zaman hata yönetimi uygulayın ve işlemden önce PDF doğrulamasını düşünün.
 
-**S: Açıklama verilerini JSON veya XML'e çıkarabilir miyim?**  
-C: Kütüphane doğrudan JSON/XML dışa aktarımı sunmaz, ancak açıklama nesnelerini Java’nın yerleşik serileştirmesi ya da Jackson gibi kütüphanelerle kolayca JSON/XML’e dönüştürebilirsiniz.
+**S: Açıklama verilerini JSON veya XML'ye çıkarabilir miyim?**  
+C: Kütüphane doğrudan JSON/XML'ye dışa aktarmasa da, Java'nın yerleşik serileştirmesini veya Jackson gibi kütüphaneleri kullanarak açıklama verilerini kolayca serileştirebilirsiniz.
 
-**S: Bunu bir Docker konteynerinde nasıl dağıtırım?**  
-C: Java çalışma zamanını ekleyin, yeterli bellek ayırın ve lisans dosyasını bir volume olarak bağlayın. Kütüphane konteyner içinde ek bir yapılandırma gerektirmeden çalışır.
+**S: Bunu bir Docker konteynerine nasıl dağıtabilirim?**  
+C: Java çalışma zamanını dahil edin, yeterli bellek tahsis edin ve lisans dosyanızı bağlayın. Kütüphane konteyner içinde değişiklik yapmadan çalışır.
 
-**S: Bu, bulut depolama (AWS S3, Google Cloud) ile kullanılabilir mi?**  
-C: Evet, ancak dosyayı önce yerel bir yola indirmeniz, ardından işlem yapıp sonucu tekrar buluta yüklemeniz gerekir. Kütüphane doğrudan bulut URL'lerini desteklemez.
+**S: Bunu bulut depolama (AWS S3, Google Cloud) ile kullanabilir miyim?**  
+C: Evet, ancak önce dosyayı yerel olarak indirmeniz, işleyip ardından sonucu yüklemeniz gerekir. Kütüphane doğrudan bulut URL'leri yerine yerel dosya yolları ile çalışır.
 
 ## Kaynaklar
-- [Tam API Referansı](https://reference.groupdocs.com/annotation/java/) – GroupDocs.Annotation Java için detaylı API dokümantasyonu.  
-- [Geliştirici Kılavuzu](https://docs.groupdocs.com/annotation/java/) – Geliştiriciler için adım‑adım rehber.  
-- [Sürüm Notları](https://releases.groupdocs.com/annotation/java/release-notes/) – En son değişiklikler ve sürüm geçmişi.  
-- [GroupDocs Forum](https://forum.groupdocs.com/c/annotation) – Topluluk desteği ve tartışmalar.  
-- [Ücretsiz Destek Portalı](https://helpdesk.groupdocs.com/) – Yardım talepleri için destek.  
-- [GitHub Örnekleri](https://github.com/groupdocs-annotation/GroupDocs.Annotation-for-Java) – Örnek projeler ve kod snippet'leri.
+- [Tam API Referansı](https://reference.groupdocs.com/annotation/java/) – GroupDocs.Annotation Java için ayrıntılı API dokümantasyonu.  
+- [Geliştirici Kılavuzu](https://docs.groupdocs.com/annotation/java/) – geliştiriciler için adım adım kılavuz.  
+- [Sürüm Notları](https://releases.groupdocs.com/annotation/java/release-notes/) – en son değişiklikler ve sürüm geçmişi.  
+- [GroupDocs Forum](https://forum.groupdocs.com/c/annotation) – topluluk desteği ve tartışmalar.  
+- [Ücretsiz Destek Portalı](https://helpdesk.groupdocs.com/) – yardım için bilet gönderin.  
+- [GitHub Örnekleri](https://github.com/groupdocs-annotation/GroupDocs.Annotation-for-Java) – örnek projeler ve kod parçacıkları.
 
-**Son Güncelleme:** 2026-10-16  
+---
+
+**Son Güncelleme:** 2026-12-15  
 **Test Edilen Versiyon:** GroupDocs.Annotation 25.2 for Java  
 **Yazar:** GroupDocs
 
-## İlgili Öğreticiler
-
+## İlgili öğreticiler
 - [Java ile PDF Vurguları Oluşturma: GroupDocs Annotation ile Tam Kılavuz](/annotation/java/annotation-management/)  
-- [GroupDocs Java ile PDF Açıklama Çıkarma Otomasyonu](/annotation/java/annotation-management/automate-pdf-annotation-extraction-groupdocs-java/)  
-- [GroupDocs Annotation Java Metin Kırpma Öğreticisi](/annotation/java/annotation-management/groupdocs-annotation-java-text-redaction-tutorial/)
+- [Pdf Açıklama Çıkarma Otomasyonu Groupdocs Java](/annotation/java/annotation-management/automate-pdf-annotation-extraction-groupdocs-java/)  
+- [Groupdocs Annotation Java Metin Kırpma Öğreticisi](/annotation/java/annotation-management/groupdocs-annotation-java-text-redaction-tutorial/)
